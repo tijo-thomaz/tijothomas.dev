@@ -36,9 +36,8 @@ Senior Frontend Engineer
 Manchester, UK
 
 CONTACT
-Email: (address removed)
-Phone: +44 7700 900123
 LinkedIn: linkedin.com/in/tijo-j-thomaz93
+GitHub: github.com/tijo-thomas
 
 SUMMARY
 Senior Frontend Engineer with 8+ years of experience in modern web development.

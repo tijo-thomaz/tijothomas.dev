@@ -56,10 +56,12 @@ export const PrivacyModal = ({ onClose }: PrivacyModalProps) => {
             <p>
               Contact:{" "}
               <a
-                href="mailto:(address removed)"
+                href="https://linkedin.com/in/tijo-j-thomaz93"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-green-400 hover:text-green-300 underline"
               >
-                (address removed)
+                LinkedIn
               </a>
             </p>
           </PolicySection>

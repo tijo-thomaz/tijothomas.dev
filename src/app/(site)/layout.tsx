@@ -28,7 +28,10 @@ export const viewport: Viewport = {
 export default function SiteRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="antialiased">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before
+          React hydrates. suppressHydrationWarning ignores attribute differences on this element only;
+          mismatches in its children are still reported. */}
+      <body className="antialiased" suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

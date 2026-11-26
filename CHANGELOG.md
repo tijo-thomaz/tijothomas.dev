@@ -17,6 +17,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
     planned target, server-rendered SVG diagrams), Evaluation ("Evaluation in progress") and Trade-offs.
     Text from the owner's `docs/ai/sluice/ARCHITECTURE.md` only.
   - The sitemap lists `/projects` and the case studies.
+  - Gates (U-16): `third_party` (no script from another host on `/projects`, `/work/sluice`,
+    `/play/sluice`), `lighthouse_projects` and `lighthouse_case_study` (PROJ-AC-15); `use_client` now
+    requires those pages to be static. `lighthouse.mjs` takes `--path`.
+  - Owner checklist for putting Sluice live (`docs/ai/PROJECT_HOSTING.md`).
 - Security headers on every response (U-11, ADR-P1): HSTS (two years, `includeSubDomains`, no preload),
   `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy`
   and a baseline CSP that blocks framing, plugins and `<base>`. The site routes get a stricter CSP (scripts,

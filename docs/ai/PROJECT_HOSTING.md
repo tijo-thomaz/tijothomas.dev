@@ -60,3 +60,40 @@ project follows. Specs: `specs/projects.md` (PROJ-AC-01..16).
    and Preview), redeploy, then check `https://tijothomas.dev/play/<slug>` and
    `curl -I https://tijothomas.dev/play/<slug>`: it must show the portfolio's `X-Robots-Tag: noindex`
    and the zone CSP (one `Content-Security-Policy` header).
+
+## Owner checklist: putting Sluice live at /play/sluice (U-16)
+Until step 5 is done, `/play/sluice` stays the "Demo coming soon" page and no card shows "Play".
+Nothing on the portfolio needs a code change for this; only the env var.
+
+**Before you start:** the Sluice repo has been through `docs/ai/sluice/SLUICE_REPO_PROMPT.md` and
+`SLUICE_DEPLOY_PROMPT.md` (Vite base `/play/sluice/`, WebAssembly engine, `vercel.json` from the
+contract above), and its build passes locally.
+
+1. **Create the Sluice Vercel project.** Vercel → Add New → Project → import the Sluice GitHub repo
+   (it is private, P-07; Vercel's Hobby plan can import private repos from your own account). Use
+   the root directory, build command and output directory the Sluice repo's deploy steps name
+   (for the contract layout: output directory `dist`). Add no environment variables: the demo has
+   no secrets.
+2. **Keep the production domain public.** Settings → Deployment Protection: protection may cover
+   preview deployments, but the production domain must load without a Vercel login, because the
+   portfolio proxies to it.
+3. **Note the production domain.** Settings → Domains, for example `sluice-abc.vercel.app`. Not a
+   per-deployment URL (`sluice-git-…` or `sluice-<hash>-…`): those change and sit behind the login.
+4. **Check the zone on its own.** Open `https://<domain>/play/sluice`, run one example, then reload a
+   deep route. Both must work without a redirect to `/play/sluice/`.
+5. **Point the portfolio at it.** Vercel → the portfolio project → Settings → Environment Variables:
+   `SLUICE_ORIGIN` = `https://<domain>` (no path, no trailing slash), for Production and Preview.
+   Then Deployments → latest → Redeploy: the value is read at build time. A wrong value fails that
+   build and names `SLUICE_ORIGIN`; the live site stays on the previous deployment.
+6. **Verify on tijothomas.dev.**
+   - `curl -sI https://tijothomas.dev/play/sluice`: status 200; `x-robots-tag: noindex`; exactly one
+     `content-security-policy`, and it contains `'wasm-unsafe-eval'`; `strict-transport-security`
+     and `x-frame-options: DENY` present. Send me this output: it closes the open question in
+     threat-model §6.5 (whether Vercel applies the portfolio headers to a proxied response).
+   - `curl -sI https://tijothomas.dev/play/sluice/`: 308 to `/play/sluice`.
+   - In the browser: `/play/sluice` runs an example with 0 errors in the console; `/projects`, the
+     home card and `/work/sluice` now show "Play".
+7. **Rollback:** delete `SLUICE_ORIGIN` and redeploy. `/play/sluice` is the in-site page again.
+
+If step 6 shows no portfolio CSP or a second CSP from the zone, stop and tell me before sharing
+the link: the zone must then send the headers itself (contract rule 4).

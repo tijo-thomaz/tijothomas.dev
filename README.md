@@ -155,6 +155,11 @@ npm run gates -- --unit U-01 --base 35521e2 --only CG2_lint,spec
   scans. Install it to run those gates; a blocked gate never counts as a pass.
 - `lighthouse` is enforced (SEO-AC-10): mobile, median of 3 runs on `/`, with Performance,
   Accessibility, Best Practices and SEO each ≥ 95, CLS ≤ 0.05, LCP ≤ 2.5 s and TBT ≤ 150 ms.
+  `lighthouse_projects` and `lighthouse_case_study` apply the same budgets to `/projects` and
+  `/work/sluice` (PROJ-AC-15; `--path`; in Git Bash set `MSYS_NO_PATHCONV=1` when running it by hand).
+- `third_party` is enforced (PROJ-AC-14): `/projects`, `/work/sluice` and `/play/sluice` answer 200 from
+  `next start` and their server HTML loads no script from another host. `use_client` also requires
+  those three to be prerendered static.
 - SEO: head tags for `/` come from `profile.seo` (`src/app/(site)/page.tsx` metadata). Also from
   content: `opengraph-image.tsx` (1200×630, bundled font, no network fetch), `src/app/sitemap.ts` and
   `robots.ts`, and the `Person` JSON-LD. JSON-LD is written only through `src/lib/json-ld.ts`, which

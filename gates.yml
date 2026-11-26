@@ -113,3 +113,18 @@ gates:
     enforce: true
     evidence: SEO-AC-09 server HTML of / holds every string rendered from src/content (SHOW_PLANNED respected); enforced from U-07
     timeout: 120
+  - id: third_party
+    cmd: node scripts/check-third-party.mjs --out {evidence}
+    enforce: true
+    evidence: PROJ-AC-14 /projects, /work/sluice and /play/sluice answer 200 and load no script from another host (next start; static and use-client halves in use_client); from U-16
+    timeout: 120
+  - id: lighthouse_projects
+    cmd: node scripts/lighthouse.mjs --path /projects --runs 3 --out {evidence}/lighthouse --name lighthouse-projects
+    enforce: true
+    evidence: PROJ-AC-15 mobile median of 3 on /projects (next start); same budgets as SEO-AC-10; from U-16
+    timeout: 900
+  - id: lighthouse_case_study
+    cmd: node scripts/lighthouse.mjs --path /work/sluice --runs 3 --out {evidence}/lighthouse --name lighthouse-work-sluice
+    enforce: true
+    evidence: PROJ-AC-15 mobile median of 3 on /work/sluice (next start); same budgets as SEO-AC-10; from U-16
+    timeout: 900

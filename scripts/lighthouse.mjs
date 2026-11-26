@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Lighthouse gate (mobile, median of N runs). Report-only in gates.yml until U-09 enforces it.
-// Usage: node scripts/lighthouse.mjs [--url <url>] [--runs 3] [--out <dir>] [--name lighthouse] [--root <dir>]
+// Usage: node scripts/lighthouse.mjs [--url <url>] [--path /page] [--runs 3] [--out <dir>] [--name lighthouse] [--root <dir>]
 //   no --url: starts `next start` on a free port from the existing build (CG1 must have run).
+//   --path: the page to audit on that server (default `/`; PROJ-AC-15 uses /projects and /work/sluice).
 // Writes <out>/<name>.json (per-run numbers, medians, thresholds, pass) and the median run's
 // <name>.report.json / <name>.report.html. Thresholds: Performance, Accessibility, Best Practices
 // and SEO each >= 95; CLS <= 0.05, LCP <= 2500 ms, TBT <= 150 ms. Exit 0 only if all hold.
@@ -75,8 +76,14 @@ function keepMedianRun(results) {
   return pick.run;
 }
 
+const pagePath = opts.get('--path', '/');
+// Git Bash rewrites a leading-slash argument into a Windows path ("C:/Program Files/Git/projects").
+if (!/^\/(?!\/)[^:\\]*$/.test(pagePath)) {
+  console.error(`--path must be a site path such as /projects (got "${pagePath}"; in Git Bash set MSYS_NO_PATHCONV=1)`);
+  process.exit(2);
+}
 const server = opts.get('--url') ? null : await startNext(root);
-const url = opts.get('--url') ?? server.url;
+const url = opts.get('--url') ?? new URL(pagePath, server.url).href;
 fs.mkdirSync(outDir, { recursive: true });
 try {
   const results = [];
@@ -85,7 +92,7 @@ try {
   const medianRun = keepMedianRun(results);
   const pass = checks.every(([, ok]) => ok);
   writeJson(path.join(outDir, `${name}.json`), {
-    url: opts.get('--url') ?? '/ (next start, local production build)', tool: LIGHTHOUSE, formFactor: results[0].formFactor,
+    url: opts.get('--url') ?? `${pagePath} (next start, local production build)`, tool: LIGHTHOUSE, formFactor: results[0].formFactor,
     runs: results.map(({ base: _b, ...r }) => r), medianRun, median: med, thresholds: { minScore: MIN_SCORE, ...MAX }, pass,
   });
   for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} lighthouse mobile median of ${runs}: ${label}`);

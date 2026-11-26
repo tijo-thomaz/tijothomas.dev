@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Lighthouse gate (mobile, median of N runs). Report-only in gates.yml until U-09 enforces it.
-// Usage: node scripts/lighthouse.mjs [--url <url>] [--path /page] [--runs 3] [--out <dir>] [--name lighthouse] [--root <dir>]
+// Lighthouse gate (mobile, median of N runs). Enforced in gates.yml since U-09 (SEO-AC-10) and for the
+// projects pages since U-16 (PROJ-AC-15).
+// Usage: node scripts/lighthouse.mjs [--url <url> | --path /page] [--runs 3] [--out <dir>] [--name lighthouse] [--root <dir>]
 //   no --url: starts `next start` on a free port from the existing build (CG1 must have run).
-//   --path: the page to audit on that server (default `/`; PROJ-AC-15 uses /projects and /work/sluice).
+//   --path: the page to audit on that server (default `/`). --url and --path together exit 2.
 // Writes <out>/<name>.json (per-run numbers, medians, thresholds, pass) and the median run's
 // <name>.report.json / <name>.report.html. Thresholds: Performance, Accessibility, Best Practices
 // and SEO each >= 95; CLS <= 0.05, LCP <= 2500 ms, TBT <= 150 ms. Exit 0 only if all hold.
@@ -11,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { blocked, cliOptions, median, startNext, writeJson } from './lib/gate-utils.mjs';
+import { auditUrl, blocked, cliOptions, median, startNext, writeJson } from './lib/gate-utils.mjs';
 
 const LIGHTHOUSE = 'lighthouse@13.6.0';
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
@@ -76,14 +77,16 @@ function keepMedianRun(results) {
   return pick.run;
 }
 
-const pagePath = opts.get('--path', '/');
-// Git Bash rewrites a leading-slash argument into a Windows path ("C:/Program Files/Git/projects").
-if (!/^\/(?!\/)[^:\\]*$/.test(pagePath)) {
-  console.error(`--path must be a site path such as /projects (got "${pagePath}"; in Git Bash set MSYS_NO_PATHCONV=1)`);
+const target = { url: opts.get('--url'), path: opts.get('--path') };
+const pagePath = target.path ?? '/';
+try {
+  auditUrl({ ...target, serverUrl: 'http://127.0.0.1/' }); // validate before starting a server
+} catch (e) {
+  console.error(e.message);
   process.exit(2);
 }
-const server = opts.get('--url') ? null : await startNext(root);
-const url = opts.get('--url') ?? new URL(pagePath, server.url).href;
+const server = target.url ? null : await startNext(root);
+const url = auditUrl({ ...target, serverUrl: server?.url });
 fs.mkdirSync(outDir, { recursive: true });
 try {
   const results = [];

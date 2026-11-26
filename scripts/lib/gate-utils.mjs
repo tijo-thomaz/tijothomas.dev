@@ -70,6 +70,21 @@ export async function startNext(root, { timeoutMs = 60000 } = {}) {
   return { url, stop };
 }
 
+/**
+ * The URL a runtime gate audits (U-16): `url` as given, or `path` (default `/`) on the local
+ * `serverUrl`. Git Bash rewrites a leading-slash argument into a Windows path, so anything but a
+ * plain site path throws; `url` and `path` together throw (one would be ignored).
+ */
+export function auditUrl({ url, path: pagePath, serverUrl }) {
+  if (url && pagePath) throw new Error('pass --url or --path, not both');
+  if (url) return url;
+  const p = pagePath ?? '/';
+  if (!/^\/(?!\/)[^:\\]*$/.test(p)) {
+    throw new Error(`--path must be a site path such as /projects (got "${p}"; in Git Bash set MSYS_NO_PATHCONV=1)`);
+  }
+  return new URL(p, serverUrl).href;
+}
+
 export const median = (nums) => {
   const s = [...nums].sort((a, b) => a - b);
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;

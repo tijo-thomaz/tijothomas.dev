@@ -62,18 +62,24 @@ project follows. Specs: `specs/projects.md` (PROJ-AC-01..16).
    and the zone CSP (one `Content-Security-Policy` header).
 
 ## Owner checklist: putting Sluice live at /play/sluice (U-16)
-Until step 5 is done, `/play/sluice` stays the "Demo coming soon" page and no card shows "Play".
-Nothing on the portfolio needs a code change for this; only the env var.
+Until step 7 is done, `/play/sluice` on tijothomas.dev stays the "Demo coming soon" page and no card
+shows "Play". The headers are checked on a **preview** first (threat-model §6.5): if Vercel did not
+apply the portfolio's CSP to the proxied demo, demo code would run on tijothomas.dev unrestricted.
 
-**Before you start:** the Sluice repo has been through `docs/ai/sluice/SLUICE_REPO_PROMPT.md` and
-`SLUICE_DEPLOY_PROMPT.md` (Vite base `/play/sluice/`, WebAssembly engine, `vercel.json` from the
-contract above), and its build passes locally.
+**Before you start:**
+- The `projects-platform` branch is merged and live on tijothomas.dev (it adds the `/play` rewrite,
+  its CSP and the fallback page). Until then the env var does nothing.
+- The Sluice repo meets the contract above, not only `docs/ai/sluice/SLUICE_DEPLOY_PROMPT.md`. That
+  prompt does not cover contract rule 1: give the Sluice session this file too, so it sets Vite
+  `build.outDir: 'dist/play/sluice'` and adds the `vercel.json` with `trailingSlash: false`. The demo's
+  entry URL is `/play/sluice`, without the trailing slash the prompt shows.
+- The Sluice build passes locally.
 
 1. **Create the Sluice Vercel project.** Vercel → Add New → Project → import the Sluice GitHub repo
-   (it is private, P-07; Vercel's Hobby plan can import private repos from your own account). Use
-   the root directory, build command and output directory the Sluice repo's deploy steps name
-   (for the contract layout: output directory `dist`). Add no environment variables: the demo has
-   no secrets.
+   (it is private, P-07; Vercel's Hobby plan can import private repos from your own account).
+   Root directory: the folder that holds the Vite app (`web/` in the deploy prompt). Output
+   directory: `dist`. Build command: the one the Sluice repo's README names (it must also build the
+   WebAssembly file). Add no environment variables: the demo has no secrets.
 2. **Keep the production domain public.** Settings → Deployment Protection: protection may cover
    preview deployments, but the production domain must load without a Vercel login, because the
    portfolio proxies to it.
@@ -81,19 +87,27 @@ contract above), and its build passes locally.
    per-deployment URL (`sluice-git-…` or `sluice-<hash>-…`): those change and sit behind the login.
 4. **Check the zone on its own.** Open `https://<domain>/play/sluice`, run one example, then reload a
    deep route. Both must work without a redirect to `/play/sluice/`.
-5. **Point the portfolio at it.** Vercel → the portfolio project → Settings → Environment Variables:
-   `SLUICE_ORIGIN` = `https://<domain>` (no path, no trailing slash), for Production and Preview.
-   Then Deployments → latest → Redeploy: the value is read at build time. A wrong value fails that
-   build and names `SLUICE_ORIGIN`; the live site stays on the previous deployment.
-6. **Verify on tijothomas.dev.**
-   - `curl -sI https://tijothomas.dev/play/sluice`: status 200; `x-robots-tag: noindex`; exactly one
-     `content-security-policy`, and it contains `'wasm-unsafe-eval'`; `strict-transport-security`
-     and `x-frame-options: DENY` present. Send me this output: it closes the open question in
-     threat-model §6.5 (whether Vercel applies the portfolio headers to a proxied response).
-   - `curl -sI https://tijothomas.dev/play/sluice/`: 308 to `/play/sluice`.
-   - In the browser: `/play/sluice` runs an example with 0 errors in the console; `/projects`, the
-     home card and `/work/sluice` now show "Play".
-7. **Rollback:** delete `SLUICE_ORIGIN` and redeploy. `/play/sluice` is the in-site page again.
+5. **Preview first.** Vercel → the portfolio project → Settings → Environment Variables:
+   `SLUICE_ORIGIN` = `https://<domain>` (no path, no trailing slash), for **Preview only**. Then
+   Deployments → pick a **Preview** deployment → ⋯ → Redeploy (the value is read at build time). A
+   wrong value fails that build and names `SLUICE_ORIGIN`.
+6. **Check the headers on that preview.** Preview URLs sit behind your Vercel login, so open
+   `<preview URL>/play/sluice` in a browser where you are logged in to Vercel → DevTools → Network →
+   the `sluice` document → Response Headers:
+   - exactly one `content-security-policy`, containing `'wasm-unsafe-eval'` and `default-src 'self'`;
+   - `x-robots-tag: noindex`, `strict-transport-security` and `x-frame-options: DENY`;
+   - the demo runs an example with 0 errors in the console.
 
-If step 6 shows no portfolio CSP or a second CSP from the zone, stop and tell me before sharing
-the link: the zone must then send the headers itself (contract rule 4).
+   Copy those headers to me: they close threat-model §6.5. **If the portfolio CSP is missing or there
+   are two CSPs, stop here** and tell me: the zone must then send the headers itself (contract
+   rule 4). Delete the Preview variable meanwhile.
+7. **Then production.** Add `Production` to the same variable. Deployments → filter **Production** →
+   the current production deployment → ⋯ → Redeploy. (Redeploying "the latest" deployment may pick a
+   preview and leave tijothomas.dev unchanged.) The live site stays on the previous deployment if
+   the build fails.
+8. **Verify on tijothomas.dev.**
+   - `curl -sI https://tijothomas.dev/play/sluice`: the same headers as step 6, status 200.
+   - `curl -sI https://tijothomas.dev/play/sluice/`: 308 to `/play/sluice`.
+   - In the browser: `/projects`, the home card and `/work/sluice` now show "Play".
+9. **Rollback:** delete `SLUICE_ORIGIN` (both environments) and redeploy production as in step 7.
+   `/play/sluice` is the in-site page again.

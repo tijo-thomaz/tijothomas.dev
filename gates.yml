@@ -116,7 +116,7 @@ gates:
   - id: third_party
     cmd: node scripts/check-third-party.mjs --out {evidence}
     enforce: true
-    evidence: PROJ-AC-14 /projects, /work/sluice and /play/sluice answer 200 and load no script from another host (next start; static and use-client halves in use_client); from U-16
+    evidence: PROJ-AC-14 /projects, /work/sluice and /play/sluice answer 200 and their server HTML loads no script from another host (next start). Static and use-client halves in use_client; runtime script requests in e2e/projects.spec.ts; from U-16
     timeout: 120
   - id: lighthouse_projects
     cmd: node scripts/lighthouse.mjs --path /projects --runs 3 --out {evidence}/lighthouse --name lighthouse-projects

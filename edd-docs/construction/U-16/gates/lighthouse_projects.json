@@ -1,0 +1,22 @@
+{
+  "id": "lighthouse_projects",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/lighthouse.mjs --path /projects --runs 3 --out edd-docs/construction/U-16/gates/lighthouse --name lighthouse-projects",
+  "evidence": "PROJ-AC-15 mobile median of 3 on /projects (next start); same budgets as SEO-AC-10; from U-16",
+  "base": "0f49abe",
+  "startedAt": "2026-11-26T09:58:28.225Z",
+  "durationMs": 49470,
+  "outputTail": [
+    "PASS lighthouse mobile median of 3: performance 99 >= 95",
+    "PASS lighthouse mobile median of 3: accessibility 100 >= 95",
+    "PASS lighthouse mobile median of 3: best-practices 96 >= 95",
+    "PASS lighthouse mobile median of 3: seo 100 >= 95",
+    "PASS lighthouse mobile median of 3: CLS 0 <= 0.05",
+    "PASS lighthouse mobile median of 3: LCP 786 ms <= 2500 ms",
+    "PASS lighthouse mobile median of 3: TBT 148 ms <= 150 ms",
+    "evidence: edd-docs/construction/U-16/gates/lighthouse/lighthouse-projects.json"
+  ],
+  "log": "edd-docs/construction/U-16/gates/lighthouse_projects.log"
+}

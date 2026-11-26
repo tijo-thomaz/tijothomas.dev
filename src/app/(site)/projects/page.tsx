@@ -9,14 +9,12 @@ import { visible } from '@/lib/visible';
 
 import type { Metadata } from 'next';
 
-const url = `${siteUrl}/projects`;
-
-// PROJ-AC-16: indexable, with its own title, description and canonical.
+// PROJ-AC-16: indexable, with its own title, description and canonical. No `openGraph` object here: it
+// would replace the inherited one and drop the og:image of opengraph-image.tsx (U-15 review #1).
 export const metadata: Metadata = {
   title: profile.labels.projects,
   description: profile.sections.work.intro,
-  alternates: { canonical: url },
-  openGraph: { type: 'website', url, title: profile.labels.projects, description: profile.sections.work.intro },
+  alternates: { canonical: `${siteUrl}/projects` },
 };
 
 // PROJ-AC-07: /projects, one card per visible registry item. A static server page; SHOW_PLANNED and

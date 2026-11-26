@@ -7,8 +7,10 @@ const PAD = 2;
 
 // PROJ-AC-08: a linear flow as a server-rendered SVG, one box per node from top to bottom. No script,
 // no external asset; it scales down to the column width. Colours come from CSS (theme tokens).
+// role="img" hides the box text from assistive tech, so <desc> repeats the steps in order (review #4).
 export function FlowDiagram({ diagram, id }: { diagram: Flow; id: string }) {
   const titleId = `${id}-title`;
+  const descId = `${id}-desc`;
   const height = diagram.nodes.length * (BOX + GAP) - GAP + PAD * 2;
   return (
     <svg
@@ -16,8 +18,10 @@ export function FlowDiagram({ diagram, id }: { diagram: Flow; id: string }) {
       viewBox={`0 0 ${WIDTH} ${height}`}
       role="img"
       aria-labelledby={titleId}
+      aria-describedby={descId}
     >
       <title id={titleId}>{diagram.title}</title>
+      <desc id={descId}>{diagram.nodes.join(' → ')}</desc>
       {diagram.nodes.map((node, i) => {
         const y = PAD + i * (BOX + GAP);
         return (

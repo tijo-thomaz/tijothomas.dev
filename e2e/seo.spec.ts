@@ -41,6 +41,9 @@ for (const [path, title] of [['/projects', 'Projects'], ['/work/sluice', 'Sluice
     await expect(page).toHaveTitle(`${title} · Tijo Thomas`);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tijothomas.dev${path}`);
+    // U-15 review #1: a page-level openGraph object must not drop the inherited share image.
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   });
 }
 

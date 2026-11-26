@@ -38,7 +38,7 @@ prerendered.
     and `Cross-Origin-Opener-Policy: same-origin`;
   - a CSP of `frame-ancestors 'none'; object-src 'none'; base-uri 'none'`. It restricts no scripts or
     connections, so the terminal is unchanged.
-- **Site CSP** (`/`, `/privacy`, `/work/*`, `/writing/*`, the OG image, the sitemap and robots): a later rule
+- **Site CSP** (`/`, `/privacy`, `/projects`, `/work/*`, `/writing/*`, the OG image, the sitemap and robots): a later rule
   overrides the baseline CSP.
   - `script-src 'self' 'unsafe-inline'`: Next's inline RSC data needs `'unsafe-inline'` on a static page.
   - `connect-src`, `img-src` and `font-src` are `'self'`. Vercel Analytics is first-party.
@@ -159,7 +159,9 @@ npm run gates -- --unit U-01 --base 35521e2 --only CG2_lint,spec
   content: `opengraph-image.tsx` (1200×630, bundled font, no network fetch), `src/app/sitemap.ts` and
   `robots.ts`, and the `Person` JSON-LD. JSON-LD is written only through `src/lib/json-ld.ts`, which
   escapes `<`; it is the one file allowed `dangerouslySetInnerHTML` (PLAT-AC-23).
-  `/work/<slug>` and `/writing/<slug>` serve one noindex placeholder each, and any other slug is a 404.
+  `/writing/<slug>` serves one noindex placeholder. `/work/<slug>` serves the case study of each visible
+  project with `caseStudy: true` (indexable; content in `src/content/case-studies/<slug>.ts`). Any
+  other slug is a 404. The sitemap lists `/`, `/projects` and the case studies, never `/play/`.
 - `view-source` is enforced (SEO-AC-09). It fetches `/` from `next start` with no JavaScript and checks
   that every string the page renders from `src/content` is in the server HTML
   (`scripts/lib/content-strings.mjs`, respecting `SHOW_PLANNED`). It names any missing string.

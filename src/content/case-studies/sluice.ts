@@ -72,7 +72,7 @@ export const sluiceCaseStudy: CaseStudy = {
       heading: 'Target architecture', // P-10 (§3)
       diagram: {
         title: 'Target flow: everything the agent reads passes through Sluice', // P-10 (§3)
-        nodes: ['Everything the agent reads', '1 Normalise', '2 Detect', '3 Policy decision', '4 Action', 'AI agent or model', '5 Output guard', 'Reply or action'], // P-10 (§3)
+        nodes: ['Everything the agent reads', '1 Normalise', '2 Detect', '3 Policy decision', '4 Action (block: stop + reason)', 'AI agent or model', '5 Output guard', 'Reply or action'], // P-10 (§3; a blocked input stops at 4)
       },
       parts: [
         { title: 'Normalise', text: 'Undo tricks before checking. Remove invisible characters, fold look-alike letters, decode base64 or hex segments, fold "l33t" spelling.' }, // P-10 (§3)

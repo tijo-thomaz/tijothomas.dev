@@ -26,17 +26,16 @@ export function generateStaticParams() {
   return caseStudyItems(work, isShowPlanned(process.env.SHOW_PLANNED)).map((w) => ({ slug: w.slug }));
 }
 
-// PROJ-AC-16: indexable, with its own title, description and canonical.
+// PROJ-AC-16: indexable, with its own title, description and canonical. No `openGraph` object here: it
+// would replace the inherited one and drop the og:image of opengraph-image.tsx (U-15 review #1).
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const page = pageFor(slug);
   if (!page) return {};
-  const url = `${siteUrl}/work/${slug}`;
   return {
     title: page.item.name,
     description: page.study.description,
-    alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: page.item.name, description: page.study.description },
+    alternates: { canonical: `${siteUrl}/work/${slug}` },
   };
 }
 

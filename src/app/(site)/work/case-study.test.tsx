@@ -71,6 +71,20 @@ describe('/work/sluice content', () => {
     }
   });
 
+  it('PROJ-AC-08 each diagram describes its steps in order for assistive tech (U-15 review #4)', async () => {
+    const svgs = Array.from((await renderPage()).querySelectorAll('svg[role="img"]'));
+    const flows = [cs.architecture.today.diagram, cs.architecture.target.diagram];
+    svgs.forEach((svg, i) => {
+      const id = svg.getAttribute('aria-describedby') ?? '';
+      expect(svg.querySelector(`desc[id="${id}"]`)?.textContent).toBe(flows[i].nodes.join(' → '));
+    });
+  });
+
+  it('PROJ-AC-08 P-10 the Trade-offs section is labelled Planned (the decisions are the target design, U-15 review #2)', async () => {
+    const trade = section(await renderPage(), 'Trade-offs');
+    expect(trade?.querySelector('.badge, [class*="badge"]')?.textContent).toBe(profile.labels.workStatus.planned);
+  });
+
   it('PROJ-AC-09 SEC-11 every source renders as a link with rel noopener noreferrer', async () => {
     const why = section(await renderPage(), 'Why it matters');
     if (!why) throw new Error('no Why it matters section');

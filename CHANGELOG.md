@@ -11,6 +11,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
     soon" page links to the case study. A value that is not a bare `https://` origin fails the build.
   - `/play/*` is `noindex` and gets a same-origin CSP; `'wasm-unsafe-eval'` only for WebAssembly demos.
   - `docs/ai/PROJECT_HOSTING.md`: the contract every mini project follows.
+  - `/projects` (U-15): one card per visible project, with "Read the case study" and, once the demo is
+    deployed, "Play".
+  - `/work/sluice` case study (U-15): Problem, Why it matters (with sources), Architecture (today and the
+    planned target, server-rendered SVG diagrams), Evaluation ("Evaluation in progress") and Trade-offs.
+    Text from the owner's `docs/ai/sluice/ARCHITECTURE.md` only.
+  - The sitemap lists `/projects` and the case studies.
 - Security headers on every response (U-11, ADR-P1): HSTS (two years, `includeSubDomains`, no preload),
   `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy`
   and a baseline CSP that blocks framing, plugins and `<base>`. The site routes get a stricter CSP (scripts,
@@ -101,6 +107,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - PromptShield is now **Sluice** ("Guardrail gateway for AI agents", formerly PromptShield), status
   "In progress": its old deployments are gone (P-01..P-04). `/work/promptshield` redirects (308) to
   `/work/sluice` (U-13, U-14).
+- `/work/<slug>` now serves case studies (indexable) instead of a noindex placeholder; SEO-AC-07
+  amended (U-15). The home Sluice card links to its case study.
+- `<body>` has `suppressHydrationWarning`, so attributes added by browser extensions (for example
+  ColorZilla) no longer show as a hydration error in development.
 - `siteUrl` in `src/lib/site.ts` now comes from `profile.siteUrl` (U-05).
 - `check-unreachable` no longer treats tests of keep-listed modules as tests of dead code (U-05).
 - The terminal no longer shows an email address, phone number or WhatsApp link: `contact`, the resume

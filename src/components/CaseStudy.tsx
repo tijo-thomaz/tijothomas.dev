@@ -63,9 +63,13 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
   );
 }
 
-function TradeOffs({ t }: { t: Study['tradeOffs'] }) {
+// The §6 decisions describe the target design, so they carry the Planned badge too (U-15 review #2).
+function TradeOffs({ t, planned }: { t: Study['tradeOffs']; planned: string }) {
   return (
     <Section id="cs-trade-offs" heading={t.heading}>
+      <p>
+        <StatusBadge text={planned} tone="planned" />
+      </p>
       <dl className="case-list">
         {t.decisions.map((d) => (
           <div key={d.decision} className="case-row">
@@ -158,7 +162,7 @@ export function CaseStudy(props: Props) {
           <Section id="cs-evaluation" heading={evaluation.heading}>
             <p>{evaluation.status}</p>
           </Section>
-          <TradeOffs t={study.tradeOffs} />
+          <TradeOffs t={study.tradeOffs} planned={labels.workStatus.planned} />
         </article>
       </main>
       <Footer

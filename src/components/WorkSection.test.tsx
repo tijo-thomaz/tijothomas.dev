@@ -150,7 +150,7 @@ describe('WorkSection', () => {
     renderSection(sluice);
     const slide = screen.getByRole('group', { name: 'Evidence-Driven Delivery, 3 of 3' });
     expect(slide.textContent).toContain('7 of 10 are linked to a test or an automated check.');
-    expect(slide.textContent).toContain('The other 3 are planned upkeep work.');
+    expect(slide.textContent).toContain('The other 3 have no test or check yet.');
     expect(slide.querySelectorAll('.square')).toHaveLength(10);
     expect(slide.querySelectorAll('.square--linked')).toHaveLength(7);
   });

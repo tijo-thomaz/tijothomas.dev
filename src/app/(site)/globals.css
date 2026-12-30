@@ -47,6 +47,11 @@ body {
   cursor: pointer;
 }
 
+/* Safari stops announcing a list when its style is `none`; an empty string keeps it. */
+:where(ol, ul) {
+  list-style-type: '';
+}
+
 /* RED-AC-04, UI-AC-11: the page fills the window, so nothing is empty below the footer. */
 main {
   flex: 1 0 auto;

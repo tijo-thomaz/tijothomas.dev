@@ -23,5 +23,6 @@ export default function TerminalPage() {
   const sluice = work.find((item) => item.slug === 'sluice');
   if (!sluice) throw new Error('src/content/work.ts has no item with the slug "sluice"');
   const shownPosts = visible(posts, isShowPlanned(process.env.SHOW_PLANNED));
-  return <Terminal content={terminalContent({ profile, experience, posts: shownPosts, sluice, showcase })} />;
+  const content = terminalContent({ profile, experience, posts: shownPosts, sluice, showcase });
+  return <Terminal content={content} help={showcase.terminalHelp} />;
 }

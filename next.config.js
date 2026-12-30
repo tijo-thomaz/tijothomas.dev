@@ -16,8 +16,8 @@ const isDev = process.env.NODE_ENV === 'development';
 // The env as the config was loaded (once per build): demo origins such as SLUICE_ORIGIN.
 const buildEnv = { ...process.env };
 
-// §6.1 Baseline: every response, including /terminal, /api/* and 404s. Its CSP restricts no scripts,
-// styles or connections, so the terminal behaves exactly as before (RQ-11 a). No HSTS preload (SQ-03 a).
+// §6.1 Baseline: every response, including /terminal and 404s. Its CSP restricts no scripts,
+// styles or connections, so /terminal works without exceptions (RQ-11 a). No HSTS preload (SQ-03 a).
 const baseline = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },

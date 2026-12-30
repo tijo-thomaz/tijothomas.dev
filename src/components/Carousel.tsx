@@ -17,7 +17,7 @@ type Props = {
 // without this script; it adds the buttons and the arrow keys, and pauses a video when its slide leaves.
 // Nothing moves by itself. The <noscript> rule hides the controls when there is no script.
 export function Carousel({ slides, labels, children }: Props) {
-  const track = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLElement>(null);
   const { current, settled, go } = useCarousel(track, slides.length);
   const last = slides.length - 1;
   const steps = [
@@ -53,9 +53,9 @@ export function Carousel({ slides, labels, children }: Props) {
           ))}
         </div>
       </div>
-      <div ref={track} className="track">
+      <section ref={track} className="track" aria-label={labels.projects}>
         {children}
-      </div>
+      </section>
       <output className="sr-only">
         {settled === null ? '' : fill(labels.position, { name: slides[settled].name, n: settled + 1, total: slides.length })}
       </output>

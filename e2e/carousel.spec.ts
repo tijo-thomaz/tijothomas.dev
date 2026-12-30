@@ -46,6 +46,17 @@ test('RED-AC-07 the arrow keys move the focused scroller, and typing in the mess
   await expectSlide(page, 0);
 });
 
+test('RED-AC-07 the scroller has a name, and an arrow key with a modifier is left to the browser', async ({ page }) => {
+  await expect(page.locator('.track')).toHaveAccessibleName('Projects');
+  const handled = await page.locator('.track').evaluate((el) =>
+    ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'].map((key) => !el.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', [key]: true, bubbles: true, cancelable: true }),
+    )),
+  );
+  expect(handled).toEqual([false, false, false, false]);
+  await expectSlide(page, 0);
+});
+
 test('RED-AC-07 scrolling by hand (as a swipe does) snaps to the slide and marks its button', async ({ page }) => {
   await page.locator('.track').evaluate((el) => {
     const second = el.children[1] as HTMLElement;

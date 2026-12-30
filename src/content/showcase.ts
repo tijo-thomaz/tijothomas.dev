@@ -10,6 +10,23 @@ export const showcase: Showcase = {
     next: 'Next', // RED-AC-07
     position: '{name}, {n} of {total}', // P-25 (wording fixed by RED-AC-06)
   },
+  // What each terminal command prints, in the order of `help` and of the buttons.
+  terminalHelp: {
+    about: 'who I am', // P-25
+    highlights: 'the short version', // P-25
+    projects: 'my projects', // P-25
+    sluice: 'guardrail gateway', // P-25
+    zero: 'voice assistant', // P-25
+    edd: 'delivery plugin', // P-25
+    experience: 'every job, in full', // P-25
+    skills: 'what I work with', // P-25
+    process: 'how I work', // P-25
+    writing: 'my posts', // P-25
+    contact: 'how to reach me', // P-25
+    check: 'test a message', // P-25
+    help: 'every command', // P-25
+    clear: 'empty the screen', // P-25
+  },
   sluice: {
     shortName: 'Sluice', // P-01
     title: 'Try to trick an AI agent', // P-22
@@ -63,7 +80,7 @@ export const showcase: Showcase = {
     requirements: {
       title: "This website's own requirements", // P-25 (counts: RED-AC-14)
       linked: '{linked} of {total} are linked to a test or an automated check.', // P-25 (counts: RED-AC-14)
-      rest: 'The other {rest} are planned upkeep work.', // P-25 (counts: RED-AC-14)
+      rest: 'The other {rest} have no test or check yet.', // P-25 (counts: RED-AC-14)
     },
   },
 };

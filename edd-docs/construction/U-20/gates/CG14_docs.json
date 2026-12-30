@@ -1,0 +1,15 @@
+{
+  "id": "CG14_docs",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/check-docs.mjs --base 3ac75b2",
+  "evidence": "README.md and CHANGELOG.md updated in this change",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:22:23.172Z",
+  "durationMs": 359,
+  "outputTail": [
+    "PASS CG14 README.md and CHANGELOG.md updated in this change"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG14_docs.log"
+}

@@ -136,6 +136,14 @@ test('UI-AC-05 UI-AC-06 text links are underlined and at least 24px high', async
   }
 });
 
+test('UI-AC-01 UI-AC-02 the case study shows bullets and numbers', async ({ page }) => {
+  await page.goto('/work/sluice');
+  const markers = (selector: string) =>
+    page.locator(selector).evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).listStyleType))]);
+  expect(await markers('.case-bullets')).toEqual(['disc']);
+  expect(await markers('ol.case-steps')).toEqual(['decimal']);
+});
+
 test('UI-AC-03 every h4 of the case study is bold and no larger than an h3', async ({ page }) => {
   await page.goto('/work/sluice');
   const fonts = (selector: string) =>

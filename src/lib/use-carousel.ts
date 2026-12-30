@@ -32,7 +32,9 @@ function listen(track: HTMLElement, { onScroll, onStep }: Handlers) {
   track.tabIndex = 0;
   const onKeyDown = (event: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (event.target !== track || !step) return;
+    // With a modifier the key belongs to the browser: Alt+Left goes back.
+    const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+    if (event.target !== track || !step || modified) return;
     event.preventDefault();
     onStep(step);
   };
@@ -67,7 +69,7 @@ function useDebounced(callback: () => void, ms: number) {
  * `current` is the slide the buttons show. `settled` is the slide to announce: null until the visitor
  * moves the carousel, then updated once per move, when the scrolling has stopped.
  */
-export function useCarousel(ref: RefObject<HTMLDivElement | null>, count: number) {
+export function useCarousel(ref: RefObject<HTMLElement | null>, count: number) {
   const [current, setCurrent] = useState(0);
   const [settled, setSettled] = useState<number | null>(null);
   const shown = useRef(0); // the latest `current`, also between two renders (quick presses)

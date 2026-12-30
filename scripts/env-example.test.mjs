@@ -84,3 +84,12 @@ test('U-04 TERM-AC-03 the terminal layout openGraph url is the /terminal URL, no
 test('U-04 the terminal layout has no hidden SEO block', () => {
   assert.doesNotMatch(readText(`${T}/layout.tsx`), /seo-content/);
 });
+
+test('CONT-AC-14 no tracked file holds a personal email address or a real UK mobile number', () => {
+  // Ofcom reserves 07700 900000 to 900999 for examples. Reports of tools are full of long numbers.
+  const personal = /[\w.+-]+@(?:gmail|googlemail|outlook|hotmail|yahoo|icloud)\.\w+|(?:\+44[ .]?|\b0)7(?!700[ .]?900)\d{3}[ .]\d{3}[ .]?\d{3}\b/;
+  const text = walkRepo().filter((f) => /\.(?:md|mjs|js|ts|tsx|json|ya?ml|txt|vtt)$/.test(f) && !/\/gates\/|\.report\.|package-lock/.test(f));
+  assert.ok(text.length > 200, `only ${text.length} files`);
+  // The file name only: the output of a gate is public too.
+  assert.deepEqual(text.filter((f) => fs.existsSync(repoFile(f)) && personal.test(readText(f))), []);
+});

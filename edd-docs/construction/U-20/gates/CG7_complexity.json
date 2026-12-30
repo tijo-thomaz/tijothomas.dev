@@ -1,0 +1,17 @@
+{
+  "id": "CG7_complexity",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "npm run lint",
+  "evidence": "PLAT-AC-16 complexity 10, max-lines 400, function 50, params 4, depth 3 as Oxlint errors; exit 0",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:21:59.688Z",
+  "durationMs": 788,
+  "outputTail": [
+    "",
+    "> tijothomas.dev@1.0.0 lint",
+    "> oxlint --max-warnings 0"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG7_complexity.log"
+}

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Gate for RED-AC-24: every video in public/media is 1280x720 and at most 8 MB.
 // Usage: node scripts/check-media.mjs [--root <dir>]
-// Reads the size from the MP4 track header, so no video tool is needed. That no frame shows a list of
-// recent projects is a manual frame check; its result is in the unit evidence.
+// Reads the size from the MP4 track header, so no video tool is needed. That no frame shows the list of
+// recent projects is checked by eye and recorded in scripts/media-review.json with the file's hash, so a
+// replaced video fails until its frames are checked again.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cliOptions } from './lib/gate-utils.mjs';
@@ -34,14 +36,18 @@ export function videoSize(buf, start = 0, end = buf.length) {
   return null;
 }
 
-const dir = path.join(path.resolve(cliOptions().get('--root', process.cwd())), 'public/media');
+const root = path.resolve(cliOptions().get('--root', process.cwd()));
+const dir = path.join(root, 'public/media');
+const reviewFile = path.join(root, 'scripts/media-review.json');
+const reviewed = new Set((fs.existsSync(reviewFile) ? JSON.parse(fs.readFileSync(reviewFile, 'utf8')).videos : []).map((v) => `${v.file} ${v.sha256}`));
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.mp4')) : [];
 if (files.length === 0) console.log('FAIL RED-AC-24 public/media has no video');
 const results = files.map((file) => {
   const buf = fs.readFileSync(path.join(dir, file));
   const size = videoSize(buf);
-  const ok = size === '1280x720' && buf.length <= MAX_BYTES;
-  console.log(`${ok ? 'PASS' : 'FAIL'} RED-AC-24 ${file}: ${size}, ${(buf.length / 1024 / 1024).toFixed(2)} MB`);
+  const seen = reviewed.has(`${file} ${createHash('sha256').update(buf).digest('hex')}`);
+  const ok = size === '1280x720' && buf.length <= MAX_BYTES && seen;
+  console.log(`${ok ? 'PASS' : 'FAIL'} RED-AC-24 ${file}: ${size}, ${(buf.length / 1024 / 1024).toFixed(2)} MB, frames ${seen ? 'checked' : 'not checked'}`);
   return ok;
 });
 process.exitCode = files.length > 0 && results.every(Boolean) ? 0 : 1;

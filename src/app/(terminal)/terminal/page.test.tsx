@@ -6,9 +6,10 @@ import { experience } from '@/content/experience';
 import { profile } from '@/content/profile';
 import { showcase } from '@/content/showcase';
 import { checkMessage } from '@/lib/message-rules';
-import { COMMANDS } from '@/terminal/commands';
 
 import TerminalPage from './page';
+
+const COMMANDS = Object.keys(showcase.terminalHelp);
 
 const input = () => screen.getByRole<HTMLInputElement>('textbox', { name: /type a command/i });
 const log = () => screen.getByRole('log');
@@ -31,9 +32,9 @@ beforeEach(() => {
 describe('/terminal', () => {
   it('RED-AC-25 every command prints its own output', () => {
     render(<TerminalPage />);
-    const outputs = COMMANDS.filter((c) => c.name !== 'clear').map((c) => {
-      enter(c.name);
-      return newest().replace(`$ ${c.name}`, '');
+    const outputs = COMMANDS.filter((name) => name !== 'clear').map((name) => {
+      enter(name);
+      return newest().replace(`$ ${name}`, '');
     });
     expect(new Set(outputs).size).toBe(COMMANDS.length - 1);
     expect(outputs.filter((text) => text.length < 10)).toEqual([]);
@@ -58,6 +59,15 @@ describe('/terminal', () => {
     expect(newest()).toContain(profile.hero.intro);
     enter('zero');
     expect(newest()).toContain(showcase.zero.numbers);
+  });
+
+  it('RED-AC-26 help and the buttons show the texts of src/content', () => {
+    render(<TerminalPage />);
+    enter('help');
+    const lines = Object.entries(showcase.terminalHelp);
+    expect(newest()).toBe(`$ help${lines.map(([name, text]) => `${name}: ${text}`).join('')}`);
+    const buttons = within(screen.getByRole('navigation', { name: 'Commands' })).getAllByRole('button');
+    expect(buttons.map((b) => b.textContent)).toEqual(lines.map(([name, text]) => name + text));
   });
 
   it('TERM-AC-11 contact links to LinkedIn and GitHub only', () => {
@@ -117,7 +127,7 @@ describe('/terminal', () => {
     const { container } = render(<TerminalPage />);
     const hrefs = Array.from(container.querySelectorAll('header a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(['/', '/privacy']);
-    COMMANDS.filter((c) => c.name !== 'clear').forEach((c) => enter(c.name));
+    COMMANDS.filter((name) => name !== 'clear').forEach(enter);
     expect(container.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(screen.queryByRole('button', { name: /^(zoom|sound|version|chat|visit)/i })).toBeNull();
   });

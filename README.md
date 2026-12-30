@@ -11,7 +11,7 @@ All app code lives under `src/`; the repo root holds only config, docs and these
 
 | Folder | Holds | May import |
 |--------|-------|------------|
-| `src/app/(site)/` | public routes; its own root layout (no terminal CSS, theme or SEO block) | components, content, lib (never terminal or Supabase) |
+| `src/app/(site)/` | public routes; its own root layout (no terminal CSS, theme or SEO block) | components, content, lib (never terminal) |
 | `src/app/(terminal)/` | `/terminal`; root layout, metadata and content of the terminal | terminal, content, lib |
 | `src/components/` | site UI | anything except `src/terminal` |
 | `src/content/` | site content as typed data | `import type` only |
@@ -21,7 +21,7 @@ All app code lives under `src/`; the repo root holds only config, docs and these
 - `@/*` maps to `./src/*` (tsconfig and Vitest), e.g. `@/lib/site`, `@/terminal/commands`.
 - `src/components`, `src/content` and `src/lib` never import `src/terminal`; `src/terminal` never
   imports `src/components` or `src/content`; no import cycles (PLAT-AC-09, `check-imports`).
-  Nothing reachable from `(site)` imports `src/terminal` or Supabase (HOME-AC-04).
+  Nothing reachable from `(site)` imports `src/terminal` (HOME-AC-04).
 - The old terminal was moved into `src/terminal/` in one commit and later replaced (`specs/redesign.md`).
   `scripts/rename-exceptions.json` records each replaced file (PLAT-AC-10, `check-renames`).
 
@@ -148,7 +148,7 @@ npm run dev            # next dev
    `spec:check` counts only those: titles of `test`/`it`/`describe` (incl. `.skip`, `.each` …) in
    test files and `e2e/`, and string literals in other `scripts/**/*.mjs`. Comments never count.
 2. `specs/pending.txt` lists ACs whose unit is not built yet, one per line. When a unit lands,
-   delete its IDs from that file; it must be empty at the end of the redesign.
+   delete its IDs from that file. What is left is not built or not tested yet.
 3. `npm run spec:check` fails, naming the ID, when an AC is neither cited nor pending, when a test
    cites an unknown ID, or when `pending.txt` lists an ID that is already cited or does not exist.
 
@@ -174,6 +174,7 @@ npm run gates -- --unit U-01 --base 35521e2 --only CG2_lint,spec
 - `third_party` is enforced (PROJ-AC-14): `/projects`, `/work/sluice` and `/play/sluice` answer 200 from
   `next start` and their server HTML loads no script from another host. `use_client` also requires
   those three to be prerendered static.
+- `e2e` is enforced: every browser test in Chromium, and the carousel, timeline and terminal in Firefox and WebKit.
 - SEO: head tags for `/` come from `profile.seo` (`src/app/(site)/page.tsx` metadata). Also from
   content: `opengraph-image.tsx` (1200×630, bundled font, no network fetch), `src/app/sitemap.ts` and
   `robots.ts`, and the `WebSite` and `ProfilePage` JSON-LD (`specs/name-search.md`). JSON-LD is written only through `src/lib/json-ld.ts`, which

@@ -2,6 +2,7 @@
 // RED-AC-35 (Lighthouse on /terminal) and NAME-AC-08 (name search).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { makeFixture, removeFixture, readText, runScript } from './lib/test-utils.mjs';
 
 const box = (type, body) => {
@@ -17,8 +18,11 @@ function video(width, height, padding = 0) {
   const sound = box('trak', box('tkhd', Buffer.alloc(84)));
   return Buffer.concat([box('ftyp', Buffer.alloc(8)), box('moov', Buffer.concat([sound, box('trak', box('tkhd', tkhd))])), box('mdat', Buffer.alloc(padding))]);
 }
+const review = (buf) => ({
+  'scripts/media-review.json': JSON.stringify({ videos: [{ file: 'a.mp4', sha256: createHash('sha256').update(buf).digest('hex') }] }),
+});
 const check = (files) => {
-  const dir = makeFixture(files);
+  const dir = makeFixture({ ...review(files['public/media/a.mp4'] ?? ''), ...files });
   try { return runScript('check-media.mjs', ['--root', dir]); } finally { removeFixture(dir); }
 };
 
@@ -36,6 +40,12 @@ for (const [label, files] of [
   test(`RED-AC-24 check-media fails on ${label}`, () => assert.equal(check(files).status, 1));
 }
 
+test('RED-AC-24 check-media fails on a video whose frames nobody checked', () => {
+  const r = check({ 'public/media/a.mp4': video(1280, 720), ...review('another file') });
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /not checked/);
+});
+
 test('RED-AC-24 the committed videos pass', () => {
   const r = runScript('check-media.mjs', []);
   assert.equal(r.status, 0, r.out);
@@ -45,6 +55,7 @@ for (const [id, command] of [
   ['RED-AC-14', 'node scripts/spec-status.mjs --check'],
   ['RED-AC-24', 'node scripts/check-media.mjs'],
   ['RED-AC-34', 'npm run cqbp'],
+  ['RED-AC-37', 'npm run test:e2e'],
   ['RED-AC-35', '--path /terminal --only accessibility --runs 3'],
   ['NAME-AC-08', 'node scripts/seo-local.mjs'],
 ]) {

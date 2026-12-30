@@ -64,6 +64,14 @@ test('PROJ-AC-14 check-use-client fails when a page other than / reaches an isla
   });
 });
 
+test('PROJ-AC-14 check-use-client also checks the 404 page', () => {
+  withFiles({ ...island, ...listOf(entry), [`${SITE.split('/').slice(0, -1).join('/')}/global-not-found.tsx`]: useMenu }, (dir) => {
+    const r = check(dir);
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /global-not-found\.tsx reaches/);
+  });
+});
+
 for (const [label, files] of [
   ['has no reason', { ...island, ...listOf({ ...entry, reason: ' ' }) }],
   ['does not exist', listOf(entry)],

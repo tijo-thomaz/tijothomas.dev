@@ -140,7 +140,7 @@ gates:
   - id: media
     cmd: node scripts/check-media.mjs
     enforce: true
-    evidence: RED-AC-24 every video in public/media is 1280x720 and at most 8 MB. The frame check for the list of recent projects is manual, see the unit evidence
+    evidence: RED-AC-24 every video in public/media is 1280x720 and at most 8 MB. The frames were checked by eye; scripts/media-review.json records it with the hash of each file
     timeout: 60
   - id: CG15_cqbp
     cmd: npm run cqbp -- --out {evidence}/sonar.json
@@ -152,3 +152,8 @@ gates:
     enforce: true
     evidence: NAME-AC-08 npm run seo:check against next start prints 0 FAIL
     timeout: 120
+  - id: e2e
+    cmd: npm run test:e2e -- --reporter=list
+    enforce: true
+    evidence: RED-AC-37 every browser test passes in Chromium, and the carousel, timeline and terminal tests in Firefox and WebKit
+    timeout: 900

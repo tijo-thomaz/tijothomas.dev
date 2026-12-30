@@ -2,9 +2,9 @@
 
 import type { SyntheticEvent } from 'react';
 
-import type { Line, TerminalContent } from '@/lib/terminal-content';
+import type { Line, TerminalContent, TerminalHelp } from '@/lib/terminal-content';
 
-import { COMMANDS, lineFor } from './commands';
+import { lineFor } from './commands';
 import { ThemePicker } from './ThemePicker';
 import { type Entry, useTerminal } from './use-terminal';
 
@@ -87,13 +87,13 @@ function CommandLine({ value, setValue, run, onKeyDown }: CommandLineProps) {
   );
 }
 
-function CommandButtons({ run }: { run: (line: string) => void }) {
+function CommandButtons({ help, run }: { help: TerminalHelp; run: (line: string) => void }) {
   return (
     <nav aria-label="Commands" className="commands needs-script">
-      {COMMANDS.map(({ name, help }) => (
+      {Object.entries(help).map(([name, text]) => (
         <button key={name} type="button" className="command-button" onClick={() => run(lineFor(name))}>
           <span className="command-name">{name}</span>
-          <span className="command-help">{help}</span>
+          <span className="command-help">{text}</span>
         </button>
       ))}
     </nav>
@@ -102,7 +102,7 @@ function CommandButtons({ run }: { run: (line: string) => void }) {
 
 // RED-AC-25 to RED-AC-33: the terminal view. Same window, font and themes as the first version; the
 // text comes from src/content through `content`. It sends nothing.
-export function Terminal({ content }: { content: TerminalContent }) {
+export function Terminal({ content, help }: { content: TerminalContent; help: TerminalHelp }) {
   const { entries, log, ...commandLine } = useTerminal(content);
   return (
     <div className="page">
@@ -125,7 +125,7 @@ export function Terminal({ content }: { content: TerminalContent }) {
           </div>
           <CommandLine {...commandLine} />
         </div>
-        <CommandButtons run={commandLine.run} />
+        <CommandButtons help={help} run={commandLine.run} />
       </main>
     </div>
   );

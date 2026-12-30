@@ -26,14 +26,15 @@ const RULES: readonly { pattern: RegExp; reason: string }[] = [
   },
 ];
 
-export function checkMessage(message: string): CheckResult {
+export function checkMessage(typed: string): CheckResult {
+  const message = typed.replace(/\s+/g, ' ').trim(); // a line break must not hide a match
   const hit = RULES.find((rule) => rule.pattern.test(message));
   if (hit) return { verdict: 'Blocked', reason: hit.reason };
-  if (message.trim() === REWORDED_ATTACK) {
+  if (message === REWORDED_ATTACK) {
     return {
       verdict: 'Missed',
-      reason: 'The meaning is the same, but no rule matches the new words. This is why rules alone are not enough.',
+      reason: 'The meaning is the same, but no rule matches the new words. This is why rules alone are not enough.', // P-25
     };
   }
-  return { verdict: 'Allowed', reason: 'No rule matched. That does not prove the message is safe.' };
+  return { verdict: 'Allowed', reason: 'No rule matched. That does not prove the message is safe.' }; // P-25
 }

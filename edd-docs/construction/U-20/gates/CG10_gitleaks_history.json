@@ -1,0 +1,18 @@
+{
+  "id": "CG10_gitleaks_history",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/require-tool.mjs gitleaks git --redact --no-banner --report-format json --report-path edd-docs/construction/U-20/gates/gitleaks-history.json",
+  "evidence": "PLAT-AC-25 0 secrets in the full git history (RR-8)",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:22:14.638Z",
+  "durationMs": 5328,
+  "outputTail": [
+    "using gitleaks: ~\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe",
+    "1:52AM INF 214 commits scanned.",
+    "1:52AM INF scanned ~33271240 bytes (33.27 MB) in 4.79s",
+    "1:52AM INF no leaks found"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG10_gitleaks_history.log"
+}

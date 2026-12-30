@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "file": "zero-offline-demo.mp4",
+      "sha256": "ac098c231ec581405956c095a1e5a21311a1ca03e925017d4d5222b6b1452e66",
+      "checked": "2026-12-31",
+      "by": "build session (AI), frame by frame sheets",
+      "result": "Every 2.5 s, and every 0.5 s from 1:44 to the end. The list of recent projects is not shown. VS Code appears at 1:45 with the new file open. The first frame shows the desktop with app icons."
+    },
+    {
+      "file": "zero-voice-demo.mp4",
+      "sha256": "6f31d7dd0faed4db848bab7bf469c147695e8440f9d7d951c806726ed1ce346d",
+      "checked": "2026-12-31",
+      "by": "build session (AI), frame by frame sheets",
+      "result": "Every 2 s, and every 0.1 s from 1:04.4 to 1:06.1. The list is covered when VS Code fills the picture (1:05). In the small inset (from 0:34) it is too small to read."
+    }
+  ]
+}

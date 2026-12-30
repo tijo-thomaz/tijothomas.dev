@@ -42,7 +42,7 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
           <StatusBadge text={planned} tone="planned" />
         </p>
         <FlowDiagram diagram={target.diagram} id="cs-target" />
-        <ol>
+        <ol className="case-steps">
           {target.parts.map((s) => (
             <li key={s.title}>
               <strong>{s.title}</strong>
@@ -51,7 +51,7 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
           ))}
         </ol>
         <h4>{target.toolGateway.heading}</h4>
-        <ul>
+        <ul className="case-bullets">
           {target.toolGateway.items.map((t) => (
             <li key={t}>{t}</li>
           ))}
@@ -78,7 +78,7 @@ function TradeOffs({ t, planned }: { t: Study['tradeOffs']; planned: string }) {
         ))}
       </dl>
       <h3>{t.limitsHeading}</h3>
-      <ul>
+      <ul className="case-bullets">
         {t.limits.map((l) => (
           <li key={l}>{l}</li>
         ))}
@@ -116,13 +116,13 @@ function Header({ item, study, profile, playHref }: Props) {
 function WhyItMatters({ why }: { why: Study['whyItMatters'] }) {
   return (
     <Section id="cs-why" heading={why.heading}>
-      <ul>
+      <ul className="case-bullets">
         {why.items.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
       <h3>{why.sourcesHeading}</h3>
-      <ul>
+      <ul className="case-bullets">
         {why.sources.map((s) => (
           <li key={s.href}>
             <a href={s.href} rel="noopener noreferrer">

@@ -48,7 +48,8 @@ if (withBuild && !fs.existsSync(manifest)) {
   process.exit(2);
 }
 
-const start = walk(root).filter((f) => isCode(f) && !isTest(f) && inRoots(f, SITE_LAYERS));
+const NOT_FOUND = `${path.posix.dirname(site)}/global-not-found.tsx`; // the 404 page renders the site UI
+const start = walk(root).filter((f) => isCode(f) && !isTest(f) && (inRoots(f, SITE_LAYERS) || f === NOT_FOUND));
 
 /** Every module reached from `entries` through local imports, with its client modules and bad imports. */
 function closure(entries) {
@@ -77,7 +78,7 @@ const islandFile = path.join(root, 'scripts/client-islands.json');
 const islands = fs.existsSync(islandFile) ? JSON.parse(fs.readFileSync(islandFile, 'utf8')).islands : [];
 const listed = new Set(islands.map((entry) => entry.path));
 const homePage = `${site}/page.tsx`;
-const otherPages = start.filter((f) => f.startsWith(`${site}/`) && f !== homePage);
+const otherPages = start.filter((f) => f === NOT_FOUND || (f.startsWith(`${site}/`) && f !== homePage));
 
 let failed = false;
 const report = (name, problems) => {

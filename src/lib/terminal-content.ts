@@ -1,22 +1,13 @@
-import type { ExperienceEntry, Post, Profile, Showcase, WorkItem } from '@/content/types';
+import type { ExperienceEntry, Post, Profile, Showcase, TerminalCommand, WorkItem } from '@/content/types';
 import { formatRange } from '@/lib/format';
 
 /** One printed line. `title` is bold, `quiet` uses the second colour, `item` is a list entry. */
 export type Line = { kind: 'title' | 'quiet' | 'item'; text: string } | { kind: 'link'; text: string; href: string };
 
-/** The commands that print content. */
-export type ContentCommand =
-  | 'about'
-  | 'highlights'
-  | 'projects'
-  | 'sluice'
-  | 'zero'
-  | 'edd'
-  | 'experience'
-  | 'skills'
-  | 'process'
-  | 'writing'
-  | 'contact';
+export type TerminalHelp = Showcase['terminalHelp'];
+
+/** The commands that print content. `check` and `clear` do something instead. */
+export type ContentCommand = Exclude<TerminalCommand, 'check' | 'clear'>;
 
 /** What each of them prints, built from src/content on the server (RED-AC-26). */
 export type TerminalContent = Readonly<Record<ContentCommand, readonly Line[]>>;
@@ -50,6 +41,7 @@ export function terminalContent({ profile, experience, posts, sluice, showcase }
   const { zero, edd } = showcase;
   const place = [profile.location, relocation.summary, relocation.visaSponsorshipRequired ? relocation.visaLabel : null];
   return {
+    help: Object.entries(showcase.terminalHelp).map(([name, text]) => item(`${name}: ${text}`)),
     about: [title(profile.headline), quiet(hero.intro), quiet(`${place.filter(Boolean).join('. ')}.`)],
     highlights: profile.highlights.flatMap((h) => [title(h.value), quiet(h.label)]),
     projects: [

@@ -242,6 +242,23 @@ export interface MessageSample {
   text: string;
 }
 
+/** Every command of /terminal (RED-AC-25). */
+export type TerminalCommand =
+  | 'about'
+  | 'highlights'
+  | 'projects'
+  | 'sluice'
+  | 'zero'
+  | 'edd'
+  | 'experience'
+  | 'skills'
+  | 'process'
+  | 'writing'
+  | 'contact'
+  | 'check'
+  | 'help'
+  | 'clear';
+
 /** The project slides on `/` (RED-AC-06 to RED-AC-14, RED-AC-22). */
 export interface Showcase {
   labels: {
@@ -252,6 +269,7 @@ export interface Showcase {
     /** "{name}, {n} of {total}" */
     position: string;
   };
+  terminalHelp: Readonly<Record<TerminalCommand, string>>;
   sluice: {
     shortName: string;
     title: string;

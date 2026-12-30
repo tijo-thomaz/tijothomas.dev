@@ -40,8 +40,8 @@ These files are the canonical, testable requirements for this repo. Rationale, N
 | `platform.md` | PLAT | Next 16, Oxlint, folder structure, dead code, Storybook removal, test/build config, spec gate, security headers, supply chain |
 | `ui-refresh.md` | UI | UI refresh: case-study reading, links and cards, shared header, 404, CityMap on phones (Approved 2026-12-30) |
 | `project-upkeep.md` | UPK | Sanitising content and input, registry edge cases, sub-project checks and upkeep (Approved 2026-12-30) |
-| `name-search.md` | NAME | Search for the owner's name: structured data, one address (Draft 2026-12-31) |
-| `redesign.md` | RED | Navy and orange home page, new terminal, Zero recordings, code quality at zero (Draft 2026-12-31) |
+| `name-search.md` | NAME | Search for the owner's name: structured data, one address (Published 2026-12-31) |
+| `redesign.md` | RED | Navy and orange home page, new terminal, Zero recordings, code quality at zero (Published 2026-12-31) |
 
 Paths (amended 2026-11-24): app code lives under `src/` (`src/app`, `src/components`, `src/content`, `src/lib`, `src/terminal`), and `@/*` maps to `./src/*`. `specs/`, `scripts/`, `e2e/`, `edd-docs/`, `public/` and `docs/` stay at the repo root. AC IDs did not change.
 

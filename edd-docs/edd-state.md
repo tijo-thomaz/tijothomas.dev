@@ -52,7 +52,7 @@ Order (amended 2026-11-24): U-00 → U-01 → U-03 → U-02 → U-04 → … →
 | U-09 SEO | | done | 234 node, 362 vitest, 50 e2e | 23/23 PASS at `28d9fad`, Lighthouse enforced (SEO 100); owner choice b (bold font) added after, verified by build + rendered image + full suites | 2 self-heal (og:image 404 and coverage; RCA-01 guard on a fixture) | n/a | changes-requested (1 blocker, 2 major) → all resolved | 2026-11-25 |
 | U-10 Privacy | | done | 235 node, 381 vitest, 53 e2e | 23/23 PASS at `7aeba24` (Lighthouse 99/100/96/100, TBT 116 ms); EX-01 | 1 self-heal (CG14 README; Lighthouse TBT re-run on an idle machine) | n/a | changes-requested → major #1 and minors #2-#9 fixed (`7aeba24`); nits #10-#16 carried to U-11 | 2026-11-25 |
 | U-11 Security headers + release checks | critical | todo | | | | | | |
-| U-17 to U-20 Redesign, search, code quality | | **waiting: specs are drafts** | | | | | | |
+| U-17 to U-20 Redesign, search, code quality | | in progress (specs published 2026-12-31) | | | | | | |
 
 ## Spikes / RCAs
 | ID | Question or incident | Result | Linked ADR/CAPA |

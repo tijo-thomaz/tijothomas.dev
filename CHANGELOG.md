@@ -6,7 +6,18 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 - Spec rule Draft, Published, Built with an owner stamp (`npm run spec`), a local SonarQube check with a target of zero
-  (`npm run cqbp`) and a name-search check (`npm run seo:check`). Drafts: `specs/name-search.md`, `specs/redesign.md`.
+  (`npm run cqbp`) and a name-search check (`npm run seo:check`).
+- Redesign (U-17 to U-20, `specs/redesign.md`):
+  - navy and orange design with Familjen Grotesk on every site page, and one header and footer everywhere;
+  - a projects carousel: Sluice with a small message check, Zero with two recordings, and EDD with this
+    site's own requirement counts;
+  - the experience as a timeline that opens one job at a time, with every detail kept;
+  - a new terminal with 14 commands, a phone layout and the four original themes;
+  - a 404 page in the site design.
+- Name search (`specs/name-search.md`): the title and description start with the name, `WebSite` and `ProfilePage`
+  structured data list its spellings, and the `www` and `tijothomas-dev.vercel.app` hosts redirect (308) to
+  `https://tijothomas.dev`.
+- Gates `media`, `spec_status`, `lighthouse_terminal`, `CG15_cqbp` and `CG16_seo`; browser tests in Firefox and WebKit.
 - Projects platform (U-13, U-14, `specs/projects.md`): `src/content/work.ts` is the project registry.
   - `/play/<slug>` is served from the project's own Vercel deployment through a `beforeFiles` rewrite
     when its origin env var is set (`SLUICE_ORIGIN` for Sluice); otherwise an in-site "Demo coming
@@ -142,6 +153,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   (PLAT-AC-14, PLAT-AC-16). Lint now takes under 1 s.
 
 ### Removed
+- The city drawing, the old terminal with its chat, sounds, zoom, version selector and visitor counters,
+  `/api/analytics`, and the packages `@supabase/supabase-js`, `class-variance-authority`, `clsx`, `lucide-react`,
+  `tailwind-merge` and `tailwind-scrollbar` (U-18, U-19).
 - `/api/chat` and its Groq handler, the terminal `http` client, the hidden SEO block in the terminal
   layout and the Groq, service-role and rate-limit entries in `.env.example` (U-04).
 - `@next/bundle-analyzer`, the `analyze` script and the unused `images` config (U-02).

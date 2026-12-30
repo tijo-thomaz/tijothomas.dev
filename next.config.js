@@ -63,16 +63,29 @@ const SITE_SOURCES = [
   '/robots.txt',
 ];
 
+// NAME-AC-06: one address in search results. The other hosts answer with a permanent redirect to the same
+// path on the real one. `has.value` is a regular expression, so the dots are escaped.
+const SITE = 'https://tijothomas.dev';
+const OTHER_HOSTS = ['www.tijothomas.dev', 'tijothomas-dev.vercel.app'];
+const hostRedirects = OTHER_HOSTS.map((host) => ({
+  source: '/:path*',
+  has: [{ type: 'host', value: host.replaceAll('.', String.raw`\.`) }],
+  destination: `${SITE}/:path*`,
+  permanent: true,
+}));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // RED-AC-04: src/app/global-not-found.tsx answers addresses that match no route.
+  experimental: { globalNotFound: true },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
   // TERM-AC-04 (SEC-12): the old /v2 entry is a permanent (308) redirect to the terminal.
   // PROJ-AC-06: a project's former slug redirects permanently to its current page.
   async redirects() {
-    return [{ source: '/v2', destination: '/terminal', permanent: true }, ...formerRedirects(work)];
+    return [...hostRedirects, { source: '/v2', destination: '/terminal', permanent: true }, ...formerRedirects(work)];
   },
   // PROJ-AC-03, PROJ-AC-04: /play/<slug> is served from the project's own deployment when its origin
   // env var (e.g. SLUICE_ORIGIN) is set; otherwise the in-site "Demo coming soon" page answers.

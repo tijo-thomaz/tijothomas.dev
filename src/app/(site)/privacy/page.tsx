@@ -1,5 +1,5 @@
-import { Footer } from '@/components/Footer';
 import { PrivacyNotice } from '@/components/PrivacyNotice';
+import { SubPage } from '@/components/SubPage';
 import { privacy } from '@/content/privacy';
 import { profile } from '@/content/profile';
 import { siteUrl } from '@/lib/site';
@@ -15,21 +15,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <>
-      <main id="main" className="band band--mint section">
-        <p className="wrap wrap--narrow">
-          <a href="/" className="nav-brand">
-            {profile.nav.brand}
-          </a>
-        </p>
-        <PrivacyNotice notice={privacy} />
-      </main>
-      <Footer
-        name={profile.name}
-        year={new Date().getFullYear()}
-        terminalLabel={profile.labels.terminalMode}
-        privacyLabel={profile.labels.privacy}
-      />
-    </>
+    <SubPage profile={profile}>
+      <PrivacyNotice notice={privacy} />
+    </SubPage>
   );
 }

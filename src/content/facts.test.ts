@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { experience } from './experience';
 import { posts } from './posts';
 import { profile } from './profile';
+import { showcase } from './showcase';
 import { work } from './work';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,13 +22,16 @@ const REQUIREMENTS = read('edd-docs/questions/1.1-requirements.md');
 const COMPLIANCE = read('edd-docs/inception/compliance.md');
 // privacy.ts (U-10) states processing facts from the approved compliance assessment; its lines cite
 // CMP-xx requirements, which must exist in compliance.md.
-const DATA_FILES = ['profile.ts', 'experience.ts', 'work.ts', 'posts.ts', 'privacy.ts', 'case-studies/sluice.ts'];
+const DATA_FILES = ['profile.ts', 'experience.ts', 'work.ts', 'posts.ts', 'showcase.ts', 'privacy.ts', 'case-studies/sluice.ts'];
 
-const PROJECT_FACTS = read('edd-docs/questions/2.0-projects-facts.md');
+const PROJECT_FACTS = [
+  read('edd-docs/questions/2.0-projects-facts.md'), // P-01 to P-12
+  read('edd-docs/questions/2.1-redesign-facts.md'), // P-13 to P-25
+].join('\n');
 
 const ROW_ID = /\b[FCP]-\d{2}\b/g;
 
-// Projects platform rows (P-xx, 2.0-projects-facts.md): publishable once the answer column is not "Open".
+// Projects platform rows (P-xx): publishable once the answer column is not "Open".
 const projectAnswers = new Map<string, string>(
   PROJECT_FACTS.split(/\r?\n/)
     .filter((l) => /^\|\s*P-\d{2}\s*\|/.test(l))
@@ -104,8 +108,8 @@ describe('facts sheet fixtures', () => {
     expect(Object.keys(WITHHELD).filter((id) => !resolved.has(id))).toEqual([]);
   });
 
-  it('CONT-AC-10 the projects facts sheet has rows P-01..P-12, and an "Open" row is never publishable', () => {
-    expect(Array.from(projectAnswers.keys())).toEqual(Array.from({ length: 12 }, (_, i) => `P-${String(i + 1).padStart(2, '0')}`));
+  it('CONT-AC-10 the projects facts sheets have rows P-01..P-25, and an "Open" row is never publishable', () => {
+    expect(Array.from(projectAnswers.keys())).toEqual(Array.from({ length: 25 }, (_, i) => `P-${String(i + 1).padStart(2, '0')}`));
     expect(publishable('P-99')).toBe(false);
   });
 });
@@ -166,7 +170,7 @@ describe('row references in src/content/*.ts', () => {
 });
 
 describe('owner resolutions (1.1-facts-resolved.md)', () => {
-  const all = JSON.stringify({ profile, experience, work, posts });
+  const all = JSON.stringify({ profile, experience, work, posts, showcase });
 
   it('CONT-AC-10 F-05: the hero says relocating to the UK or EU', () => {
     expect(profile.relocation.summary).toBe('Relocating to the UK or EU');
@@ -259,13 +263,17 @@ describe('owner resolutions (1.1-facts-resolved.md)', () => {
 });
 
 describe('owner edits at PG5 U-05 (2026-11-24)', () => {
-  it('CONT-AC-10 C-04: the city signposts are the timeline locations, newest first', () => {
-    expect(profile.city.signposts).toEqual(['Bengaluru', 'Manchester', 'Trivandrum', 'Mumbai']);
-    const cities = experience.flatMap((e) => (e.kind === 'job' ? [e.location.split(',')[0]] : []));
-    expect(cities.filter((c, i) => cities.indexOf(c) === i)).toEqual([...profile.city.signposts]);
-  });
-
   it('CONT-AC-10 F-55: Speridian is in Mumbai, India', () => {
     expect(experience.find((e) => e.id === 'speridian')).toMatchObject({ location: 'Mumbai, India' });
+  });
+
+  it('CONT-AC-10 P-13 to P-22: the project slides show the approved wording', () => {
+    const rows = read('edd-docs/questions/2.1-redesign-facts.md');
+    const { zero, edd, sluice } = showcase;
+    const shown = [
+      zero.tagline, zero.summary, zero.numbers, zero.stack, zero.repo.href, ...zero.recordings.map((r) => r.description),
+      edd.tagline, edd.summary, edd.numbers, sluice.title, sluice.intro,
+    ];
+    expect(shown.filter((text) => !rows.includes(text))).toEqual([]);
   });
 });

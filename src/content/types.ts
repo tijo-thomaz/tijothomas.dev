@@ -26,6 +26,8 @@ export interface Step {
 /** The owner profile. ADR-P5: no `email`, `phone` or `whatsapp` field (CONT-AC-15). */
 export interface Profile {
   name: string;
+  /** Other spellings people search for (NAME-AC-02, NAME-AC-03). The first one is the short name. */
+  alternateNames: readonly [string, ...string[]];
   headline: string;
   jobTitle: string;
   location: string;
@@ -53,11 +55,6 @@ export interface Profile {
     intro: string;
     primaryCta: Link;
     secondaryCta: Link;
-    tip: string;
-  };
-  city: {
-    label: string;
-    signposts: readonly string[];
   };
   highlights: readonly Highlight[];
   howIWork: readonly [Step, Step, Step, Step, Step];
@@ -81,6 +78,9 @@ export interface Profile {
     demoComingSoon: string;
     play: string;
     projects: string;
+    notFoundTitle: string;
+    notFoundText: string;
+    home: string;
     now: string;
     present: string;
     notMeasured: string;
@@ -102,7 +102,6 @@ interface ExperienceBase {
 export interface ExperienceJob extends ExperienceBase {
   kind: 'job';
   company: string;
-  monogram: string;
   title: string;
   /** null = current role ("present"). */
   end: YearMonth | null;
@@ -114,7 +113,6 @@ export interface ExperienceJob extends ExperienceBase {
 export interface ExperienceGap extends ExperienceBase {
   kind: 'gap';
   label: string;
-  tile: string;
   end: YearMonth;
 }
 
@@ -226,4 +224,60 @@ export interface Post {
   subtitle: string;
   status: PostStatus;
   url?: HttpsUrl;
+}
+
+/** One screen recording, shown with its text description (RED-AC-22). Files live in public/media. */
+export interface Recording {
+  title: string;
+  description: string;
+  src: `/media/${string}.mp4`;
+  poster: `/media/${string}.jpg`;
+  /** Text of what is said, off until the visitor turns it on. */
+  captions: `/media/${string}.vtt`;
+  captionsLabel: string;
+}
+
+export interface MessageSample {
+  label: string;
+  text: string;
+}
+
+/** The project slides on `/` (RED-AC-06 to RED-AC-14, RED-AC-22). */
+export interface Showcase {
+  labels: {
+    projects: string;
+    choose: string;
+    previous: string;
+    next: string;
+    /** "{name}, {n} of {total}" */
+    position: string;
+  };
+  sluice: {
+    shortName: string;
+    title: string;
+    intro: string;
+    messageLabel: string;
+    samplesLabel: string;
+    samples: readonly [MessageSample, MessageSample, MessageSample];
+    status: string;
+  };
+  zero: {
+    name: string;
+    shortName: string;
+    tagline: string;
+    summary: string;
+    numbers: string;
+    stack: string;
+    repo: { label: string; href: HttpsUrl };
+    recordings: readonly [Recording, Recording];
+  };
+  edd: {
+    name: string;
+    shortName: string;
+    tagline: string;
+    summary: string;
+    numbers: string;
+    repo: { label: string; href: HttpsUrl };
+    requirements: { title: string; linked: string; rest: string };
+  };
 }

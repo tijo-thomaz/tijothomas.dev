@@ -46,12 +46,15 @@ describe('(site) home page shell', () => {
   });
 
   it('CONT-AC-08 the rendered HTML has no "undefined"/"null" text and no empty text elements', () => {
-    const out = html();
-    expect(out).not.toMatch(/>\s*(undefined|null)\s*</);
-    expect(out.match(/<(p|span|li|h[1-6]|a|strong)(\s[^>]*)?>\s*<\/\1>/g) ?? []).toEqual([]);
+    expect(html()).not.toMatch(/>\s*(undefined|null)\s*</);
+    const { container } = render(<Page />);
+    const empty = Array.from(container.querySelectorAll('p, span, li, h1, h2, h3, h4, a, strong')).filter(
+      (el) => !el.textContent?.trim() && !el.closest('[aria-hidden="true"]'),
+    );
+    expect(empty).toEqual([]);
   });
 
-  it('HOME-AC-02 one h1, every section title an h2, work card names h3, and no heading level skipped', () => {
+  it('HOME-AC-02 one h1, every section title an h2, and no heading level skipped', () => {
     const { container } = render(<Page />);
     const levels = Array.from(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((h) => Number(h.tagName[1]));
     expect(levels.filter((l) => l === 1)).toHaveLength(1);
@@ -66,7 +69,6 @@ describe('(site) home page shell', () => {
       profile.sections.writing.title,
       profile.sections.contact.title,
     ]);
-    expect(Array.from(container.querySelectorAll('#work article h3')).map((h) => h.textContent)).toEqual(['Sluice']);
   });
 
   it('HOME-AC-09 every in-page link targets an element id that exists', () => {
@@ -90,13 +92,17 @@ describe('(site) home page shell', () => {
     vi.stubEnv('SHOW_PLANNED', 'true');
     render(<Page />);
     const card = screen.getByRole('heading', { level: 3, name: 'fde-mcp-gateway' }).closest('article');
-    expect(card?.textContent).toContain('Planned · Dec 2026');
+    expect(card?.textContent).toContain('Planned, Dec 2026');
     vi.unstubAllEnvs();
+  });
+
+  it('RED-AC-03 there is no city drawing', () => {
+    expect(html()).not.toMatch(/city/i);
   });
 
   it('U-03 renders no terminal input, toolbar or chat trigger', () => {
     render(<Page />);
-    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('textbox', { name: /command/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /theme|zoom|sound|version|chat/i })).toBeNull();
   });
 });

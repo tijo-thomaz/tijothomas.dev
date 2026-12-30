@@ -11,22 +11,20 @@ export function Contact({ profile }: { profile: ContactProfile }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="band band--mint">
+    <section id="contact" aria-labelledby="contact-title">
       <div className="contact wrap">
         <div className="contact-copy">
-          <h2 id="contact-title" className="section-title">
+          <h2 id="contact-title" className="contact-title">
             {sections.contact.title}
           </h2>
           <p className="contact-intro">{sections.contact.intro}</p>
           {availability ? (
-            <p className="contact-availability">
+            <p>
               <strong>{labels.availability}:</strong> {availability}
             </p>
           ) : null}
         </div>
-        {/* Safari drops list semantics from a styled <ul> outside <nav>; role="list" restores them. */}
-        {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles */}
-        <ul className="contact-card" role="list">
+        <ul className="contact-links">
           {contactLinks.map((l) => (
             <li key={l.href}>
               <a href={l.href} rel="me noopener noreferrer" className="contact-link">

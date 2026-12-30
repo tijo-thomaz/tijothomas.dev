@@ -4,18 +4,16 @@ import type { CaseStudy as Study, Profile, WorkItem } from '@/content/types';
 import { workBadge } from '@/lib/format';
 
 import { FlowDiagram } from './FlowDiagram';
-import { Footer } from './Footer';
 import { MetricRow } from './MetricRow';
 import { StatusBadge } from './StatusBadge';
+import { SubPage } from './SubPage';
 
 type Props = { item: WorkItem; study: Study; profile: Profile; playHref?: string };
 
 function Section({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="case-section stack-sm">
-      <h2 id={id} className="section-title case-title">
-        {heading}
-      </h2>
+      <h2 id={id}>{heading}</h2>
       {children}
     </section>
   );
@@ -26,7 +24,7 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
   return (
     <Section id="cs-architecture" heading={arch.heading}>
       <div className="case-part stack-sm">
-        <h3 className="case-subtitle">{today.heading}</h3>
+        <h3>{today.heading}</h3>
         <FlowDiagram diagram={today.diagram} id="cs-today" />
         <dl className="case-list">
           {today.parts.map((p) => (
@@ -39,12 +37,12 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
         </dl>
       </div>
       <div className="case-part stack-sm">
-        <h3 className="case-subtitle">{target.heading}</h3>
+        <h3>{target.heading}</h3>
         <p>
           <StatusBadge text={planned} tone="planned" />
         </p>
         <FlowDiagram diagram={target.diagram} id="cs-target" />
-        <ol className="case-steps">
+        <ol>
           {target.parts.map((s) => (
             <li key={s.title}>
               <strong>{s.title}</strong>
@@ -52,8 +50,8 @@ function Architecture({ arch, planned }: { arch: Study['architecture']; planned:
             </li>
           ))}
         </ol>
-        <h4 className="case-minor">{target.toolGateway.heading}</h4>
-        <ul className="case-bullets">
+        <h4>{target.toolGateway.heading}</h4>
+        <ul>
           {target.toolGateway.items.map((t) => (
             <li key={t}>{t}</li>
           ))}
@@ -79,8 +77,8 @@ function TradeOffs({ t, planned }: { t: Study['tradeOffs']; planned: string }) {
           </div>
         ))}
       </dl>
-      <h3 className="case-subtitle">{t.limitsHeading}</h3>
-      <ul className="case-bullets">
+      <h3>{t.limitsHeading}</h3>
+      <ul>
         {t.limits.map((l) => (
           <li key={l}>{l}</li>
         ))}
@@ -93,13 +91,10 @@ function Header({ item, study, profile, playHref }: Props) {
   const { labels } = profile;
   return (
     <header className="stack-sm">
-      <a href="/" className="nav-brand">
-        {profile.nav.brand}
-      </a>
-      <h1 className="hero-title placeholder-title">{item.name}</h1>
-      {item.formerName ? <p className="card-former">{`${labels.formerly} ${item.formerName}`}</p> : null}
+      <h1 className="page-title">{item.name}</h1>
+      {item.formerName ? <p>{`${labels.formerly} ${item.formerName}`}</p> : null}
       <p className="section-intro">{study.description}</p>
-      <p className="placeholder-links">
+      <p className="link-row">
         <StatusBadge text={workBadge(item, labels.workStatus)} tone={item.status} />
         {playHref ? (
           <a href={playHref} className="work-link">
@@ -121,13 +116,13 @@ function Header({ item, study, profile, playHref }: Props) {
 function WhyItMatters({ why }: { why: Study['whyItMatters'] }) {
   return (
     <Section id="cs-why" heading={why.heading}>
-      <ul className="case-bullets">
+      <ul>
         {why.items.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <h3 className="case-subtitle">{why.sourcesHeading}</h3>
-      <ul className="case-bullets">
+      <h3>{why.sourcesHeading}</h3>
+      <ul>
         {why.sources.map((s) => (
           <li key={s.href}>
             <a href={s.href} rel="noopener noreferrer">
@@ -148,29 +143,21 @@ export function CaseStudy(props: Props) {
   const { labels } = profile;
   const { problem, evaluation } = study;
   return (
-    <>
-      <main id="main" className="band band--surface case-study">
-        <article className="wrap wrap--narrow stack-lg">
-          <Header {...props} />
-          <Section id="cs-problem" heading={problem.heading}>
-            {problem.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </Section>
-          <WhyItMatters why={study.whyItMatters} />
-          <Architecture arch={study.architecture} planned={labels.workStatus.planned} />
-          <Section id="cs-evaluation" heading={evaluation.heading}>
-            <p>{evaluation.status}</p>
-          </Section>
-          <TradeOffs t={study.tradeOffs} planned={labels.workStatus.planned} />
-        </article>
-      </main>
-      <Footer
-        name={profile.name}
-        year={new Date().getFullYear()}
-        terminalLabel={labels.terminalMode}
-        privacyLabel={labels.privacy}
-      />
-    </>
+    <SubPage profile={profile}>
+      <article className="reading stack-lg">
+        <Header {...props} />
+        <Section id="cs-problem" heading={problem.heading}>
+          {problem.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </Section>
+        <WhyItMatters why={study.whyItMatters} />
+        <Architecture arch={study.architecture} planned={labels.workStatus.planned} />
+        <Section id="cs-evaluation" heading={evaluation.heading}>
+          <p>{evaluation.status}</p>
+        </Section>
+        <TradeOffs t={study.tradeOffs} planned={labels.workStatus.planned} />
+      </article>
+    </SubPage>
   );
 }

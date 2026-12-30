@@ -34,7 +34,7 @@ describe('Writing', () => {
     renderIt([{ slug: 'p', title: 'A published post', subtitle: 'Sub', status: 'published', url: 'https://example.com/p' }]);
     const link = screen.getByRole('link', { name: /A published post/ });
     expect(link.getAttribute('href')).toBe('https://example.com/p');
-    expect(link.querySelector('.badge')).toBeNull();
+    expect(document.querySelector('.post-status')).toBeNull();
   });
 
   it('HOME-AC-16 a post row keeps the h3 in a block container (valid HTML: no heading inside a span)', () => {

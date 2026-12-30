@@ -25,6 +25,7 @@ if (RESERVED_PORTS.has(Number(process.env.E2E_PORT))) {
   throw new Error(`playwright.config.ts: E2E_PORT ${process.env.E2E_PORT} is reserved (3000 Next default, 3100 owner's next dev)`);
 }
 const port = process.env.E2E_PORT;
+const OTHER_ENGINES = /(carousel|timeline|terminal)\.spec\.ts$/;
 const origin = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -41,6 +42,9 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}) },
     },
+    // RED-AC-37: the carousel, the timeline and the terminal also run in the other two engines.
+    { name: 'firefox', testMatch: OTHER_ENGINES, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testMatch: OTHER_ENGINES, use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
     command: `npm run build && npm run start -- -p ${port} -H 127.0.0.1`,

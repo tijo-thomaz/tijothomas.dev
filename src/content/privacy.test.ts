@@ -17,12 +17,12 @@ describe('privacy notice content', () => {
     expect(privacy.controller.contactUrl).toBe(profile.links.linkedin);
   });
 
-  it('HOME-AC-28 covers Vercel request logs and Web Analytics (24 h hash), and Supabase visit counters on /terminal', () => {
+  it('HOME-AC-28 covers Vercel request logs and Web Analytics (24 h hash), and the theme kept by /terminal', () => {
     expect(text).toMatch(/Vercel/);
     expect(text).toMatch(/request logs?/i);
     expect(text).toMatch(/Web Analytics/);
     expect(text).toMatch(/24 hours/);
-    expect(text).toMatch(/Supabase/);
+    expect(text).not.toMatch(/Supabase|counters|zoom|sound/i); // removed with the old terminal
     expect(text).toMatch(/\/terminal/);
   });
 
@@ -37,7 +37,7 @@ describe('privacy notice content', () => {
       ...Array.from(src.matchAll(/const\s+\w*KEY\w*\s*=\s*['"]([^'"]+)['"]/g), (m) => m[1]),
     ]);
     const keys = found.filter((k, i) => found.indexOf(k) === i).sort();
-    expect(keys).toEqual(['portfolio-analytics', 'tijothomas-sounds', 'tijothomas-theme', 'tijothomas-zoom']);
+    expect(keys).toEqual(['tijothomas-theme']);
     expect(keys.filter((k) => !text.includes(k))).toEqual([]);
   });
 

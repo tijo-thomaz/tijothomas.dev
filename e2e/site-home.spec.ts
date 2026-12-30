@@ -24,10 +24,9 @@ test('U-03 U-06 / is the site page: 200, lang en, exactly one main, 0 uncaught e
 test('U-03 / has no terminal input, toolbar controls, version selector, chat trigger or hidden SEO block', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await expect(page.getByRole('textbox', { name: /Terminal command input/ })).toHaveCount(0);
+  await expect(page.getByRole('textbox', { name: /type a command/i })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Change theme|zoom|sound|1\.0\.0/i })).toHaveCount(0);
   await expect(page.locator('.seo-content')).toHaveCount(0);
-  await expect(page.locator('div.fixed.cursor-pointer')).toHaveCount(0);
 });
 
 test('U-03 / does not set the terminal theme key in localStorage', async ({ page }) => {

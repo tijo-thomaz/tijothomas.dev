@@ -68,6 +68,322 @@
     {
       "path": "src/terminal/shared/api/http.ts",
       "reason": "U-04 commit B follow-up: the http client only served /api/chat; deleted as dead code (PLAT-AC-11)"
+    },
+    {
+      "path": "src/terminal/components/SoundControls.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ThemeControls.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ThemeProvider.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ZoomControls.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ui/button.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ui/card.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/components/ui/input.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/model/useFloatingAssistant.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/ChatHeader.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/ChatInput.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/ChatSubHeader.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/EnhancedChatAgent.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/FloatingTrigger.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/PromptShieldStatus.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/QuickReplies.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/chat-assistant/ui/TypingIndicator.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/prompt-shield/ui/ShieldBadge.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/model/useWorldNavigation.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/model/worldData.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/InteractiveWorldViewer.atomic.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/AnimatedParticle.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/Badge.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/Button.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/Card.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/ProgressBar.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/SectionTitle.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/atoms/VinylRecord.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/ClientCard.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/NavigationItem.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/ProjectCard.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/SkillCard.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/SkillCarousel.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/molecules/TimelineItem.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/BackgroundEffects.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/ClientGallery.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/ExperienceTimeline.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/NavigationPanel.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/ProjectShowcase.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/features/world-viewer/ui/organisms/SkillsConstellation.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/lib/simple-analytics.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/lib/sounds.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/lib/tutorial-manager.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/lib/version.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/lib/vitest-alias.test.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): rewritten; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/lib/utils.ts",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/ui/atoms/Icon.test.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/ui/atoms/Icon.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/ui/atoms/Text.test.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/ui/atoms/Text.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/shared/ui/molecules/Badge.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/SimpleAnalyticsDisplay.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/atoms/AnalyticsButton.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/atoms/PrivacyNotice.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/atoms/StatCard.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/molecules/StatGrid.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Analytics/organisms/AnalyticsModal.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Breadcrumbs/Breadcrumbs.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Breadcrumbs/atoms/BreadcrumbItem.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Breadcrumbs/atoms/ProgressBar.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Breadcrumbs/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/Breadcrumbs/molecules/BreadcrumbNavigation.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/CommandSuggestions.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/atoms/CommandButton.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/atoms/ProgressIndicator.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/molecules/WelcomePanel.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/CommandSuggestions/organisms/TutorialPanel.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/PrivacyPolicy/PrivacyPolicy.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/PrivacyPolicy/atoms/CloseButton.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/PrivacyPolicy/atoms/PolicySection.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/PrivacyPolicy/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/VersionSelector/VersionSelector.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/VersionSelector/atoms/StatusBadge.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/VersionSelector/atoms/VersionButton.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/VersionSelector/index.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
+    },
+    {
+      "path": "src/terminal/widgets/VersionSelector/molecules/VersionOption.tsx",
+      "reason": "Redesign (specs/redesign.md, RED-AC-25 to RED-AC-33): deleted; the terminal is new and prints src/content"
     }
   ]
 }

@@ -47,11 +47,6 @@ test('PLAT-AC-01 package-lock.json resolves next 16.4.6, react/react-dom 19.x an
   assert.equal(got.react, got['react-dom'], 'react and react-dom must resolve to the same version');
 });
 
-test('PLAT-AC-01 SP-01 lucide-react is pinned to exactly 0.577.0 (1.x drops the Linkedin icon) in package.json and lockfile', () => {
-  assert.equal(pkg.dependencies?.['lucide-react'], '0.577.0');
-  assert.equal(locked('lucide-react'), '0.577.0');
-});
-
 test('PLAT-AC-01 SP-01 no dependency whose peer range excludes Next 16 / React 19 is left (eslint-config-next, @storybook/*)', () => {
   const bad = Object.keys(deps).filter((n) => n === 'eslint-config-next' || n.startsWith('@storybook/') || n === 'storybook');
   assert.deepEqual(bad, []);

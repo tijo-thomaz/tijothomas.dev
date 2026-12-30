@@ -8,7 +8,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-30
     id: 'opteamix', // F-30
     company: 'Opteamix', // F-30
-    monogram: 'OP', // F-30
     title: 'Lead Software Engineer', // F-31
     start: '2026-04', // F-32
     end: null, // F-32 (present)
@@ -26,7 +25,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'gap', // F-36
     id: 'relocation', // F-36
     label: 'Relocation: UK to India with family', // F-36
-    tile: 'Move', // F-36
     start: '2025-12', // F-36
     end: '2026-03', // F-36
   },
@@ -34,7 +32,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-37
     id: 'bet365', // F-37
     company: 'bet365 Group Ltd', // F-37
-    monogram: 'B365', // F-37
     title: 'Software Developer', // F-38 (resolved: official title)
     start: '2023-02', // F-39
     end: '2025-11', // F-39
@@ -51,7 +48,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-45
     id: 'infosys', // F-45
     company: 'Infosys', // F-45
-    monogram: 'IN', // F-45
     title: 'Consultant / UI Lead', // F-45
     start: '2021-05', // F-46
     end: '2023-01', // F-46
@@ -65,7 +61,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-49
     id: 'netobjex', // F-49
     company: 'NetObjex', // F-49
-    monogram: 'NO', // F-49
     title: 'Software Engineer', // F-49
     start: '2020-05', // F-50
     end: '2021-05', // F-50
@@ -78,7 +73,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-52
     id: 'qburst', // F-52
     company: 'QBurst Technologies', // F-52
-    monogram: 'QB', // F-52
     title: 'Engineer', // F-52
     start: '2018-11', // F-53
     end: '2020-03', // F-53
@@ -91,7 +85,6 @@ export const experience: readonly ExperienceEntry[] = [
     kind: 'job', // F-55
     id: 'speridian', // F-55
     company: 'Speridian Technologies', // F-55
-    monogram: 'SP', // F-55
     title: 'Associate', // F-55
     start: '2016-11', // F-55
     end: '2018-07', // F-55

@@ -1,4 +1,4 @@
-import { Footer } from '@/components/Footer';
+import { SubPage } from '@/components/SubPage';
 import { WorkCard } from '@/components/WorkCard';
 import { profile } from '@/content/profile';
 import { work } from '@/content/work';
@@ -24,33 +24,22 @@ export default function ProjectsPage() {
   const items = visible(work, isShowPlanned(process.env.SHOW_PLANNED));
   const play = playLinks(work, process.env);
   return (
-    <>
-      <main id="main" className="band band--surface section">
-        <div className="wrap stack-lg">
-          <header className="section-head stack-sm">
-            <a href="/" className="nav-brand">
-              {profile.nav.brand}
-            </a>
-            <h1 className="hero-title placeholder-title">{labels.projects}</h1>
-            <p className="section-intro">{profile.sections.work.intro}</p>
-          </header>
-          {items.length > 0 ? (
-            <div className="card-grid">
-              {items.map((item) => (
-                <WorkCard key={item.slug} item={item} labels={labels} playHref={play[item.slug]} headingLevel={2} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty">{profile.sections.work.empty}</p>
-          )}
-        </div>
-      </main>
-      <Footer
-        name={profile.name}
-        year={new Date().getFullYear()}
-        terminalLabel={labels.terminalMode}
-        privacyLabel={labels.privacy}
-      />
-    </>
+    <SubPage profile={profile}>
+      <div className="stack-lg">
+        <header className="stack-sm">
+          <h1 className="page-title">{labels.projects}</h1>
+          <p className="section-intro">{profile.sections.work.intro}</p>
+        </header>
+        {items.length > 0 ? (
+          <div className="card-list">
+            {items.map((item) => (
+              <WorkCard key={item.slug} item={item} labels={labels} playHref={play[item.slug]} headingLevel={2} />
+            ))}
+          </div>
+        ) : (
+          <p>{profile.sections.work.empty}</p>
+        )}
+      </div>
+    </SubPage>
   );
 }

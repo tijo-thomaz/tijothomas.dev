@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Gate for HOME-AC-03 (U-06): the public site ships no client component of our own.
+// Gate for HOME-AC-03 (U-06): the public site ships no client component of our own, except the ones
+// listed with a reason in <root>/scripts/client-islands.json, and those only on `/` (PROJ-AC-14).
 // Usage: node scripts/check-use-client.mjs [--root <dir>] [--no-build]
 // Starts from every non-test module in the site layers (scripts/paths.mjs: site, components, content,
 // lib) and follows local imports. Fails on:
-//   - a module whose first statement is a "use client" directive;
+//   - a module whose first statement is a "use client" directive and that is not a listed island;
+//   - a listed island that does not exist, is not a client module or has no reason;
+//   - an island in the import closure of a site page other than `/`;
 //   - a bare (package) import other than next, react or @vercel/analytics (the one allowed client
 //     package, per the AC);
 //   - unless --no-build: `/` missing from .next/prerender-manifest.json (not static).
@@ -46,23 +49,35 @@ if (withBuild && !fs.existsSync(manifest)) {
 }
 
 const start = walk(root).filter((f) => isCode(f) && !isTest(f) && inRoots(f, SITE_LAYERS));
-const seen = new Set();
-const stack = [...start];
-const clientModules = [];
-const badPackages = [];
-while (stack.length) {
-  const f = stack.pop();
-  if (seen.has(f)) continue;
-  seen.add(f);
-  const src = fs.readFileSync(path.join(root, f), 'utf8');
-  if (hasUseClient(stripComments(src))) clientModules.push(f);
-  for (const s of specifiers(src)) {
-    const r = resolveLocal(root, f, s);
-    if (typeof r === 'string') stack.push(r);
-    else if (r === null && !ALLOWED_PACKAGES.has(s)) badPackages.push(`${f} imports ${s}`);
-    else if (r && typeof r === 'object') badPackages.push(`${f} has an unresolved local import ${s}`);
+
+/** Every module reached from `entries` through local imports, with its client modules and bad imports. */
+function closure(entries) {
+  const seen = new Set();
+  const stack = [...entries];
+  const clientModules = [];
+  const badPackages = [];
+  while (stack.length) {
+    const f = stack.pop();
+    if (seen.has(f)) continue;
+    seen.add(f);
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    if (hasUseClient(stripComments(src))) clientModules.push(f);
+    for (const s of specifiers(src)) {
+      const r = resolveLocal(root, f, s);
+      if (typeof r === 'string') stack.push(r);
+      else if (r === null && !ALLOWED_PACKAGES.has(s)) badPackages.push(`${f} imports ${s}`);
+      else if (r && typeof r === 'object') badPackages.push(`${f} has an unresolved local import ${s}`);
+    }
   }
+  return { seen, clientModules, badPackages };
 }
+
+const { seen, clientModules, badPackages } = closure(start);
+const islandFile = path.join(root, 'scripts/client-islands.json');
+const islands = fs.existsSync(islandFile) ? JSON.parse(fs.readFileSync(islandFile, 'utf8')).islands : [];
+const listed = new Set(islands.map((entry) => entry.path));
+const homePage = `${site}/page.tsx`;
+const otherPages = start.filter((f) => f.startsWith(`${site}/`) && f !== homePage);
 
 let failed = false;
 const report = (name, problems) => {
@@ -71,7 +86,12 @@ const report = (name, problems) => {
   for (const p of problems) console.log(`  - ${p}`);
 };
 
-report(`site modules and their local imports have no "use client" directive (${seen.size} modules)`, clientModules.sort(byText));
+report(`site modules and their local imports have no "use client" directive except the listed islands (${seen.size} modules, ${islands.length} islands)`,
+  clientModules.filter((f) => !listed.has(f)).sort(byText));
+report('every listed island is a client module of the site and has a reason',
+  islands.filter((entry) => !clientModules.includes(entry.path) || !entry.reason?.trim()).map((entry) => entry.path));
+report('PROJ-AC-14 no page but / reaches an island',
+  otherPages.flatMap((page) => closure([page]).clientModules.map((f) => `${page} reaches ${f}`)).sort(byText));
 report("site modules import only allowed packages and resolve every local import", [...new Set(badPackages)].sort(byText));
 if (withBuild) {
   const routes = JSON.parse(fs.readFileSync(manifest, 'utf8')).routes ?? {};

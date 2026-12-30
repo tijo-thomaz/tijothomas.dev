@@ -5,6 +5,7 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Tijo Thomas', // F-01
+  alternateNames: ['tijothomas', 'tijothomas.dev'], // F-69, NAME-AC-02
   headline: 'Lead Software Engineer building reliable AI systems', // F-02
   jobTitle: 'Lead Software Engineer', // F-03
   location: 'Bengaluru, India', // F-04
@@ -51,17 +52,12 @@ export const profile: Profile = {
       'React, TypeScript and Go. Nine years shipping production software, including nearly three at bet365 in Manchester. Looking for Forward Deployed, Senior Full-Stack and Applied AI roles.', // F-07, F-08 (resolved), F-09, F-10
     primaryCta: { label: 'View work', href: '#work' }, // C-02
     secondaryCta: { label: 'Get in touch', href: '#contact' }, // RQ-03 (a)
-    tip: 'Tip: the city is a map. Select a building to jump to that section.', // C-03
-  },
-  city: {
-    label: 'Isometric toy city map: select a building to jump to that section', // C-04
-    signposts: ['Bengaluru', 'Manchester', 'Trivandrum', 'Mumbai'], // C-04 (owner edit 2026-11-24: timeline locations)
   },
   highlights: [
     { value: '9+ years', label: 'shipping production software since 2016' }, // F-11
     { value: '4 regulated markets', label: 'Germany, France, Ohio and New Jersey at bet365' }, // F-12
     { value: '10 languages', label: 'shipped with a VS Code translation tool' }, // F-13 (resolved: no LLM wording), F-43
-    { value: 'React · TypeScript · Go', label: 'full-stack, on GCP and AWS' }, // F-14
+    { value: 'React, TypeScript, Go', label: 'full-stack, on GCP and AWS' }, // F-14
   ],
   howIWork: [
     { title: 'Discover', text: 'Ask the questions that find the real problem and its constraints.' }, // C-08
@@ -79,7 +75,7 @@ export const profile: Profile = {
     },
     experience: {
       title: 'Experience', // C-06
-      intro: 'Nine years, newest first. Monogram tiles stand in for company logos until official logo files are added.', // F-57
+      intro: 'Nine years, newest first. Select a job to read what I did there.', // P-24
     },
     howIWork: {
       title: 'How I work with customers', // C-07
@@ -108,6 +104,9 @@ export const profile: Profile = {
     demoComingSoon: 'Demo coming soon', // PROJ-AC-05
     play: 'Play', // PROJ-AC-07
     projects: 'Projects', // PROJ-AC-16
+    notFoundTitle: 'Page not found', // P-25, UI-AC-18
+    notFoundText: 'There is nothing at this address.', // P-25, UI-AC-18
+    home: 'Home', // P-25, UI-AC-18
     now: 'Now', // F-32
     present: 'present', // F-32
     notMeasured: 'Not yet measured', // F-23 (PH rendering), RQ-05
@@ -124,6 +123,6 @@ export const profile: Profile = {
   seo: {
     title: 'Tijo Thomas · Lead Software Engineer', // C-16
     description:
-      'React, TypeScript and Go engineer. Nine years shipping production software, nearly three at bet365. Open to Forward Deployed and Applied AI roles.', // C-17 (resolved: follows F-08)
+      'Tijo Thomas, React, TypeScript and Go engineer. Nine years shipping production software, nearly three at bet365. Open to Forward Deployed and Applied AI roles.', // C-17 (resolved: follows F-08), NAME-AC-01
   },
 };

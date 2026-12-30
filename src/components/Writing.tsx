@@ -1,29 +1,16 @@
 import type { Post, Profile } from '@/content/types';
 
-import { StatusBadge } from './StatusBadge';
-
 function Row({ post, labels }: { post: Post; labels: Profile['labels'] }) {
-  const body = (
-    <>
-      <div className="post-text">
-        <h3 className="post-title">{post.title}</h3>
-        <span className="post-subtitle">{post.subtitle}</span>
-      </div>
-      {post.status === 'published' ? null : (
-        <StatusBadge text={labels.postStatus[post.status]} tone={post.status} />
-      )}
-    </>
-  );
-  // HOME-AC-16: a row is a link only when the post has a URL (no #writing self-links, RQ-04).
   return (
     <li className="post">
-      {post.url ? (
-        <a href={post.url} className="post-row post-row--link">
-          {body}
-        </a>
-      ) : (
-        <div className="post-row">{body}</div>
-      )}
+      <div className="post-text">
+        <h3 className="post-title">
+          {/* HOME-AC-16: a link only when the post has a URL (no #writing self-links, RQ-04). */}
+          {post.url ? <a href={post.url}>{post.title}</a> : post.title}
+        </h3>
+        <p className="post-subtitle">{post.subtitle}</p>
+      </div>
+      {post.status === 'published' ? null : <span className="post-status">{labels.postStatus[post.status]}</span>}
     </li>
   );
 }
@@ -39,24 +26,22 @@ export function Writing({
   labels: Profile['labels'];
 }) {
   return (
-    <section id="writing" aria-labelledby="writing-title" className="band section">
-      <div className="wrap stack-sm">
+    <section id="writing" aria-labelledby="writing-title" className="section wrap split">
+      <header className="split-head stack-sm">
         <h2 id="writing-title" className="section-title">
           {section.title}
         </h2>
         <p className="section-intro">{section.intro}</p>
-        {posts.length > 0 ? (
-          // Safari drops list semantics from a styled <ul> outside <nav>; role="list" restores them.
-          // oxlint-disable-next-line jsx-a11y/no-redundant-roles
-          <ul className="posts" role="list">
-            {posts.map((p) => (
-              <Row key={p.slug} post={p} labels={labels} />
-            ))}
-          </ul>
-        ) : (
-          <p className="empty">{section.empty}</p>
-        )}
-      </div>
+      </header>
+      {posts.length > 0 ? (
+        <ul className="posts split-body">
+          {posts.map((p) => (
+            <Row key={p.slug} post={p} labels={labels} />
+          ))}
+        </ul>
+      ) : (
+        <p className="split-body">{section.empty}</p>
+      )}
     </section>
   );
 }

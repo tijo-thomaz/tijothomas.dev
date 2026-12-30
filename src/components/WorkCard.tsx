@@ -20,20 +20,16 @@ export function WorkCard({ item, labels, playHref, headingLevel = 3 }: Props) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const caseHref = item.caseStudy ? `/work/${item.slug}` : item.caseStudyUrl;
   return (
-    <article className="card work-card">
-      <div className="work-head">
-        <div>
-          <Heading className="card-title">{item.name}</Heading>
-          <p className="card-subtitle">{item.subtitle}</p>
-          {item.formerName ? <p className="card-former">{`${labels.formerly} ${item.formerName}`}</p> : null}
-        </div>
-        <StatusBadge text={workBadge(item, labels.workStatus)} tone={item.status} />
-      </div>
-      <p className="work-summary">{item.summary}</p>
+    <article className="work-card">
+      <Heading className="panel-title">{item.name}</Heading>
+      <p className="panel-lead">{item.subtitle}</p>
+      {item.formerName ? <p>{`${labels.formerly} ${item.formerName}`}</p> : null}
+      <StatusBadge text={workBadge(item, labels.workStatus)} tone={item.status} />
+      <p className="panel-text">{item.summary}</p>
       <MetricRow metric={item.metric} notMeasured={labels.notMeasured} />
-      <p className="work-stack">{item.stack.join(' · ')}</p>
+      <p className="panel-text">{item.stack.join(', ')}</p>
       {caseHref || playHref ? (
-        <p className="work-links">
+        <p className="link-row">
           {caseHref ? (
             <a href={caseHref} className="work-link">
               {labels.caseStudy}

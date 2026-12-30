@@ -3,26 +3,26 @@ import type { PrivacyNotice as Notice } from '@/content/types';
 // HOME-AC-28: the privacy notice, rendered from src/content/privacy.ts (one h1, an h2 per section).
 export function PrivacyNotice({ notice }: { notice: Notice }) {
   return (
-    <article className="wrap wrap--narrow stack-lg privacy">
+    <article className="reading stack-lg">
       <header className="stack-sm">
-        <h1 className="section-title">{notice.title}</h1>
+        <h1 className="page-title">{notice.title}</h1>
         <p className="section-intro">
           {notice.updatedLabel}: <time dateTime={notice.updated}>{notice.updated}</time>
         </p>
         <p>
-          <a href={notice.controller.contactUrl} rel="me noopener noreferrer" className="contact-link">
+          <a href={notice.controller.contactUrl} rel="me noopener noreferrer" className="work-link">
             {notice.controller.contactLabel}
           </a>
         </p>
       </header>
       {notice.sections.map((s) => (
-        <section key={s.heading} className="stack-sm privacy-section">
-          <h2 className="privacy-heading">{s.heading}</h2>
+        <section key={s.heading} className="stack-sm">
+          <h2>{s.heading}</h2>
           {s.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
           {s.items && s.items.length > 0 ? (
-            <ul className="privacy-list">
+            <ul>
               {s.items.map((i) => (
                 <li key={i}>{i}</li>
               ))}

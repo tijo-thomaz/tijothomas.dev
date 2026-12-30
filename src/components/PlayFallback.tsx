@@ -15,7 +15,7 @@ export function PlayFallback({ item, profile }: { item: WorkItem; profile: Profi
       profile={profile}
     >
       <p className="section-intro">{labels.demoComingSoon}</p>
-      <p className="placeholder-links">
+      <p className="link-row">
         {item.caseStudy ? (
           <a href={`/work/${item.slug}`} className="work-link">
             {labels.caseStudy}

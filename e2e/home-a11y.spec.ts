@@ -1,4 +1,4 @@
-// U-08: keyboard walk, axe and target sizes on `/` (HOME-AC-23, HOME-AC-24, HOME-AC-25).
+// U-08: keyboard walk, axe and target sizes on `/` (HOME-AC-23, HOME-AC-24, HOME-AC-25, RED-AC-05).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -11,38 +11,31 @@ const VIEWPORTS = [
 const interactiveCount = (page: import('@playwright/test').Page) =>
   page.evaluate(
     () =>
-      document.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])').length,
+      document.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([disabled]), input, select, textarea, summary, video[controls], [tabindex]:not([tabindex="-1"])').length,
   );
 
-test('HOME-AC-23 Tab reaches every interactive element once, each with a visible >= 2px outline (buildings lift), no trap', async ({ page }) => {
+test('HOME-AC-23 Tab reaches every interactive element once, each with a visible >= 2px outline, no trap', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const total = await interactiveCount(page);
   expect(total).toBeGreaterThanOrEqual(14);
   const seen: string[] = [];
   const problems: string[] = [];
-  for (let i = 0; i < total + 1; i++) {
+  for (let i = 0; i < total + 40; i++) {
     await page.keyboard.press('Tab');
     const info = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | SVGElement | null;
       if (!el || el === document.body) return null;
       const cs = getComputedStyle(el);
-      const inMap = !!el.closest('svg.city-map');
       return {
-        id: `${el.tagName}|${el.getAttribute('href') ?? ''}|${el.getAttribute('aria-label') ?? el.textContent?.trim().slice(0, 30)}`,
+        id: `${el.tagName}|${el.getAttribute('href') ?? el.className}|${el.getAttribute('aria-label') ?? el.textContent?.trim().slice(0, 30)}`,
         outline: cs.outlineStyle !== 'none' ? parseFloat(cs.outlineWidth) : 0,
-        inMap,
       };
     });
     if (!info) break;
+    if (info.id === seen.at(-1)) continue; // the next control inside the same <video>
     if (seen.includes(info.id)) break; // wrapped around: no trap
     seen.push(info.id);
-    if (info.inMap) {
-      // Buildings: the body lifts (HOME-AC-19). Poll until the 150 ms transition settles.
-      await expect
-        .poll(() => page.evaluate(() => getComputedStyle(document.activeElement!.querySelector('.city-building-body')!).transform))
-        .toBe('matrix(1, 0, 0, 1, 0, -4)');
-    }
     if (info.outline < 2) problems.push(`${info.id}: outline ${info.outline}px`);
   }
   expect(seen).toHaveLength(total);
@@ -50,9 +43,10 @@ test('HOME-AC-23 Tab reaches every interactive element once, each with a visible
 });
 
 for (const vp of VIEWPORTS) {
-  test(`HOME-AC-24 axe finds 0 violations on / at ${vp.width}px`, async ({ page }) => {
+  test(`HOME-AC-24 RED-AC-05 axe finds 0 violations on / at ${vp.width}px`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/');
+    await page.waitForTimeout(1300); // the first job's bullets fade in; contrast counts once they have
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });

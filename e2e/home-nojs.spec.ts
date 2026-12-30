@@ -22,3 +22,21 @@ test('HOME-AC-06 HOME-AC-09 with JS disabled each nav anchor scrolls its target 
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }
 });
+
+test('RED-AC-10 with JS disabled all 3 slides can be scrolled to, and no control that needs script is shown', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#work button:visible, #work textarea:visible')).toHaveCount(0);
+  for (const name of ['Sluice', 'Zero', 'Evidence-Driven Delivery']) {
+    const heading = page.locator('#work').getByRole('heading', { name, exact: true });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeInViewport();
+  }
+});
+
+test('RED-AC-16 with JS disabled every job opens', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['bet365', 'infosys', 'netobjex', 'qburst', 'speridian', 'opteamix']) {
+    await page.locator(`[data-entry="${id}"] summary`).click();
+    await expect(page.locator(`[data-entry="${id}"] li`).first()).toBeVisible();
+  }
+});

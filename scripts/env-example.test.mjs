@@ -1,5 +1,5 @@
 // U-04: env template, Groq key and chat route removal, source-level PII, gate wiring, and the U-03
-// review minors carried into U-04 (terminal og:url, dead /v1 branch, hidden SEO block).
+// review minors carried into U-04 (terminal og:url, hidden SEO block).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -47,8 +47,8 @@ test('TERM-AC-11 CONT-AC-14 no app source file (tests aside) holds an email addr
 });
 
 test('TERM-AC-11 the terminal contact data points to LinkedIn and GitHub', () => {
-  const terminal = readText(`${T}/components/Terminal.tsx`);
-  const contact = terminal.slice(terminal.indexOf('contact: ['), terminal.indexOf('],', terminal.indexOf('contact: [')));
+  // Since the redesign every fact the terminal prints comes from src/content (RED-AC-26).
+  const contact = readText(`${paths.layers.content}/profile.ts`);
   assert.match(contact, /linkedin\.com\/in\/tijo-j-thomaz93/);
   assert.match(contact, /github\.com\/tijo-thomaz\b/);
   assert.doesNotMatch(contact, /github\.com\/tijo-thomas\b/, 'F-68: the GitHub account is tijo-thomaz');
@@ -76,14 +76,11 @@ test('CONT-AC-14 scripts/pii-allowlist.json exists and every entry has a match a
 });
 
 test('U-04 TERM-AC-03 the terminal layout openGraph url is the /terminal URL, not the site root', () => {
-  const layout = readText(`${T}/layout.tsx`);
-  assert.match(layout, /url:\s*['"]https:\/\/tijothomas\.dev\/terminal['"]/);
+  const layout = readText(`${APP}/(terminal)/layout.tsx`);
+  assert.match(layout, /url: `\$\{siteUrl\}\/terminal`/);
+  assert.match(readText(`${paths.layers.content}/profile.ts`), /siteUrl: 'https:\/\/tijothomas\.dev'/);
 });
 
 test('U-04 the terminal layout has no hidden SEO block', () => {
   assert.doesNotMatch(readText(`${T}/layout.tsx`), /seo-content/);
-});
-
-test('U-04 TERM-AC-05 the VersionDropdown has no dead /v1 branch', () => {
-  assert.doesNotMatch(readText(`${T}/widgets/VersionSelector/organisms/VersionDropdown.tsx`), /["']\/v1["']/);
 });

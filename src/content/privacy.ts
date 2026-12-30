@@ -6,7 +6,7 @@ import type { PrivacyNotice } from './types';
 export const privacy: PrivacyNotice = {
   title: 'Privacy notice', // CMP-03
   description: 'What this site processes about visitors, why, for how long, and your rights.', // CMP-03
-  updated: '2026-11-25', // CMP-03 (date this notice was written)
+  updated: '2026-12-31', // CMP-03 (date this notice was written)
   updatedLabel: 'Last updated', // CMP-03
   controller: {
     name: 'Tijo Thomas', // F-01
@@ -28,20 +28,20 @@ export const privacy: PrivacyNotice = {
       items: [
         'Request logs: when you load any page, Vercel, which hosts this site, processes your IP address, browser details, the page address, the referring page and the time.', // CMP-03 (P1)
         'Web Analytics: Vercel Web Analytics records page views with the time, the page and its filtered query, the referrer, your country, region and city, browser, operating system and device type. It uses no cookies. Visitors are counted with a hash of the request that Vercel discards after 24 hours, so only aggregate statistics remain.', // CMP-03 (P2)
-        'Counters on /terminal: the terminal stores a date and daily counts of visits, commands and questions asked in a Supabase database. Nothing in it identifies you.', // CMP-03 (P4; U-10 review #3)
-        'Your browser on /terminal: your theme, zoom and sound settings (tijothomas-theme, tijothomas-zoom, tijothomas-sounds) are kept in your browser storage. So is portfolio-analytics: local usage counters, the last command you typed and when your session started, which the terminal shows back to you. None of it is ever sent to me.', // CMP-03 (P5; U-10 review #2)
+        'Your browser on /terminal: the colour theme you choose is kept in your browser storage under the name tijothomas-theme. It is never sent to me. The commands you type stay on the page and are gone when you close it.', // CMP-03 (P5), RED-AC-33
+        'The message check on the home page and in the terminal: your message is checked in your browser. It is not sent or stored.', // CMP-03, RED-AC-13
       ],
     },
     {
       heading: 'Why, and on what legal basis', // CMP-03
       paragraphs: [
-        'Request logs keep the site running and secure, and Web Analytics shows me how many people visit and from where. Both rely on legitimate interests (GDPR and UK GDPR Article 6(1)(f)). The terminal settings exist so that the features you choose work. The portfolio-analytics key is not needed for the terminal to work: it only feeds the usage figures the terminal shows you, it stays on your device, and you can remove it by clearing this site’s storage in your browser.', // CMP-03 (§1.3, §1.4; U-10 review #5)
+        'Request logs keep the site running and secure, and Web Analytics shows me how many people visit and from where. Both rely on legitimate interests (GDPR and UK GDPR Article 6(1)(f)). The terminal keeps your theme so that it is there on your next visit.', // CMP-03 (§1.3, §1.4; U-10 review #5)
       ],
     },
     {
       heading: 'Who processes it, and where', // CMP-03
       paragraphs: [
-        'Vercel Inc. hosts the site, keeps the request logs and runs Web Analytics as my processor, under its data processing terms. Supabase Inc. stores the terminal counters, which are not personal data. Both are based in the United States, so data may be processed there.', // CMP-03 (§1.6; the transfer safeguard is not stated until CMP-07 is verified, U-10 review #4)
+        'Vercel Inc. hosts the site, keeps the request logs and runs Web Analytics as my processor, under its data processing terms. It is based in the United States, so data may be processed there.', // CMP-03 (§1.6; the transfer safeguard is not stated until CMP-07 is verified, U-10 review #4)
       ],
     },
     {
@@ -50,7 +50,6 @@ export const privacy: PrivacyNotice = {
       items: [
         'Request logs: kept for Vercel’s standard, short log retention period.', // CMP-03 (§1.5)
         'Web Analytics: the visitor hash is discarded after 24 hours; only aggregate statistics remain after that.', // CMP-03 (§1.5)
-        'Terminal counters: kept, as they hold no personal data.', // CMP-03 (§1.5)
         'Browser storage on /terminal: kept until you clear it in your browser.', // CMP-03 (§1.5)
       ],
     },

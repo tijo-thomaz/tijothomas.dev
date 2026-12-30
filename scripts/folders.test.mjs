@@ -40,7 +40,7 @@ test('PLAT-AC-08 the pre-U-03 root source folders are gone from the repo root (t
 
 test('PLAT-AC-08 the repo root holds no app code: tracked root files are config, docs or lockfiles only', () => {
   const rootFiles = gitTracked().filter((f) => !f.includes('/'));
-  const config = /^(\..+|[\w.-]+\.config\.(js|cjs|mjs|ts)|next-env\.d\.ts|vitest\.setup\.ts|[\w.-]+\.(json|ya?ml|md|toml))$/;
+  const config = /^(\..+|[\w.-]+\.config\.(js|cjs|mjs|ts)|next-env\.d\.ts|vitest\.setup\.ts|[\w.-]+\.(json|ya?ml|md|toml|properties))$/;
   assert.deepEqual(rootFiles.filter((f) => !config.test(f)), []);
 });
 

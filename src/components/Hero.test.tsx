@@ -1,4 +1,4 @@
-// U-06 HOME-AC-01: one h1 = headline; the hero line, intro, CTAs (RQ-03 a) and tip come from content.
+// U-06 HOME-AC-01: one h1 = headline; the hero line, intro, CTAs (RQ-03 a) come from content.
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -14,14 +14,13 @@ describe('Hero', () => {
     expect(h1s[0].textContent).toBe(profile.headline);
   });
 
-  it('HOME-AC-01 is section#top with the location, relocation and visa line, the intro and the tip', () => {
+  it('HOME-AC-01 is section#top with the location, relocation and visa line and the intro', () => {
     const { container } = render(<Hero profile={profile} />);
     expect(container.querySelector('section#top')).not.toBeNull();
     expect(container.textContent).toContain(
-      `${profile.location} · ${profile.relocation.summary} · ${profile.relocation.visaLabel}`,
+      `${profile.location}. ${profile.relocation.summary}. ${profile.relocation.visaLabel}.`,
     );
     expect(container.textContent).toContain(profile.hero.intro);
-    expect(container.textContent).toContain(profile.hero.tip);
   });
 
   it('HOME-AC-01 has "View work" -> #work and "Get in touch" -> #contact (RQ-03 a), and no CV control', () => {
@@ -35,6 +34,6 @@ describe('Hero', () => {
     const p = { ...profile, relocation: { ...profile.relocation, visaSponsorshipRequired: false } };
     const { container } = render(<Hero profile={p} />);
     expect(container.textContent).not.toContain(profile.relocation.visaLabel);
-    expect(container.textContent).toContain(`${profile.location} · ${profile.relocation.summary}`);
+    expect(container.textContent).toContain(`${profile.location}. ${profile.relocation.summary}.`);
   });
 });

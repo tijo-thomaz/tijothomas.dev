@@ -32,7 +32,7 @@ test('PLAT-AC-20 GET / has HSTS, nosniff, referrer-policy, permissions-policy, f
   expectBaseline(res, '/');
 });
 
-for (const path of ['/terminal', '/api/analytics', '/does-not-exist']) {
+for (const path of ['/terminal', '/does-not-exist']) {
   test(`PLAT-AC-21 ${path} carries the full baseline header set and no x-powered-by`, async ({ request }) => {
     const res = await request.get(path);
     expectBaseline(res, path);
@@ -41,7 +41,7 @@ for (const path of ['/terminal', '/api/analytics', '/does-not-exist']) {
 
 // Exact match (U-11 review #3): a leaked default-src or script-src would break the terminal.
 const BASELINE_CSP = "frame-ancestors 'none'; object-src 'none'; base-uri 'none'";
-for (const path of ['/terminal', '/api/analytics', '/does-not-exist']) {
+for (const path of ['/terminal', '/does-not-exist']) {
   test(`PLAT-AC-21 ${path} keeps exactly the baseline CSP (RQ-11 a: the terminal stays unrestricted)`, async ({ request }) => {
     expect((await request.get(path)).headers()['content-security-policy']).toBe(BASELINE_CSP);
   });

@@ -11,9 +11,11 @@ import { Writing } from '@/components/Writing';
 import { experience } from '@/content/experience';
 import { posts } from '@/content/posts';
 import { profile } from '@/content/profile';
+import { showcase } from '@/content/showcase';
+import { specStatus } from '@/content/spec-status';
 import { work } from '@/content/work';
 import { isShowPlanned } from '@/lib/flags';
-import { JsonLd, personJsonLd } from '@/lib/json-ld';
+import { JsonLd, profilePageJsonLd, webSiteJsonLd } from '@/lib/json-ld';
 import { playLinks } from '@/lib/projects';
 import { siteUrl } from '@/lib/site';
 import { visible } from '@/lib/visible';
@@ -60,6 +62,8 @@ export default function HomePage() {
           items={visible(work, showPlanned)}
           section={sections.work}
           labels={labels}
+          showcase={showcase}
+          specStatus={specStatus}
           playLinks={playLinks(work, process.env)}
         />
         <ExperienceTimeline entries={experience} section={sections.experience} labels={labels} />
@@ -67,13 +71,9 @@ export default function HomePage() {
         <Writing posts={visible(posts, showPlanned)} section={sections.writing} labels={labels} />
         <Contact profile={profile} />
       </main>
-      <Footer
-        name={profile.name}
-        year={new Date().getFullYear()}
-        terminalLabel={labels.terminalMode}
-        privacyLabel={labels.privacy}
-      />
-      <JsonLd data={personJsonLd(profile)} />
+      <Footer profile={profile} />
+      <JsonLd data={webSiteJsonLd(profile)} />
+      <JsonLd data={profilePageJsonLd(profile)} />
     </>
   );
 }

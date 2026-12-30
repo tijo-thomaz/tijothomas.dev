@@ -12,11 +12,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { walk, isCode, specifiers } from './lib/repo-graph.mjs';
+import { byText } from './lib/text.mjs';
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.includes('--root') ? args[args.indexOf('--root') + 1] : process.cwd());
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).sort();
+const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).sort(byText);
 const scripts = Object.values(pkg.scripts ?? {}).join('\n');
 
 const pkgName = (spec) => (spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]);
@@ -67,7 +68,8 @@ while (changed) {
   const before = used.size;
   for (const u of used.keys()) markPeers(u);
   for (const d of deps.filter((x) => x.startsWith('@types/'))) {
-    const base = d.slice(7).replace(/^(.+)__(.+)$/, '@$1/$2');
+    const [scope, name] = d.slice('@types/'.length).split('__');
+    const base = name ? `@${scope}/${name}` : scope;
     if (used.has(base) || (base === 'node' && used.has('typescript'))) mark(d, `types for ${base}`);
   }
   changed = used.size !== before;

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cliOptions } from './lib/gate-utils.mjs';
 import { isTest, walk } from './lib/repo-graph.mjs';
+import { byText } from './lib/text.mjs';
 import { paths } from './paths.mjs';
 
 const opts = cliOptions();
@@ -25,7 +26,7 @@ function die(message) {
 
 // CSS identifier escapes: `\:` -> `:`, `\32 xl` -> `2xl` (hex code point plus one optional space).
 const unescape = (s) => s.replace(/\\([0-9a-fA-F]{1,6})\s?|\\(.)/g,
-  (_, hex, ch) => (hex ? String.fromCodePoint(parseInt(hex, 16)) : ch));
+  (_, hex, ch) => (hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : ch));
 const CLASS_RE = /\.((?:\\[0-9a-fA-F]{1,6}\s?|\\.|[\w-]|[\u0080-\uffff])+)/g;
 
 // Class names from selectors only. A selector (or at-rule prelude) is the text right before `{`;
@@ -67,8 +68,8 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const B = String.raw`[\s"'\x60{}]`; // token boundary: whitespace, quotes, backtick, braces
 const used = (c) => new RegExp(`(^|${B})${esc(c)}(?=$|${B})`, 'm').test(source);
 
-const removed = [...base].filter((c) => !head.has(c)).sort();
-const added = [...head].filter((c) => !base.has(c)).sort();
+const removed = [...base].filter((c) => !head.has(c)).sort(byText);
+const added = [...head].filter((c) => !base.has(c)).sort(byText);
 const missingUsed = removed.filter(used);
 const list = (xs) => (xs.length ? xs.join(' ') : '(none)');
 const report = [

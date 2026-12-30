@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildGraph, readListedPaths, isTest, isCode, specifiers, resolveLocal, inRoots, CODE_EXT } from './lib/repo-graph.mjs';
+import { beforeHash, byText } from './lib/text.mjs';
 import { paths } from './paths.mjs';
 
 const args = process.argv.slice(2);
@@ -19,7 +20,7 @@ const AC11_DIRS = paths.srcRoots;
 const keepFile = path.join(root, 'scripts/check-unreachable.keep.txt');
 const keepLines = (fs.existsSync(keepFile) ? fs.readFileSync(keepFile, 'utf8').split(/\r?\n/) : [])
   .filter((l) => l.trim() && !l.trim().startsWith('#'));
-const keep = new Set(keepLines.map((l) => l.replace(/#.*$/, '').trim()));
+const keep = new Set(keepLines.map((l) => beforeHash(l)));
 // A keep entry without a `# reason` is an unexplained exception.
 const keepWithoutReason = keepLines.filter((l) => !/\S\s+#\s*\S/.test(l)).map((l) => `no # reason: ${l.trim()}`);
 
@@ -62,12 +63,12 @@ report('PLAT-AC-11', 'unreachable path lists are readable and non-empty', [
   ...(fs.existsSync(path.join(root, U00_LIST)) && u00Listed.length === 0 ? [`${U00_LIST}: exists but 0 paths read`] : []),
 ]);
 const listed = [...auditListed, ...u00Listed];
-const stillThere = [...new Set(listed)].filter((p) => fs.existsSync(path.join(root, p))).sort();
+const stillThere = [...new Set(listed)].filter((p) => fs.existsSync(path.join(root, p))).sort(byText);
 report('PLAT-AC-11', 'listed unreachable paths do not exist', stillThere.map((p) => `exists: ${p}`));
 
 // Keep entries never go stale (U-05 review #2): each must name an existing module that is still
 // unreachable, and none may exempt a path from the audited deletion lists.
-const keepProblems = [...keep].sort().flatMap((p) => {
+const keepProblems = [...keep].sort(byText).flatMap((p) => {
   if (listed.includes(p)) return [`names an audited deletion, which keep cannot exempt: ${p}`];
   if (!fs.existsSync(path.join(root, p))) return [`missing, remove the entry: ${p}`];
   if (graph.reachable.has(p)) return [`now reachable, remove the entry: ${p}`];
@@ -103,7 +104,7 @@ for (const [t, importsOf] of testSets.flatMap(([files, fn]) => files.map((f) => 
   const subject = CODE_EXT.map((e) => subjectBase + e).find((c) => fs.existsSync(path.join(root, c)));
   if (subject && dead.has(subject)) testProblems.push(`${t} tests dead module ${subject}`);
 }
-report('PLAT-AC-12', 'no test imports or tests a deleted/unreachable module', [...new Set(testProblems)].sort());
+report('PLAT-AC-12', 'no test imports or tests a deleted/unreachable module', [...new Set(testProblems)].sort(byText));
 
 console.log(`listed paths: ${listed.length} (${AUDIT_LIST}: ${auditListed.length}, ${U00_LIST}: ${u00Listed.length})`);
 console.log(`entries: ${graph.entries.join(', ')}${excludeEntries.length ? ` (excluded: ${excludeEntries.join(', ')})` : ''}`);

@@ -7,10 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cliOptions } from './lib/gate-utils.mjs';
+import { toolPath } from './lib/tool-path.mjs';
 
 const opts = cliOptions();
 const root = path.resolve(opts.get('--root', process.cwd()));
-const git = (...a) => spawnSync('git', a, { cwd: root, encoding: 'utf8' });
+const git = (...a) => spawnSync(toolPath('git'), a, { cwd: root, encoding: 'utf8' });
 const DOCS = ['README.md', 'CHANGELOG.md'];
 
 const base = opts.get('--base') || process.env.EDD_BASE || '';

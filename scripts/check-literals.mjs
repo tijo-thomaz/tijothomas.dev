@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { walk, isCode, isTest, inRoots } from './lib/repo-graph.mjs';
+import { byText } from './lib/text.mjs';
 import { paths } from './paths.mjs';
 
 const args = process.argv.slice(2);
@@ -59,7 +60,7 @@ function literalsOf(file) {
 }
 
 const files = walk(root).filter((f) => isCode(f) && !isTest(f) && inRoots(f, SCANNED));
-const hits = [...new Set(files.flatMap(literalsOf))].sort();
+const hits = [...new Set(files.flatMap(literalsOf))].sort(byText);
 
 for (const a of badAllow) console.log(`  - literals-allowlist.json entry needs a match and a reason: ${JSON.stringify(a)}`);
 for (const h of hits) console.log(`  - ${h}`);

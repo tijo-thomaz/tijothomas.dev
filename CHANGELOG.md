@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- Spec rule Draft, Published, Built with an owner stamp (`npm run spec`), a local SonarQube check with a target of zero
+  (`npm run cqbp`) and a name-search check (`npm run seo:check`). Drafts: `specs/name-search.md`, `specs/redesign.md`.
 - Projects platform (U-13, U-14, `specs/projects.md`): `src/content/work.ts` is the project registry.
   - `/play/<slug>` is served from the project's own Vercel deployment through a `beforeFiles` rewrite
     when its origin env var is set (`SLUICE_ORIGIN` for Sluice); otherwise an in-site "Demo coming

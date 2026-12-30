@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cliOptions } from './lib/gate-utils.mjs';
+import { toolPath } from './lib/tool-path.mjs';
 
 const opts = cliOptions();
 const root = path.resolve(opts.get('--root', process.cwd()));
@@ -18,7 +19,7 @@ const min = Number(opts.get('--min', 90));
 const EXCEPTIONS = 'scripts/rename-exceptions.json';
 
 function git(...args) {
-  const r = spawnSync('git', ['-c', 'core.quotepath=false', ...args], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(toolPath('git'), ['-c', 'core.quotepath=false', ...args], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return { ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr ?? '').trim() };
 }
 

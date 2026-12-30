@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { walk, isCode, isTest, specifiers, resolveLocal, inRoots, stripComments } from './lib/repo-graph.mjs';
+import { byText } from './lib/text.mjs';
 import { paths } from './paths.mjs';
 
 const args = process.argv.slice(2);
@@ -35,7 +36,7 @@ const ALLOWED_PACKAGES = new Set([
 ]);
 // The directive prologue: the leading run of string-literal statements. "use client" anywhere in it
 // counts ('use strict'; 'use client'; included).
-const PROLOGUE = /^(?:\s*(['"])[^'"\n]*\1\s*;?)+/;
+const PROLOGUE = /^\s*(?:(['"])[^'"\n]*\1[\s;]*)+/;
 const hasUseClient = (code) => /(['"])use client\1/.test(code.match(PROLOGUE)?.[0] ?? '');
 
 const manifest = path.join(root, '.next/prerender-manifest.json');
@@ -70,8 +71,8 @@ const report = (name, problems) => {
   for (const p of problems) console.log(`  - ${p}`);
 };
 
-report(`site modules and their local imports have no "use client" directive (${seen.size} modules)`, clientModules.sort());
-report("site modules import only allowed packages and resolve every local import", [...new Set(badPackages)].sort());
+report(`site modules and their local imports have no "use client" directive (${seen.size} modules)`, clientModules.sort(byText));
+report("site modules import only allowed packages and resolve every local import", [...new Set(badPackages)].sort(byText));
 if (withBuild) {
   const routes = JSON.parse(fs.readFileSync(manifest, 'utf8')).routes ?? {};
   // HOME-AC-03 (/), HOME-AC-28 (/privacy, U-10) and PROJ-AC-14 (the projects pages, U-16) must be

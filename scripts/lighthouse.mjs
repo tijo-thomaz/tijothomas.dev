@@ -42,8 +42,8 @@ function runOnce(url, i) {
     run: i, base,
     scores: Object.fromEntries(CATEGORIES.map((c) => [c, Math.round((lhr.categories[c]?.score ?? 0) * 100)])),
     cls: lhr.audits['cumulative-layout-shift']?.numericValue,
-    lcpMs: Math.round(lhr.audits['largest-contentful-paint']?.numericValue ?? NaN),
-    tbtMs: Math.round(lhr.audits['total-blocking-time']?.numericValue ?? NaN),
+    lcpMs: Math.round(lhr.audits['largest-contentful-paint']?.numericValue ?? Number.NaN),
+    tbtMs: Math.round(lhr.audits['total-blocking-time']?.numericValue ?? Number.NaN),
     formFactor: lhr.configSettings?.formFactor, lighthouseVersion: lhr.lighthouseVersion, fetchTime: lhr.fetchTime,
     runtimeError: lhr.runtimeError?.message,
   };

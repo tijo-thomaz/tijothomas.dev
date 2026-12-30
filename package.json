@@ -18,7 +18,10 @@
     "test:watch": "vitest",
     "test:scripts": "node --test scripts/*.test.mjs",
     "test:e2e": "playwright test",
-    "spec:check": "node scripts/spec-check.mjs",
+    "spec": "node scripts/spec.mjs",
+    "spec:check": "node scripts/spec-check.mjs && node scripts/spec.mjs check --lifecycle-only",
+    "cqbp": "node scripts/cqbp.mjs --key tijothomas.dev",
+    "seo:check": "node scripts/name-search.mjs --name \"Tijo Thomas\" --handle tijothomas",
     "gates": "node scripts/gates.mjs",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage"

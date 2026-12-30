@@ -7,6 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { toolPath } from './lib/tool-path.mjs';
 
 const TAG = 'PLAT-AC-03 TERM-AC-06 build with no Supabase env';
 const ENV_FILES = ['.env', '.env.local', '.env.production', '.env.production.local'];
@@ -33,7 +34,7 @@ const env = Object.fromEntries(
 
 const r = cmd && cmd.length
   ? spawnSync(cmd[0], cmd.slice(1), { cwd, env, stdio: 'inherit' })
-  : spawnSync('npm run build', { cwd, env, stdio: 'inherit', shell: true });
+  : spawnSync(`"${toolPath('npm')}" run build`, { cwd, env, stdio: 'inherit', shell: true });
 
 const code = r.status ?? 1;
 if (r.error) console.error(r.error.message);

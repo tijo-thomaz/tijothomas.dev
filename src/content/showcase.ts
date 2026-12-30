@@ -27,6 +27,15 @@ export const showcase: Showcase = {
     help: 'every command', // P-25
     clear: 'empty the screen', // P-25
   },
+  terminalWelcome: {
+    title: 'Welcome to tijothomas.dev', // P-26
+    startLabel: 'Quick start:', // P-26
+    tips: [
+      'Type help to see every command', // P-26
+      'Use the up and down arrows to bring back earlier commands', // P-26
+      'Type contact to reach me', // P-26
+    ],
+  },
   sluice: {
     shortName: 'Sluice', // P-01
     title: 'Try to trick an AI agent', // P-22

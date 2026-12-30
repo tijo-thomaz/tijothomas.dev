@@ -12,6 +12,9 @@ export type ContentCommand = Exclude<TerminalCommand, 'check' | 'clear'>;
 /** What each of them prints, built from src/content on the server (RED-AC-26). */
 export type TerminalContent = Readonly<Record<ContentCommand, readonly Line[]>>;
 
+/** The lines around the name when the terminal opens. */
+export type TerminalWelcome = Readonly<{ title: string; facts: string; startLabel: string; tips: readonly Line[] }>;
+
 type Source = {
   profile: Profile;
   experience: readonly ExperienceEntry[];
@@ -33,6 +36,15 @@ function experienceLines(entries: readonly ExperienceEntry[], labels: Profile['l
     const facts = [entry.title, entry.location, entry.workMode].filter(Boolean).join(', ');
     return [title(entry.company), quiet(facts), dates, ...entry.bullets.map(item)];
   });
+}
+
+export function terminalWelcome(profile: Profile, { title: heading, startLabel, tips }: Showcase['terminalWelcome']): TerminalWelcome {
+  return {
+    title: heading,
+    facts: [profile.jobTitle, profile.highlights[0].value, profile.location].join(' | '),
+    startLabel,
+    tips: tips.map(item),
+  };
 }
 
 /** RED-AC-26: the text of every terminal command, built from src/content and nothing else. */

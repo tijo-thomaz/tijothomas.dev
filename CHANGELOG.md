@@ -12,7 +12,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   - a projects carousel: Sluice with a small message check, Zero with two recordings, and EDD with this
     site's own requirement counts;
   - the experience as a timeline that opens one job at a time, with every detail kept;
-  - a new terminal with 14 commands, a phone layout and the four original themes;
+  - a new terminal with 14 commands, a phone layout, the four original themes and the name in block letters;
   - a 404 page in the site design.
 - Name search (`specs/name-search.md`): the title and description start with the name, `WebSite` and `ProfilePage`
   structured data list its spellings, and the `www` and `tijothomas-dev.vercel.app` hosts redirect (308) to

@@ -17,6 +17,7 @@ const entry = (id: number, command: string, content: TerminalContent): Entry => 
 /** Entries on the screen, the input value and the command history (RED-AC-25, RED-AC-28). */
 export function useTerminal(content: TerminalContent) {
   const [entries, setEntries] = useState(() => FIRST.map((command, id) => entry(id, command, content)));
+  const [cleared, setCleared] = useState(false); // the welcome goes with the first `clear`
   const [value, setValue] = useState('');
   const [history, setHistory] = useState<readonly string[]>([]);
   const [back, setBack] = useState(0); // how many commands back the input shows; 0 is the empty line
@@ -41,7 +42,12 @@ export function useTerminal(content: TerminalContent) {
     if (!command) return;
     const id = nextId.current;
     nextId.current += 1;
-    setEntries((old) => (runCommand(command, content).clear ? [] : [...old, entry(id, command, content)]));
+    if (runCommand(command, content).clear) {
+      setCleared(true);
+      setEntries([]);
+    } else {
+      setEntries((old) => [...old, entry(id, command, content)]);
+    }
     setHistory((old) => [...old, command]);
     setBack(0);
     setValue('');
@@ -56,5 +62,5 @@ export function useTerminal(content: TerminalContent) {
     setValue(next === 0 ? '' : history[history.length - next]);
   };
 
-  return { entries, value, setValue, run, onKeyDown, log };
+  return { entries, cleared, value, setValue, run, onKeyDown, log };
 }

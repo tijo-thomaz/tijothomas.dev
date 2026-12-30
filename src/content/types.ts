@@ -270,6 +270,7 @@ export interface Showcase {
     position: string;
   };
   terminalHelp: Readonly<Record<TerminalCommand, string>>;
+  terminalWelcome: { title: string; startLabel: string; tips: readonly string[] };
   sluice: {
     shortName: string;
     title: string;

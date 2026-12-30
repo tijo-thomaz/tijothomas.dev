@@ -50,6 +50,26 @@ test('TERM-AC-01 RED-AC-25 RED-AC-37 every command prints its output, with 0 con
   expect(messages).toEqual([]);
 });
 
+for (const width of [320, 360, 1280]) {
+  test(`the name in block letters opens the terminal and fits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openTerminal(page);
+    const words = log(page).locator('.banner-word');
+    await expect(words).toHaveCount(2);
+    const box = (await log(page).boundingBox())!;
+    for (const word of await words.all()) {
+      const w = (await word.boundingBox())!;
+      expect(w.x).toBeGreaterThanOrEqual(box.x);
+      expect(w.x + w.width).toBeLessThanOrEqual(box.x + box.width);
+      expect(w.width).toBeGreaterThan(100);
+    }
+    await expect(words.first()).toBeInViewport();
+    await expect(log(page)).toContainText('Lead Software Engineer | 9+ years | Bengaluru, India');
+    await run(page, 'clear');
+    await expect(words).toHaveCount(0);
+  });
+}
+
 test('RED-AC-25 the command buttons run their command', async ({ page }) => {
   await openTerminal(page);
   const buttons = page.getByRole('navigation', { name: 'Commands' }).getByRole('button');

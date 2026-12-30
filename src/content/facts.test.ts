@@ -26,7 +26,7 @@ const DATA_FILES = ['profile.ts', 'experience.ts', 'work.ts', 'posts.ts', 'showc
 
 const PROJECT_FACTS = [
   read('edd-docs/questions/2.0-projects-facts.md'), // P-01 to P-12
-  read('edd-docs/questions/2.1-redesign-facts.md'), // P-13 to P-25
+  read('edd-docs/questions/2.1-redesign-facts.md'), // P-13 to P-26
 ].join('\n');
 
 const ROW_ID = /\b[FCP]-\d{2}\b/g;
@@ -108,8 +108,8 @@ describe('facts sheet fixtures', () => {
     expect(Object.keys(WITHHELD).filter((id) => !resolved.has(id))).toEqual([]);
   });
 
-  it('CONT-AC-10 the projects facts sheets have rows P-01..P-25, and an "Open" row is never publishable', () => {
-    expect(Array.from(projectAnswers.keys())).toEqual(Array.from({ length: 25 }, (_, i) => `P-${String(i + 1).padStart(2, '0')}`));
+  it('CONT-AC-10 the projects facts sheets have rows P-01..P-26, and an "Open" row is never publishable', () => {
+    expect(Array.from(projectAnswers.keys())).toEqual(Array.from({ length: 26 }, (_, i) => `P-${String(i + 1).padStart(2, '0')}`));
     expect(publishable('P-99')).toBe(false);
   });
 });

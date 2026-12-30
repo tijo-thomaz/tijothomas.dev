@@ -7,7 +7,7 @@ import { showcase } from '@/content/showcase';
 import { work } from '@/content/work';
 import { isShowPlanned } from '@/lib/flags';
 import { siteUrl } from '@/lib/site';
-import { terminalContent } from '@/lib/terminal-content';
+import { terminalContent, terminalWelcome } from '@/lib/terminal-content';
 import { visible } from '@/lib/visible';
 import { Terminal } from '@/terminal/Terminal';
 
@@ -24,5 +24,11 @@ export default function TerminalPage() {
   if (!sluice) throw new Error('src/content/work.ts has no item with the slug "sluice"');
   const shownPosts = visible(posts, isShowPlanned(process.env.SHOW_PLANNED));
   const content = terminalContent({ profile, experience, posts: shownPosts, sluice, showcase });
-  return <Terminal content={content} help={showcase.terminalHelp} />;
+  return (
+    <Terminal
+      content={content}
+      help={showcase.terminalHelp}
+      welcome={terminalWelcome(profile, showcase.terminalWelcome)}
+    />
+  );
 }

@@ -186,6 +186,24 @@ body {
   outline-offset: -3px;
 }
 
+/* The name in block letters: side by side, or one word above the other on a narrow screen. */
+.welcome {
+  padding-block-end: 1.5rem;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-block: 1rem;
+  color: var(--theme-accent);
+}
+
+.banner-word {
+  flex: 0 1 auto;
+  block-size: auto;
+}
+
 .entry {
   padding-block-end: 1.5rem;
 }

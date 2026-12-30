@@ -2,8 +2,9 @@
 
 import type { SyntheticEvent } from 'react';
 
-import type { Line, TerminalContent, TerminalHelp } from '@/lib/terminal-content';
+import type { Line, TerminalContent, TerminalHelp, TerminalWelcome } from '@/lib/terminal-content';
 
+import { Banner } from './Banner';
 import { lineFor } from './commands';
 import { ThemePicker } from './ThemePicker';
 import { type Entry, useTerminal } from './use-terminal';
@@ -19,6 +20,20 @@ function Output({ line }: { line: Line }) {
     );
   }
   return <p className={`line line--${line.kind}`}>{line.text}</p>;
+}
+
+function Welcome({ welcome }: { welcome: TerminalWelcome }) {
+  return (
+    <div className="welcome">
+      <p className="line--title">{welcome.title}</p>
+      <Banner />
+      <p>{welcome.facts}</p>
+      <p className="line line--title">{welcome.startLabel}</p>
+      {welcome.tips.map((tip) => (
+        <Output key={tip.text} line={tip} />
+      ))}
+    </div>
+  );
 }
 
 function LogEntry({ entry }: { entry: Entry }) {
@@ -100,10 +115,12 @@ function CommandButtons({ help, run }: { help: TerminalHelp; run: (line: string)
   );
 }
 
+type TerminalProps = { content: TerminalContent; help: TerminalHelp; welcome: TerminalWelcome };
+
 // RED-AC-25 to RED-AC-33: the terminal view. Same window, font and themes as the first version; the
 // text comes from src/content through `content`. It sends nothing.
-export function Terminal({ content, help }: { content: TerminalContent; help: TerminalHelp }) {
-  const { entries, log, ...commandLine } = useTerminal(content);
+export function Terminal({ content, help, welcome }: TerminalProps) {
+  const { entries, cleared, log, ...commandLine } = useTerminal(content);
   return (
     <div className="page">
       <noscript>
@@ -119,6 +136,7 @@ export function Terminal({ content, help }: { content: TerminalContent; help: Te
             <span className="title">tijo@tijothomas:~$</span>
           </div>
           <div ref={log} role="log" aria-label="Command output" className="log">
+            {!cleared && <Welcome welcome={welcome} />}
             {entries.map((entry) => (
               <LogEntry key={entry.id} entry={entry} />
             ))}

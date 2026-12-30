@@ -92,9 +92,16 @@ test('RED-AC-11 after 10 s without input the carousel has not moved and no video
 });
 
 test('RED-AC-13 checking a 2,000-character message takes under 50 ms, sends nothing and stores nothing', async ({ page, context }) => {
-  await page.waitForLoadState('networkidle');
+  // Not 'networkidle': WebKit's test build never reports some finished blob: loads, so it would wait forever.
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
+  await page.waitForLoadState('load');
+  await expect(async () => {
+    const before = requests.length;
+    await page.waitForTimeout(500);
+    expect(requests.length).toBe(before);
+  }).toPass();
+  requests.length = 0;
   const ms = await page.getByRole('textbox').evaluate((el) => {
     const setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
     const start = performance.now();

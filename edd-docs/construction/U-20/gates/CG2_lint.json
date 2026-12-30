@@ -6,8 +6,8 @@
   "cmd": "npm run lint && node scripts/lint-report.mjs --out edd-docs/construction/U-20/gates",
   "evidence": "PLAT-AC-14 Oxlint exit 0, wall time <= 5 s, 0 warnings (lint.json)",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:20:38.226Z",
-  "durationMs": 1215,
+  "startedAt": "2026-12-30T20:36:19.971Z",
+  "durationMs": 1398,
   "outputTail": [
     "",
     "> tijothomas.dev@1.0.0 lint",
@@ -15,7 +15,7 @@
     "",
     "PASS PLAT-AC-14 oxlint linted at least 1 file (205)",
     "PASS PLAT-AC-14 oxlint exits 0 with 0 errors (0 errors)",
-    "PASS PLAT-AC-14 oxlint wall time <= 5000 ms (342 ms)",
+    "PASS PLAT-AC-14 oxlint wall time <= 5000 ms (365 ms)",
     "PASS PLAT-AC-14 0 warnings outside the legacy-terminal override (0)",
     "PASS PLAT-AC-14 warnings 0 <= --max-warnings ceiling 0",
     "PASS PLAT-AC-16 CG7 complexity limits: 0 error-level findings"

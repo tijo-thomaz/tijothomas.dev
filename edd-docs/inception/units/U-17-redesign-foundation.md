@@ -13,4 +13,9 @@ Flags: hot-path: `/` (Lighthouse) · critical: no · ai: no
 Tests that carry the criterion IDs are written first; `npm run gates` is green; the IDs are removed from `specs/pending.txt`; the review has no open blocker or major finding; README and CHANGELOG are updated; `## Patterns used` is filled in below.
 
 ## Patterns used
-Filled in during the build.
+| Pattern | Where | Why | Trade-off |
+|---------|-------|-----|-----------|
+| Islands | `Carousel.tsx`, `MessageCheck.tsx` | `/` stays static HTML; script only where it is needed | A list and a gate must be kept |
+| Progressive enhancement | Scroll snap, `<details name>`, `<noscript>` rule | Everything works without script | Controls that need script are hidden |
+| Single source of truth | `src/content` feeds the site, the terminal and structured data | A fact is written once | Texts need a fact row |
+| Pure core | `carousel.ts`, `message-rules.ts`, `terminal-content.ts` | Tested without a browser | One more file per feature |

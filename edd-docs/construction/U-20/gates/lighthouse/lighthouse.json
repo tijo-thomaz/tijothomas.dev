@@ -6,17 +6,17 @@
     {
       "run": 1,
       "scores": {
-        "performance": 99,
+        "performance": 0,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 100
       },
-      "cls": 0,
-      "lcpMs": 926,
-      "tbtMs": 93,
+      "lcpMs": null,
+      "tbtMs": null,
       "formFactor": "mobile",
       "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:22:33.175Z"
+      "fetchTime": "2026-12-30T20:31:05.218Z",
+      "runtimeError": "Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)"
     },
     {
       "run": 2,
@@ -27,11 +27,11 @@
         "seo": 100
       },
       "cls": 0,
-      "lcpMs": 953,
-      "tbtMs": 127,
+      "lcpMs": 919,
+      "tbtMs": 102,
       "formFactor": "mobile",
       "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:22:48.486Z"
+      "fetchTime": "2026-12-30T20:31:18.237Z"
     },
     {
       "run": 3,
@@ -42,11 +42,11 @@
         "seo": 100
       },
       "cls": 0,
-      "lcpMs": 953,
-      "tbtMs": 147,
+      "lcpMs": 927,
+      "tbtMs": 118,
       "formFactor": "mobile",
       "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:23:03.588Z"
+      "fetchTime": "2026-12-30T20:31:32.895Z"
     }
   ],
   "medianRun": 2,
@@ -58,8 +58,8 @@
       "seo": 100
     },
     "cls": 0,
-    "lcpMs": 953,
-    "tbtMs": 127
+    "lcpMs": 919,
+    "tbtMs": 102
   },
   "thresholds": {
     "minScore": 95,

@@ -6,8 +6,8 @@
   "cmd": "npm run type-check",
   "evidence": "tsc --noEmit exit 0",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:20:39.443Z",
-  "durationMs": 2927,
+  "startedAt": "2026-12-30T20:36:21.371Z",
+  "durationMs": 2755,
   "outputTail": [
     "",
     "> tijothomas.dev@1.0.0 type-check",

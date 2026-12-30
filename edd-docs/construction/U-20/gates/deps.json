@@ -6,8 +6,8 @@
   "cmd": "node scripts/check-deps.mjs",
   "evidence": "PLAT-AC-13 0 unused dependencies",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:22:24.242Z",
-  "durationMs": 145,
+  "startedAt": "2026-12-30T20:38:19.746Z",
+  "durationMs": 166,
   "outputTail": [
     "PASS PLAT-AC-13 package.json has 0 unused dependencies"
   ],

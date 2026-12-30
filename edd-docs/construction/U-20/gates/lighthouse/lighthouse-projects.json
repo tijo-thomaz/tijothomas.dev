@@ -12,29 +12,14 @@
         "seo": 100
       },
       "cls": 0,
-      "lcpMs": 898,
-      "tbtMs": 144,
+      "lcpMs": 788,
+      "tbtMs": 92,
       "formFactor": "mobile",
       "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:23:22.160Z"
+      "fetchTime": "2026-12-30T20:31:51.328Z"
     },
     {
       "run": 2,
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 96,
-        "seo": 100
-      },
-      "cls": 0,
-      "lcpMs": 782,
-      "tbtMs": 87,
-      "formFactor": "mobile",
-      "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:23:36.929Z"
-    },
-    {
-      "run": 3,
       "scores": {
         "performance": 99,
         "accessibility": 100,
@@ -42,14 +27,29 @@
         "seo": 100
       },
       "cls": 0,
-      "lcpMs": 789,
-      "tbtMs": 98,
+      "lcpMs": 798,
+      "tbtMs": 129,
       "formFactor": "mobile",
       "lighthouseVersion": "13.6.0",
-      "fetchTime": "2026-12-30T20:23:51.289Z"
+      "fetchTime": "2026-12-30T20:32:06.001Z"
+    },
+    {
+      "run": 3,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "cls": 0,
+      "lcpMs": 786,
+      "tbtMs": 89,
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.6.0",
+      "fetchTime": "2026-12-30T20:32:21.764Z"
     }
   ],
-  "medianRun": 3,
+  "medianRun": 2,
   "median": {
     "scores": {
       "performance": 99,
@@ -58,8 +58,8 @@
       "seo": 100
     },
     "cls": 0,
-    "lcpMs": 789,
-    "tbtMs": 98
+    "lcpMs": 788,
+    "tbtMs": 92
   },
   "thresholds": {
     "minScore": 95,

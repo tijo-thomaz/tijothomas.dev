@@ -6,10 +6,10 @@
   "cmd": "node scripts/check-use-client.mjs",
   "evidence": "HOME-AC-03 no \"use client\" module in the site layers except scripts/client-islands.json, none of them outside / (PROJ-AC-14); / is static in the build (runs after CG1_build)",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:20:37.520Z",
-  "durationMs": 165,
+  "startedAt": "2026-12-30T20:29:13.693Z",
+  "durationMs": 174,
   "outputTail": [
-    "PASS HOME-AC-03 site modules and their local imports have no \"use client\" directive except the listed islands (56 modules, 2 islands)",
+    "PASS HOME-AC-03 site modules and their local imports have no \"use client\" directive except the listed islands (57 modules, 2 islands)",
     "PASS HOME-AC-03 every listed island is a client module of the site and has a reason",
     "PASS HOME-AC-03 PROJ-AC-14 no page but / reaches an island",
     "PASS HOME-AC-03 site modules import only allowed packages and resolve every local import",

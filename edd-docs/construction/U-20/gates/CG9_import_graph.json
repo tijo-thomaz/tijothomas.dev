@@ -6,8 +6,8 @@
   "cmd": "node scripts/check-unreachable.mjs && node scripts/check-imports.mjs",
   "evidence": "PLAT-AC-11/12 0 unreachable modules from route entries; PLAT-AC-09 0 cycles and layer direction rules; HOME-AC-04 (site) graph reaches no terminal or Supabase module",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:22:00.477Z",
-  "durationMs": 303,
+  "startedAt": "2026-12-30T20:30:37.306Z",
+  "durationMs": 409,
   "outputTail": [
     "PASS PLAT-AC-11 import graph is non-empty (entry points and modules found)",
     "PASS PLAT-AC-11 every check-unreachable.keep.txt entry gives a # reason",

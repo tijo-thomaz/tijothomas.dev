@@ -6,8 +6,8 @@
   "cmd": "node scripts/check-sourcemaps.mjs",
   "evidence": "PLAT-AC-26 no *.map file under .next/static (runs after CG1_build)",
   "base": "3ac75b2",
-  "startedAt": "2026-12-30T20:20:37.687Z",
-  "durationMs": 93,
+  "startedAt": "2026-12-30T20:29:13.869Z",
+  "durationMs": 92,
   "outputTail": [
     "PASS PLAT-AC-26 .next/static has 0 source map files (23 files)"
   ],

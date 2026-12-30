@@ -2,7 +2,7 @@
   "tool": "oxlint",
   "version": "1.95.0",
   "files": 205,
-  "wallTimeMs": 342,
+  "wallTimeMs": 365,
   "errors": 0,
   "warnings": 0,
   "warningsOutsideLegacy": 0,

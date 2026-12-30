@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30T20:20:16.063Z",
+  "date": "2026-12-30T20:28:52.751Z",
   "key": "tijothomas.dev",
   "pass": true,
   "total": 0,
@@ -14,8 +14,8 @@
   "measures": {
     "coverage": 95.9,
     "duplicated_lines_density": 0,
-    "cognitive_complexity": 937,
-    "ncloc": 6517
+    "cognitive_complexity": 938,
+    "ncloc": 6532
   },
   "byRule": {},
   "findings": [],

@@ -32,13 +32,13 @@ These files are the canonical, testable requirements for this repo. Rationale, N
 ## Index
 | File | Prefix | Feature |
 |------|--------|---------|
-| `home.md` | HOME | The `/` page: sections, CityMap, a11y, motion, responsive; `/privacy` page |
+| `home.md` | HOME | The `/` page: sections, a11y, motion, responsive; `/privacy` page |
 | `content.md` | CONT | Content rules: facts, metric null, `SHOW_PLANNED`, placeholders, no contact PII (build scan) |
 | `seo.md` | SEO | Metadata, OG, sitemap, robots, JSON-LD, crawlability, Lighthouse |
-| `terminal-route.md` | TERM | `/terminal`, `/v2` redirect, version selector, chat disabled, terminal PII strip |
+| `terminal-route.md` | TERM | `/terminal`, `/v2` redirect, chat disabled, terminal PII strip |
 | `projects.md` | PROJ | Projects platform: registry, `/play/<slug>` rewrites and fallback, `/projects`, `/work/sluice` case study (Approved 2026-11-26) |
 | `platform.md` | PLAT | Next 16, Oxlint, folder structure, dead code, Storybook removal, test/build config, spec gate, security headers, supply chain |
-| `ui-refresh.md` | UI | UI refresh: case-study reading, links and cards, shared header, 404, CityMap on phones (Approved 2026-12-30) |
+| `ui-refresh.md` | UI | UI refresh: case-study reading, links and cards, shared header, 404 (Approved 2026-12-30) |
 | `project-upkeep.md` | UPK | Sanitising content and input, registry edge cases, sub-project checks and upkeep (Approved 2026-12-30) |
 | `name-search.md` | NAME | Search for the owner's name: structured data, one address (Published 2026-12-31) |
 | `redesign.md` | RED | Navy and orange home page, new terminal, Zero recordings, code quality at zero (Published 2026-12-31) |

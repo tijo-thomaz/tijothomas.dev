@@ -1,6 +1,6 @@
 # Redesign: home page and terminal
 Status: Published
-Published: 2026-12-30 by Tijo Thomas, "approved" (sha256:59bb98b04f4bb85f)
+Published: 2026-12-31 by Tijo Thomas, "approved" (sha256:59bb98b04f4bb85f)
 Prefix: RED
 Traces: owner requests, 2026-12-31 (navy and orange home, terminal, terminal on phones, two Zero recordings, accordions with no detail lost); facts `edd-docs/questions/2.1-redesign-facts.md`
 

@@ -22,7 +22,10 @@ const SKIP = new Set(['node_modules', '.git', '.next', '.claude', 'dist', 'build
 const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$|_test\.(go|py)$|(^|\/)test_[^/]*\.py$|Tests?\.(java|kt|cs)$|(^|\/)e2e\//;
 const TOKEN = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/[^\n]*|^[ \t]*#[^\n]*/gm;
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** The calendar day where the person approves, not the UTC day, which can be a day earlier or later. */
+export const localDay = (date = new Date()) =>
+  [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+const today = () => localDay();
 const unix = (text) => text.replace(/\r\n/g, '\n');
 
 /** Hash of everything but the lifecycle lines, so a stamp never changes its own hash. */

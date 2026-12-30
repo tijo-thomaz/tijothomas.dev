@@ -1,6 +1,6 @@
 # Name search
 Status: Published
-Published: 2026-12-30 by Tijo Thomas, "approved" (sha256:d59eafe37a968286)
+Published: 2026-12-31 by Tijo Thomas, "approved" (sha256:d59eafe37a968286)
 Prefix: NAME
 Traces: owner request, 2026-12-31 (first page for "tijothomas" and "tijo thomas"); `edd-docs/operations/seo.md` (baseline)
 

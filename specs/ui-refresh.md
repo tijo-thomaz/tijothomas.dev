@@ -1,5 +1,6 @@
 # UI refresh
-Status: Approved (owner, 2026-12-30: "yes")
+Status: Published
+Published: 2026-12-31 by Tijo Thomas, "approved" (sha256:868e7c303b7efdaa)
 Prefix: UI
 Traces: `edd-docs/construction/mwg-pass-2.md` (findings R-01 to R-17, owner decisions D1 to D5); `edd-docs/construction/upkeep-review.md` (R-18)
 
@@ -15,9 +16,9 @@ Traces: `edd-docs/construction/mwg-pass-2.md` (findings R-01 to R-17, owner deci
 ### Links and cards
 - **UI-AC-05** — Given a site page, when styles compute, then `.work-link`, `.contact-link`, `.footer-link` and the case-study source links have `text-decoration-line: underline`. _Traces: R-04 · Verify: e2e_
 - **UI-AC-06** — Given a fine pointer at 1440 px, when I measure the links named in UI-AC-05, then each is ≥ 24 CSS px high. _Traces: R-05 · Verify: e2e_
-- **UI-AC-07** — Given a work card with a case study, when it renders, then the accessible name of its "Read the case study" link starts with that text and contains the item name. _Traces: R-06 · Verify: unit_
-- **UI-AC-08** — Given a work card with a case study, when I click its summary text, then the browser goes to the case study. _Traces: R-07 · Verify: e2e_
-- **UI-AC-09** — Given a work card with both a case study and a play origin, when I click "Play", then the browser goes to `/play/<slug>`, not to the case study. _Traces: R-07 · Verify: e2e_
+- **UI-AC-07** — Given a work card with a case study on `/projects`, when it renders, then the accessible name of its "Read the case study" link starts with that text and contains the item name. _Traces: R-06 · Verify: unit_
+- **UI-AC-08** — Given a work card with a case study on `/projects`, when I click its summary text, then the browser goes to the case study. _Traces: R-07 · Verify: e2e_
+- **UI-AC-09** — Given a work card on `/projects` with both a case study and a play origin, when I click "Play", then the browser goes to `/play/<slug>`, not to the case study. _Traces: R-07 · Verify: e2e_
 
 ### Header and navigation
 - **UI-AC-10** — Given a sub-page, when it renders, then `nav[aria-label="Main"]` has the brand → `/`, then `/#work`, `/#experience`, `/#writing`, `/#contact` in that order. _Traces: R-08 · Verify: unit_
@@ -33,8 +34,8 @@ Traces: `edd-docs/construction/mwg-pass-2.md` (findings R-01 to R-17, owner deci
 - **UI-AC-18** — Given an unknown URL, when requested, then the response is 404 with the site font and colours, exactly 1 `h1`, robots `noindex`, and links to `/` and `/projects`. _Traces: R-13 · Verify: e2e_
 
 ### CityMap on narrow screens
-- **UI-AC-19** — Given a 360 px viewport, when I tap any visible point of a building, then the browser goes to that building's section, including where a sign board is drawn over it. _Traces: R-14 · Verify: e2e_
-- **UI-AC-20** — **[D3]** Given a viewport ≤ 40rem wide, when `/` loads, then no sign board is displayed and the place names are still in the HTML. _Traces: R-14 · Verify: e2e_
+- ~~**UI-AC-19** — Given a 360 px viewport, when I tap any visible point of a building, then the browser goes to that building's section, including where a sign board is drawn over it. _Traces: R-14 · Verify: e2e_~~ (retired: 2026-12-31, the city drawing is removed, `redesign.md`)
+- ~~**UI-AC-20** — **[D3]** Given a viewport ≤ 40rem wide, when `/` loads, then no sign board is displayed and the place names are still in the HTML. _Traces: R-14 · Verify: e2e_~~ (retired: 2026-12-31, the city drawing is removed, `redesign.md`)
 
 ### Text selection, copy and motion
 - **UI-AC-21** — **[D1]** Given a site page, when styles compute, then headings, paragraphs and list items have `user-select` other than `none`, and the cursor over them is still `default`. _Traces: R-15 · Verify: e2e_
@@ -48,7 +49,7 @@ Traces: `edd-docs/construction/mwg-pass-2.md` (findings R-01 to R-17, owner deci
 
 ### Edge cases (added 2026-12-30)
 - **UI-AC-27** — Given a work item whose name, subtitle and stack entry are each 60 characters with no spaces, when its card renders at 320 px, then `document.documentElement.scrollWidth ≤ 320` and no text is clipped. _Traces: R-03 · Verify: e2e_
-- **UI-AC-28** — Given 0 visible work items, when `/` renders, then `section#work` shows its empty-state line and no link to `/projects`. _Traces: R-09 · Verify: unit_
+- **UI-AC-28** — Given 0 visible work items, when `/` renders, then the empty-state line replaces the carousel in `section#work`, with no link to `/projects` (amended 2026-12-31, `redesign.md`). _Traces: R-09 · Verify: unit_
 - **UI-AC-29** — Given JS is disabled, when each sub-page loads, then its nav, `h1`, content and footer are visible and every nav link works. _Traces: R-08 · Verify: e2e_
 - **UI-AC-30** — Given a 32 px root font size at 360 px width, when each site page loads, then `scrollWidth ≤ 360` and no nav link is clipped. _Traces: R-10 · Verify: e2e_
 - **UI-AC-31** — Given a sub-page, when I follow `/#experience` and then press Back, then the first step shows the Experience `h2` fully inside the viewport and Back returns to the sub-page. _Traces: R-08, R-11 · Verify: e2e_

@@ -1,6 +1,6 @@
 # U-00 Baseline purge: gate record
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `aaae37a` (code; docs committed on top)
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `69cfa1e` (code; docs committed on top)
 - `gates.yml` does not exist until U-01, so these gates were run by hand. Checks and vitest ran in the repo. `type-check`, `lint`, `build` and the Tailwind CSS build ran in a detached scratchpad worktree at the same commit, so that the owner's `next dev` (:3100) `.next/` is not overwritten.
 - Env for build: `NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x` (the empty-env build is U-02).
 
@@ -14,7 +14,7 @@
 | 6 | Types | `npm run type-check` | **PASS**, 0 errors, exit 0 | baseline 139 |
 | 7 | Lint | `npm run lint` (`next lint`) | **PASS**, 0 errors, 3 warnings, exit 0 | `react-hooks/exhaustive-deps` in `Terminal.tsx:561`, `ThemeProvider.tsx:60`, `ZoomControls.tsx:51` (pre-existing; baseline 4) |
 | 8 | Build | `npm run build` | **PASS**, exit 0 | Routes: `/` (○ 44.8 kB, 132 kB first load), `/_not-found`, `/api/analytics` (ƒ), `/api/chat` (ƒ). No `/v2`. |
-| 9 | CSS parity (R7) | `tailwindcss -c tailwind.config.js -i app/globals.css` at `89369a6` vs HEAD + `smoke/cssdiff.mjs` | **PASS**: 0 classes used by reachable code are missing | base 779 → HEAD 724 selectors; 105 removed (dead-code-only); 50 added (latent at base). Before the fix: 422 missing. `smoke/cssdiff.txt` |
+| 9 | CSS parity (R7) | `tailwindcss -c tailwind.config.js -i app/globals.css` at `214dac5` vs HEAD + `smoke/cssdiff.mjs` | **PASS**: 0 classes used by reachable code are missing | base 779 → HEAD 724 selectors; 105 removed (dead-code-only); 50 added (latent at base). Before the fix: 422 missing. `smoke/cssdiff.txt` |
 | 10 | Smoke `/` (R7, DoD) | `next start` on base and HEAD worktrees + `smoke/smoke.cjs` (Chromium headless, 1280 and 360) | **PASS** | HTTP 200; `help`, theme switch and chat open all work on both trees and both widths; 0 page errors. Screenshots are local only (not committed). Pixel diff: only animation frames (bounce/pulse). `smoke/smoke-results.json`, `smoke/pixdiff.txt` |
 | 11 | Negative checks (finding 3/4) | fixtures under scratchpad: empty `--root`; `vitest.config.ts` with the glob only in `coverage.include`; a temporary `docs/zz-probe.stories.tsx` | **FAIL as intended** (exit 1 each) | see `impl-notes.md` "Review fixes" |
 

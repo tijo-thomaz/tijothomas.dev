@@ -21,7 +21,7 @@ Format: *Decision · Evidence · Probable reason · Consequences seen in code ·
 - **Verdict: replace for `/`.** Use route groups `(site)` and `(terminal)` with separate root layouts (see audit-report §5). Keep the terminal tree as is under `/terminal`.
 
 ## ADR-R03 Code organisation: Feature-Sliced Design + Atomic Design, migrated alongside legacy `components/`
-- **Decision:** FSD layers `app → widgets → features → shared`, with atoms/molecules/organisms inside slices (PR #18, `241ad16`). The legacy `components/` tree was kept.
+- **Decision:** FSD layers `app → widgets → features → shared`, with atoms/molecules/organisms inside slices (PR #18, `e573031`). The legacy `components/` tree was kept.
 - **Evidence [F]:** Folder tree. `app/page.tsx` imports both trees (`app/page.tsx:4-16`). `raw/cycles.txt`: 0 cycles, 0 upward imports, 5 cross-feature imports (all to `features/prompt-shield`), and 58 of 185 modules unreachable.
 - **Probable reason [I]:** An incremental migration toward a cleaner architecture. `/v2` was built as an "EXACT replica… using FSD architecture" (`app/v2/page.tsx:26-29`).
 - **Consequences:** Duplicates exist: `components/Terminal.tsx` vs `features/terminal`; `components/SimpleAnalyticsDisplay.tsx` vs `widgets/Analytics/SimpleAnalyticsDisplay.tsx`; `components/VersionSelector.tsx` vs `widgets/VersionSelector`. The Tailwind config never added the FSD folders (F-08). The migration stalled halfway.
@@ -60,7 +60,7 @@ Format: *Decision · Evidence · Probable reason · Consequences seen in code ·
 
 ## ADR-R09 LLM chat: Groq `llama-3.1-8b-instant` via a Next route handler, client-assembled context, "PromptShield" wrapper
 - **Decision:** `POST /api/chat` takes `{message, sessionId, portfolioContext, promptShield?}` and builds the system prompt from `portfolioContext` (client-supplied) when `GROQ_API_KEY` exists. It uses `max_tokens: 400`, `temperature: 0.7`. There is a local rule-based fallback in `useChatAssistant.ts:135-250`.
-- **Evidence [F]:** `app/api/chat/route.ts:1-147`; `features/prompt-shield/model/usePromptShield.ts:66` (`http.post('/api/chat', …)`); `features/chat-assistant/model/useChatAssistant.ts:26-90,255-276`. Env vars: `GROQ_API_KEY` (read), `GEMINI_API_KEY` (commented, unused), `RATE_LIMIT_REQUESTS_PER_MINUTE` (declared in `.env.example:29`, **never read**). The latest commit message "updated the llm name model" (`6f8ec4b`) suggests the model name changes in place, with no version pinning or evals.
+- **Evidence [F]:** `app/api/chat/route.ts:1-147`; `features/prompt-shield/model/usePromptShield.ts:66` (`http.post('/api/chat', …)`); `features/chat-assistant/model/useChatAssistant.ts:26-90,255-276`. Env vars: `GROQ_API_KEY` (read), `GEMINI_API_KEY` (commented, unused), `RATE_LIMIT_REQUESTS_PER_MINUTE` (declared in `.env.example:29`, **never read**). The latest commit message "updated the llm name model" (`ee38127`) suggests the model name changes in place, with no version pinning or evals.
 - **Probable reason [I]:** A free, fast model for a portfolio novelty. The "PromptShield" branding showcases the owner's AI-security PoC.
 - **Consequences:** F-03, F-12, F-19. Each chat message sends the entire context, including phone and email, from the client.
 - **Verdict: out of scope for this feature; keep it untouched on `/terminal`.** **Replace** with a server-held context plus guardrails, rate limiting and evals when "Ask Tijo" is built. Interim option: disable or rate-limit (owner decision, later).

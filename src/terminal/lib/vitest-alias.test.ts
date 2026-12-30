@@ -1,11 +1,10 @@
-// PLAT-AC-05 probe: proves vitest collects tests under lib/ and resolves the `@/` alias.
-// U-05 retargets the import to `@/content/profile` once content/ exists (the AC's literal wording).
+// PLAT-AC-05 probe: proves vitest collects tests under src/terminal/lib and resolves the `@/` alias.
 import { describe, expect, it } from 'vitest';
-import { cn } from '@/terminal/lib/utils';
+
+import { profile } from '@/content/profile';
 
 describe('vitest config', () => {
   it('PLAT-AC-05 loads a module imported through the @/ alias from a test under lib/', () => {
-    expect(typeof cn).toBe('function');
-    expect(cn('px-2', 'px-4')).toBe('px-4');
+    expect(profile.name).toBe('Tijo Thomas');
   });
 });

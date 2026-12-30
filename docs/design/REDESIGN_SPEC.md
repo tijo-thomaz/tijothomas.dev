@@ -1,3 +1,5 @@
+> Superseded on 2026-12-31 by `specs/redesign.md`. Kept for history.
+
 # Claude Code prompt — rebuild tijothomas.dev home
 
 Run everything on your PERSONAL machine (portfolio work stays off the company laptop).

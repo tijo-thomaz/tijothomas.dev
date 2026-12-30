@@ -4,9 +4,8 @@ import type { WorkItem } from '@/content/types';
 export function MetricRow({ metric, notMeasured }: { metric: WorkItem['metric']; notMeasured: string }) {
   if (metric === null) return null;
   return (
-    <p className="metric">
-      <span className="metric-label">{metric.label}:</span>{' '}
-      <span className="metric-value">{metric.value ?? notMeasured}</span>
+    <p>
+      <span>{metric.label}:</span> <strong>{metric.value ?? notMeasured}</strong>
     </p>
   );
 }

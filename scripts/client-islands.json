@@ -1,0 +1,12 @@
+{
+  "islands": [
+    {
+      "path": "src/components/Carousel.tsx",
+      "reason": "RED-AC-07: the buttons, the arrow keys and the position text of the projects carousel"
+    },
+    {
+      "path": "src/components/MessageCheck.tsx",
+      "reason": "RED-AC-12: the message check on the Sluice slide"
+    }
+  ]
+}

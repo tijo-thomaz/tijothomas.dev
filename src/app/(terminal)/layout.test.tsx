@@ -5,11 +5,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/font/google', () => {
   const font = (name: string) => () => ({ className: `font-${name}`, variable: `--font-${name}`, style: { fontFamily: name } });
-  return { JetBrains_Mono: font('jetbrains-mono'), Space_Grotesk: font('space-grotesk'), Inter: font('inter') };
+  return { Familjen_Grotesk: font('familjen-grotesk'), JetBrains_Mono: font('jetbrains-mono') };
 });
 vi.mock('@vercel/analytics/react', () => ({ Analytics: () => null }));
-// The terminal app itself (Supabase client, sounds, canvas) is not under test here: route-boundary double.
-vi.mock('../../terminal/page', () => ({ default: () => null }));
 
 import * as layout from './layout';
 import * as page from './terminal/page';
@@ -27,6 +25,16 @@ describe('/terminal metadata', () => {
     expect(alternates?.canonical).toBeDefined();
     const base = (merged.metadataBase as URL | undefined) ?? new URL(siteUrl);
     expect(new URL(String(alternates?.canonical), base).href).toBe(`${siteUrl}/terminal`);
+  });
+
+  it('TERM-AC-03 the shared link names the /terminal address, and zoom is not blocked', () => {
+    expect((layout.metadata.openGraph as { url: string }).url).toBe(`${siteUrl}/terminal`);
+    expect(layout.viewport.maximumScale).toBeUndefined();
+  });
+
+  it('RED-AC-27 the page starts with the Dark theme', () => {
+    const Layout = layout.default as (p: { children: React.ReactNode }) => React.ReactElement;
+    expect(renderToStaticMarkup(<Layout>x</Layout>)).toMatch(/^<html[^>]*class="[^"]*\btheme-dark\b/);
   });
 
   it('U-03 the (terminal) layout is its own root layout: it renders <html> around its children', () => {

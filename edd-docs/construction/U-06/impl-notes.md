@@ -1,6 +1,6 @@
 # U-06 Home shell: implementation notes (EDD 2.2)
 
-- **Commits:** `5993553` (tests, red) → `be87034` (implementation) → follow-ups below. Base `813ab51`. Done by the orchestrator in the main session.
+- **Commits:** `d567cdf` (tests, red) → `b524534` (implementation) → follow-ups below. Base `186a3a0`. Done by the orchestrator in the main session.
 - **Visible result:** `/` on the owner's dev server (`localhost:3000`) now shows the nav, hero, highlights, contact and footer. Screenshots: `screenshots/home-360.png` and `screenshots/home-1440.png`. At both widths `scrollWidth` equals the viewport width (no horizontal scroll).
 
 ## What was built

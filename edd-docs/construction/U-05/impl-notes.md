@@ -1,17 +1,17 @@
 # U-05 Content layer and flag parser: implementation notes (EDD 2.2)
 
-- **Commits:** `f030b11` (U-04 fix) → `a00b4c5` (tests, red) → `32e8648` (implementation) → `636522e` (docs). Base `0d75cb8`. Done by the orchestrator in the main session.
+- **Commits:** `b77820a` (U-04 fix) → `0393fb2` (tests, red) → `30164d4` (implementation) → `f4fd2a7` (docs). Base `a16fb8b`. Done by the orchestrator in the main session.
 
 | Commit | What |
 |--------|------|
-| `f030b11` | **U-04 defect fixed.** Commit `016d28c` gave the GitHub account as `tijo-thomas` in the terminal contact data, the contact buttons, the chat context and the CV text. F-68 and the git remote say `tijo-thomaz`. The tests now reject the wrong spelling. The same commit records PG5 for U-04. |
-| `a00b4c5` | Tests: `src/lib/flags.test.ts`, `src/lib/site.test.ts`, `src/content/content.test.ts` and `src/content/facts.test.ts`. Red because the modules are missing. |
-| `32e8648` | Code: `src/content/{types,profile,experience,work,posts}.ts`, `src/lib/flags.ts`, and `src/lib/site.ts` (which now reads `profile.siteUrl`). `check-unreachable` changes: keep-list entries need a reason, and tests of keep-listed modules are no longer flagged as tests of dead code. `scripts/check-unreachable.keep.txt` holds 4 entries until U-07. |
-| `636522e` | README "Content" and `SHOW_PLANNED` sections. CHANGELOG repaired (second U-04 defect, below). |
+| `b77820a` | **U-04 defect fixed.** Commit `84821b7` gave the GitHub account as `tijo-thomas` in the terminal contact data, the contact buttons, the chat context and the CV text. F-68 and the git remote say `tijo-thomaz`. The tests now reject the wrong spelling. The same commit records PG5 for U-04. |
+| `0393fb2` | Tests: `src/lib/flags.test.ts`, `src/lib/site.test.ts`, `src/content/content.test.ts` and `src/content/facts.test.ts`. Red because the modules are missing. |
+| `30164d4` | Code: `src/content/{types,profile,experience,work,posts}.ts`, `src/lib/flags.ts`, and `src/lib/site.ts` (which now reads `profile.siteUrl`). `check-unreachable` changes: keep-list entries need a reason, and tests of keep-listed modules are no longer flagged as tests of dead code. `scripts/check-unreachable.keep.txt` holds 4 entries until U-07. |
+| `f4fd2a7` | README "Content" and `SHOW_PLANNED` sections. CHANGELOG repaired (second U-04 defect, below). |
 
 ## Defects found in U-04 output
-1. **Wrong GitHub username.** No real email or phone was involved. **Correction (2026-11-24, U-05 review #1):** `f030b11` fixed 5 source files, but missed the CV text in `src/terminal/lib/utils.ts:40`, which was fixed later in `7f0e31a` (RCA-01). Row `f030b11` above therefore overstates what that commit fixed.
-2. **CHANGELOG corruption:** the U-04 docs commit (`82bd8bb`) used a text replacement whose `$` pattern pasted the file header into the middle of the file. The file was rewritten by hand in `636522e`. README was checked and is unaffected.
+1. **Wrong GitHub username.** No real email or phone was involved. **Correction (2026-11-24, U-05 review #1):** `b77820a` fixed 5 source files, but missed the CV text in `src/terminal/lib/utils.ts:40`, which was fixed later in `daa3a6a` (RCA-01). Row `b77820a` above therefore overstates what that commit fixed.
+2. **CHANGELOG corruption:** the U-04 docs commit (`1904c56`) used a text replacement whose `$` pattern pasted the file header into the middle of the file. The file was rewritten by hand in `f4fd2a7`. README was checked and is unaffected.
 
 ## Decisions for the owner
 1. **Highlight 3 subtitle.** The mockup says "shipped with an LLM-powered translation tool". F-13 drops the LLM wording but gives no new text. The page now says "shipped with a VS Code translation tool", which is taken from the resolved F-43 bullet.

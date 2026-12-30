@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { blocked } from './lib/gate-utils.mjs';
+import { findOnPath, isFile } from './lib/tool-path.mjs';
 
 const [tool, ...args] = process.argv.slice(2);
 if (!tool) {
@@ -13,24 +14,11 @@ if (!tool) {
   process.exit(2);
 }
 
-function findOnPath(name) {
-  const exts = process.platform === 'win32' ? (process.env.PATHEXT ?? '.EXE;.CMD;.BAT').split(';') : [''];
-  for (const dir of (process.env.PATH ?? '').split(path.delimiter).filter(Boolean)) {
-    for (const ext of ['', ...exts]) {
-      const candidate = path.join(dir, name + ext.toLowerCase());
-      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
-    }
-  }
-  return null;
-}
-
-const isFile = (f) => Boolean(f) && fs.existsSync(f) && fs.statSync(f).isFile();
-
 // Windows: `where <tool>` (sees the registry App Paths too), then winget's per-user install folders,
 // because a fresh winget install is not on the PATH of shells that were already open.
 function findOnWindows(name) {
   if (process.platform !== 'win32') return null;
-  const where = spawnSync('where', [name], { encoding: 'utf8' });
+  const where = spawnSync(path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'where.exe'), [name], { encoding: 'utf8' });
   const hit = where.status === 0 ? where.stdout.split(/\r?\n/).map((l) => l.trim()).find(isFile) : null;
   if (hit) return hit;
   const winget = path.join(process.env.LOCALAPPDATA ?? '', 'Microsoft', 'WinGet');

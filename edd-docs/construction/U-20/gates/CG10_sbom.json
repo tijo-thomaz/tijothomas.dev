@@ -1,0 +1,16 @@
+{
+  "id": "CG10_sbom",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/sbom.mjs --out edd-docs/construction/U-20/gates",
+  "evidence": "PLAT-AC-25 sbom.cdx.json (CycloneDX) in the evidence folder",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:38:19.640Z",
+  "durationMs": 105,
+  "outputTail": [
+    "PASS PLAT-AC-25 sbom.cdx.json written (CycloneDX 1.5, 372 components, 20 direct)",
+    "  edd-docs/construction/U-20/gates/sbom.cdx.json"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG10_sbom.log"
+}

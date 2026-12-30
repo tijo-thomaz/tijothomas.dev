@@ -1,0 +1,31 @@
+{
+  "id": "CG16_seo",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/seo-local.mjs",
+  "evidence": "NAME-AC-08 npm run seo:check against next start prints 0 FAIL",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:33:58.052Z",
+  "durationMs": 1107,
+  "outputTail": [
+    "PASS    the home page answers 200 without a noindex header: 200",
+    "PASS    the page allows indexing: no robots meta",
+    "PASS    the title starts with the name: Tijo Thomas · Lead Software Engineer",
+    "PASS    the description names the person: Tijo Thomas, React, TypeScript and Go engineer. Nine years shipping production software, nearly three at bet365. Open to Forward Deployed and Applied AI roles.",
+    "PASS    the name is in the visible text",
+    "PASS    there is exactly one h1: 1",
+    "PASS    the canonical is the public address: https://tijothomas.dev",
+    "PASS    WebSite data has the name: Tijo Thomas",
+    "PASS    ProfilePage data describes a Person with the name: Tijo Thomas",
+    "PASS    the Person lists profiles in sameAs: https://www.linkedin.com/in/tijo-j-thomaz93/, https://github.com/tijo-thomaz",
+    "PASS    WebSite and Person data list the handle: tijothomas",
+    "PASS    robots.txt allows crawling and names the sitemap: 200",
+    "PASS    the sitemap lists the home page: 3 addresses",
+    "BLOCKED the home page is in the Google index: needs the owner: Search Console, URL inspection",
+    "BLOCKED position for the name: needs the owner: Search Console, query report",
+    "",
+    "PASS NAME-AC-08 name-search checks on the local build"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG16_seo.log"
+}

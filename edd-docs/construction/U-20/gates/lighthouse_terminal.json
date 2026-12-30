@@ -1,0 +1,16 @@
+{
+  "id": "lighthouse_terminal",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/lighthouse.mjs --path /terminal --only accessibility --runs 3 --out edd-docs/construction/U-20/gates/lighthouse --name lighthouse-terminal",
+  "evidence": "RED-AC-35 mobile median of 3 on /terminal (next start); accessibility >= 95",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:33:17.221Z",
+  "durationMs": 40545,
+  "outputTail": [
+    "PASS lighthouse mobile median of 3: accessibility 100 >= 95",
+    "evidence: edd-docs/construction/U-20/gates/lighthouse/lighthouse-terminal.json"
+  ],
+  "log": "edd-docs/construction/U-20/gates/lighthouse_terminal.log"
+}

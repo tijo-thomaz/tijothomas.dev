@@ -7,6 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { trimSlash } from './text.mjs';
+import { toolPath } from './tool-path.mjs';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const repoFile = (rel) => path.join(repoRoot, rel);
@@ -87,7 +89,6 @@ export function specAc(id) {
 }
 
 export const backticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-const trimSlash = (s) => s.replace(/\/+$/, '');
 
 // PLAT-AC-08: "each is one of `a/`, …; `.storybook/` does not exist; `src/` contains only `x/`, … ;
 // and `tsconfig.json` maps `@/*` to `./src/*`."
@@ -138,7 +139,7 @@ export function unitBase(unit) {
 // (the old root layout). Derived from git, so no folder name is a literal here.
 export function legacyRootDirs() {
   const base = unitBase('U-03');
-  const r = spawnSync('git', ['ls-tree', '-d', '--name-only', base], { cwd: repoRoot, encoding: 'utf8' });
+  const r = spawnSync(toolPath('git'), ['ls-tree', '-d', '--name-only', base], { cwd: repoRoot, encoding: 'utf8' });
   assert.equal(r.status, 0, `git ls-tree ${base} failed: ${r.stderr}`);
   const { rootDirs } = specLayout();
   const legacy = r.stdout.split(/\r?\n/).filter(Boolean).filter((d) => !d.startsWith('.') && !rootDirs.includes(d));
@@ -148,7 +149,7 @@ export function legacyRootDirs() {
 
 // Git-tracked paths (index included, so staged `git mv` results count).
 export function gitTracked(cwd = repoRoot) {
-  const r = spawnSync('git', ['ls-files', '-z'], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(toolPath('git'), ['ls-files', '-z'], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   assert.equal(r.status, 0, `git ls-files failed: ${r.stderr}`);
   return r.stdout.split('\0').filter(Boolean);
 }

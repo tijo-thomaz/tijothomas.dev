@@ -1,6 +1,6 @@
 # U-09 SEO: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-25 · **Branch:** `redesign-home` · **Base:** `152b495` (`base.txt`). The diff also covers the modern-web-guidance pass commits (`5b49883` … `9f81337`), so this unit's gate run is their gate run too. · **Unit:** `edd-docs/inception/units/U-09-seo.md`
+- **Date:** 2026-11-25 · **Branch:** `redesign-home` · **Base:** `2a3bc59` (`base.txt`). The diff also covers the modern-web-guidance pass commits (`97e78df` … `0de5c9b`), so this unit's gate run is their gate run too. · **Unit:** `edd-docs/inception/units/U-09-seo.md`
 - **ACs (10):** SEO-AC-01, 02, 04, 05, 06, 07, 08, 10, 11 · PLAT-AC-23. All are removed from `specs/pending.txt` (18 → 8).
 
 ## Traceability

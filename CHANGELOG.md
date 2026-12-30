@@ -5,6 +5,35 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- Spec rule Draft, Published, Built with an owner stamp (`npm run spec`), a local SonarQube check with a target of zero
+  (`npm run cqbp`) and a name-search check (`npm run seo:check`).
+- Redesign (U-17 to U-20, `specs/redesign.md`):
+  - navy and orange design with Familjen Grotesk on every site page, and one header and footer everywhere;
+  - a projects carousel: Sluice with a small message check, Zero with two recordings, and EDD with this
+    site's own requirement counts;
+  - the experience as a timeline that opens one job at a time, with every detail kept;
+  - a new terminal with 14 commands, a phone layout, the four original themes and the name in block letters;
+  - a 404 page in the site design.
+- Name search (`specs/name-search.md`): the title and description start with the name, `WebSite` and `ProfilePage`
+  structured data list its spellings, and the `www` and `tijothomas-dev.vercel.app` hosts redirect (308) to
+  `https://tijothomas.dev`.
+- Gates `media`, `spec_status`, `lighthouse_terminal`, `CG15_cqbp` and `CG16_seo`; browser tests in Firefox and WebKit.
+- Projects platform (U-13, U-14, `specs/projects.md`): `src/content/work.ts` is the project registry.
+  - `/play/<slug>` is served from the project's own Vercel deployment through a `beforeFiles` rewrite
+    when its origin env var is set (`SLUICE_ORIGIN` for Sluice); otherwise an in-site "Demo coming
+    soon" page links to the case study. A value that is not a bare `https://` origin fails the build.
+  - `/play/*` is `noindex` and gets a same-origin CSP; `'wasm-unsafe-eval'` only for WebAssembly demos.
+  - `docs/ai/PROJECT_HOSTING.md`: the contract every mini project follows.
+  - `/projects` (U-15): one card per visible project, with "Read the case study" and, once the demo is
+    deployed, "Play".
+  - `/work/sluice` case study (U-15): Problem, Why it matters (with sources), Architecture (today and the
+    planned target, server-rendered SVG diagrams), Evaluation ("Evaluation in progress") and Trade-offs.
+    Text from the owner's `docs/ai/sluice/ARCHITECTURE.md` only.
+  - The sitemap lists `/projects` and the case studies.
+  - Gates (U-16): `third_party` (no script from another host on `/projects`, `/work/sluice`,
+    `/play/sluice`), `lighthouse_projects` and `lighthouse_case_study` (PROJ-AC-15); `use_client` now
+    requires those pages to be static. `lighthouse.mjs` takes `--path`.
+  - Owner checklist for putting Sluice live (`docs/ai/PROJECT_HOSTING.md`).
 - Security headers on every response (U-11, ADR-P1): HSTS (two years, `includeSubDomains`, no preload),
   `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy`
   and a baseline CSP that blocks framing, plugins and `<base>`. The site routes get a stricter CSP (scripts,
@@ -92,6 +121,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - `/`: the footer focus ring meets 3:1 contrast, and the contact links open in the same tab (U-06 review).
 
 ### Changed
+- PromptShield is now **Sluice** ("Guardrail gateway for AI agents", formerly PromptShield), status
+  "In progress": its old deployments are gone (P-01..P-04). `/work/promptshield` redirects (308) to
+  `/work/sluice` (U-13, U-14).
+- `/work/<slug>` now serves case studies (indexable) instead of a noindex placeholder; SEO-AC-07
+  amended (U-15). The home Sluice card links to its case study.
+- `<body>` has `suppressHydrationWarning`, so attributes added by browser extensions (for example
+  ColorZilla) no longer show as a hydration error in development.
 - `siteUrl` in `src/lib/site.ts` now comes from `profile.siteUrl` (U-05).
 - `check-unreachable` no longer treats tests of keep-listed modules as tests of dead code (U-05).
 - The terminal no longer shows an email address, phone number or WhatsApp link: `contact`, the resume
@@ -117,6 +153,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   (PLAT-AC-14, PLAT-AC-16). Lint now takes under 1 s.
 
 ### Removed
+- The city drawing, the old terminal with its chat, sounds, zoom, version selector and visitor counters,
+  `/api/analytics`, and the packages `@supabase/supabase-js`, `class-variance-authority`, `clsx`, `lucide-react`,
+  `tailwind-merge` and `tailwind-scrollbar` (U-18, U-19).
 - `/api/chat` and its Groq handler, the terminal `http` client, the hidden SEO block in the terminal
   layout and the Groq, service-role and rate-limit entries in `.env.example` (U-04).
 - `@next/bundle-analyzer`, the `analyze` script and the unused `images` config (U-02).

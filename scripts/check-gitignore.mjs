@@ -3,11 +3,12 @@
 // Usage: node scripts/check-gitignore.mjs [--root <dir>]   -> `PASS|FAIL PLAT-AC-18 …`, exit 1 on FAIL.
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { toolPath } from './lib/tool-path.mjs';
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.includes('--root') ? args[args.indexOf('--root') + 1] : process.cwd());
 const FILE = 'specs/home.md';
-const git = (...a) => spawnSync('git', a, { cwd: root, encoding: 'utf8' });
+const git = (...a) => spawnSync(toolPath('git'), a, { cwd: root, encoding: 'utf8' });
 
 const problems = [];
 const ignored = git('check-ignore', '-v', FILE);

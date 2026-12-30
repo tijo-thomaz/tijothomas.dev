@@ -8,7 +8,7 @@
 - **Deployment target:** Vercel (existing project)
 - **Personal data:** minimal (owner's public contact links only; no visitor data stored) — **Uses AI/ML:** no (the "Ask Tijo" assistant is a later, separate feature)
 - **Started:** 2026-11-23
-- **Branch:** `redesign-home` (from `241ad16`)
+- **Branch:** `redesign-home` (from `e573031`)
 
 ## Constraints
 - Never invent facts or metrics; content only from `content/*.ts`.
@@ -44,14 +44,15 @@ Order (amended 2026-11-24): U-00 → U-01 → U-03 → U-02 → U-04 → … →
 | U-01 Walking skeleton + gates | walking skeleton | done | 72/72 node, 78/78 vitest | 15/16 PASS; CG10_audit FAIL (W-01); signatures EX-01 | 0 self-heal; 1 review loop | n/a | changes-requested → fixed | 2026-11-24 |
 | U-03 Route split + terminal move | critical | done | 129 node, 187 vitest, 13 e2e | 17/18 PASS; CG10_audit (W-01) | 0 self-heal (CG5 fixed in-unit) | n/a | approve (5 minor carried) | 2026-11-24 |
 | U-02 Next 16.4.6 + React 19 | critical | done | 154 node, 210 vitest, 20 e2e | 17/17 PASS; CG10_audit PASS (W-01 closed); EX-01 | 0 self-heal (CG5 fixed in-unit) | n/a | approved (no independent review; owner waived) | 2026-11-24 |
-| U-04 Terminal PII strip + chat off | critical | done | 186 node, 218 vitest, 23 e2e | 19/19 PASS (new CG10_pii_scan, CG10_groq); EX-01 | 0 self-heal (CG4/CG5/deps fixed in-unit) | n/a | retro review (owner option C): changes-required → 2 majors fixed (`7f0e31a`, `5c84fbe`); commit A **not data-only** (owner accepted 2026-11-24) | 2026-11-24 |
-| U-05 Content layer | | done | 189 node, 262 vitest | 19/19 PASS; EX-01 | 0 self-heal (lint, unreachable fixed in-unit) | n/a | retro review: approve-with-minors → minors 1, 2, 4 fixed (`5c84fbe`); #3 deferred; R3 NDA spot check approved | 2026-11-24 |
-| U-06 Home shell | | done | 219 node, 284 vitest, 23 e2e | 21/21 PASS at `8607725` (new use_client, literals); EX-01 | 0 self-heal (CG14 fixed in `a773f38`) | n/a | changes-required → majors 1, 2 fixed; minors 3-5, 9, 10 fixed; 6, 7 carried to U-07/U-09 | 2026-11-24 ("C, then approve U-06") |
-| U-07 Home lists | | done | 229 node, 317 vitest, 25 e2e (+2 cursor specs, run in U-08 gates) | 22/22 PASS at `2f2507d` (view-source now enforced); EX-01. Cursor/selection CSS changed after (`30cfda9`, `f2bb71a`), so U-08's gate run covers it | 1 self-heal (CG1 Tailwind @config build race, fixed in-unit) | n/a | approve-with-minors → all 7 minors and 5 nits fixed | 2026-11-24 |
-| U-08 CityMap, motion, a11y | | done | 231 node, 327 vitest, 41 e2e | 22/22 PASS at `6dd449a`; owner choice c added afterwards and verified by build + 14 map/motion/a11y e2e (axe 0) | 1 self-heal (pii-scan viewBox false positive, e2e strict locator) | n/a | approve-with-minors → all 7 minors resolved (#3 by owner choice c: labels enlarged below 40rem) | 2026-11-25 |
-| U-09 SEO | | done | 234 node, 362 vitest, 50 e2e | 23/23 PASS at `28d9fad`, Lighthouse enforced (SEO 100); owner choice b (bold font) added after, verified by build + rendered image + full suites | 2 self-heal (og:image 404 and coverage; RCA-01 guard on a fixture) | n/a | changes-requested (1 blocker, 2 major) → all resolved | 2026-11-25 |
-| U-10 Privacy | | done | 235 node, 381 vitest, 53 e2e | 23/23 PASS at `7aeba24` (Lighthouse 99/100/96/100, TBT 116 ms); EX-01 | 1 self-heal (CG14 README; Lighthouse TBT re-run on an idle machine) | n/a | changes-requested → major #1 and minors #2-#9 fixed (`7aeba24`); nits #10-#16 carried to U-11 | 2026-11-25 |
+| U-04 Terminal PII strip + chat off | critical | done | 186 node, 218 vitest, 23 e2e | 19/19 PASS (new CG10_pii_scan, CG10_groq); EX-01 | 0 self-heal (CG4/CG5/deps fixed in-unit) | n/a | retro review (owner option C): changes-required → 2 majors fixed (`daa3a6a`, `6ada819`); commit A **not data-only** (owner accepted 2026-11-24) | 2026-11-24 |
+| U-05 Content layer | | done | 189 node, 262 vitest | 19/19 PASS; EX-01 | 0 self-heal (lint, unreachable fixed in-unit) | n/a | retro review: approve-with-minors → minors 1, 2, 4 fixed (`6ada819`); #3 deferred; R3 NDA spot check approved | 2026-11-24 |
+| U-06 Home shell | | done | 219 node, 284 vitest, 23 e2e | 21/21 PASS at `36f95fb` (new use_client, literals); EX-01 | 0 self-heal (CG14 fixed in `57dc819`) | n/a | changes-required → majors 1, 2 fixed; minors 3-5, 9, 10 fixed; 6, 7 carried to U-07/U-09 | 2026-11-24 ("C, then approve U-06") |
+| U-07 Home lists | | done | 229 node, 317 vitest, 25 e2e (+2 cursor specs, run in U-08 gates) | 22/22 PASS at `8bf30bf` (view-source now enforced); EX-01. Cursor/selection CSS changed after (`b746c25`, `65e4a22`), so U-08's gate run covers it | 1 self-heal (CG1 Tailwind @config build race, fixed in-unit) | n/a | approve-with-minors → all 7 minors and 5 nits fixed | 2026-11-24 |
+| U-08 CityMap, motion, a11y | | done | 231 node, 327 vitest, 41 e2e | 22/22 PASS at `869ce0b`; owner choice c added afterwards and verified by build + 14 map/motion/a11y e2e (axe 0) | 1 self-heal (pii-scan viewBox false positive, e2e strict locator) | n/a | approve-with-minors → all 7 minors resolved (#3 by owner choice c: labels enlarged below 40rem) | 2026-11-25 |
+| U-09 SEO | | done | 234 node, 362 vitest, 50 e2e | 23/23 PASS at `1e0f95f`, Lighthouse enforced (SEO 100); owner choice b (bold font) added after, verified by build + rendered image + full suites | 2 self-heal (og:image 404 and coverage; RCA-01 guard on a fixture) | n/a | changes-requested (1 blocker, 2 major) → all resolved | 2026-11-25 |
+| U-10 Privacy | | done | 235 node, 381 vitest, 53 e2e | 23/23 PASS at `0c5111f` (Lighthouse 99/100/96/100, TBT 116 ms); EX-01 | 1 self-heal (CG14 README; Lighthouse TBT re-run on an idle machine) | n/a | changes-requested → major #1 and minors #2-#9 fixed (`0c5111f`); nits #10-#16 carried to U-11 | 2026-11-25 |
 | U-11 Security headers + release checks | critical | todo | | | | | | |
+| U-17 to U-20 Redesign, search, code quality | | in progress (specs published 2026-12-31) | | | | | | |
 
 ## Spikes / RCAs
 | ID | Question or incident | Result | Linked ADR/CAPA |

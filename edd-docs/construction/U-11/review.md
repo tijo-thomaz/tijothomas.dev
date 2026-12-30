@@ -1,7 +1,7 @@
 # U-11 Security headers, site CSP, release checks: review (EDD stage 2.3)
 
 - **Date:** 2026-11-25
-- **Range:** `6fedeed..705be85` (base from `base.txt`), branch `u11-security-headers`
+- **Range:** `32a69b4..3622726` (base from `base.txt`), branch `u11-security-headers`
 - **Reviewer:** independent edd-reviewer (read only; no build, no Playwright, no server)
 - **Verdict:** **changes-requested** (1 blocker, 0 major, 4 minor, 2 nit)
 

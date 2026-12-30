@@ -1,0 +1,17 @@
+{
+  "id": "CG10_gitleaks_tree",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/require-tool.mjs gitleaks dir . --config .gitleaks.toml --redact --no-banner --report-format json --report-path edd-docs/construction/U-16/gates/gitleaks-tree.json",
+  "evidence": "PLAT-AC-25 0 secrets in the working tree",
+  "base": "0f49abe",
+  "startedAt": "2026-11-26T10:06:30.322Z",
+  "durationMs": 2902,
+  "outputTail": [
+    "using gitleaks: ~\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe",
+    "3:36PM INF scanned ~25965362 bytes (25.97 MB) in 2.18s",
+    "3:36PM INF no leaks found"
+  ],
+  "log": "edd-docs/construction/U-16/gates/CG10_gitleaks_tree.log"
+}

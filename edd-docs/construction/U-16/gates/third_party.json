@@ -1,0 +1,17 @@
+{
+  "id": "third_party",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/check-third-party.mjs --out edd-docs/construction/U-16/gates",
+  "evidence": "PROJ-AC-14 /projects, /work/sluice and /play/sluice answer 200 and their server HTML loads no script from another host (next start). Static and use-client halves in use_client; runtime script requests in e2e/projects.spec.ts; from U-16",
+  "base": "0f49abe",
+  "startedAt": "2026-11-26T10:06:35.894Z",
+  "durationMs": 1383,
+  "outputTail": [
+    "PASS PROJ-AC-14 /projects: status 200, 8 scripts, 0 from another host",
+    "PASS PROJ-AC-14 /work/sluice: status 200, 8 scripts, 0 from another host",
+    "PASS PROJ-AC-14 /play/sluice: status 200, 8 scripts, 0 from another host"
+  ],
+  "log": "edd-docs/construction/U-16/gates/third_party.log"
+}

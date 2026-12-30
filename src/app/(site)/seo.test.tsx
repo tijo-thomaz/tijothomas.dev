@@ -1,10 +1,10 @@
-// U-09: metadata and JSON-LD of `/` (SEO-AC-01, SEO-AC-06, SEO-AC-11) and the site favicon.
+// U-09: metadata and JSON-LD of `/` (SEO-AC-01, SEO-AC-11, NAME-AC-01 to NAME-AC-05) and the site favicon.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/font/google', () => {
   const font = (name: string) => () => ({ className: `font-${name}`, variable: `--font-${name}`, style: { fontFamily: name } });
-  return { Space_Grotesk: font('space-grotesk'), Inter: font('inter') };
+  return { Familjen_Grotesk: font('familjen-grotesk'), JetBrains_Mono: font('jetbrains-mono') };
 });
 vi.mock('@vercel/analytics/react', () => ({ Analytics: () => null }));
 
@@ -41,6 +41,11 @@ describe('metadata of /', () => {
     expect(tw.images).toBeUndefined();
   });
 
+  it('NAME-AC-01 the title starts with the name and the description contains it', () => {
+    expect((metadata.title as { absolute: string }).absolute).toMatch(/^Tijo Thomas\b/);
+    expect(metadata.description).toContain('Tijo Thomas');
+  });
+
   it('SEO-AC-11 the metadata has no email, telephone or contactPoint, and no string contains @', () => {
     expect(keys(metadata).filter((k) => /email|telephone|contactPoint|creator/i.test(k))).toEqual([]);
     expect(strings(metadata).filter((s) => s.includes('@'))).toEqual([]);
@@ -56,21 +61,38 @@ describe('JSON-LD on /', () => {
   const html = renderToStaticMarkup(<Page />);
   const blocks = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)).map((m) => m[1]);
 
-  it('SEO-AC-06 / has exactly one JSON-LD block: a Person from profile.ts with escaped <', () => {
-    expect(blocks).toHaveLength(1);
-    expect(blocks[0]).not.toMatch(/</);
-    const person = JSON.parse(blocks[0]);
-    expect(person['@type']).toBe('Person');
-    expect(person.name).toBe(profile.name);
-    expect(person.jobTitle).toBe(profile.jobTitle);
-    expect(person.url).toBe(`${siteUrl}/`);
-    expect(person.sameAs).toEqual([profile.links.linkedin, profile.links.github]);
-    expect(person.knowsAbout).toEqual([...profile.knowsAbout]);
+  const [site, page] = blocks.map((block) => JSON.parse(block));
+
+  it('NAME-AC-02 a WebSite block names the site and its other spellings', () => {
+    expect(blocks).toHaveLength(2);
+    expect(site).toMatchObject({
+      '@type': 'WebSite',
+      name: 'Tijo Thomas',
+      url: 'https://tijothomas.dev/',
+      alternateName: ['tijothomas', 'tijothomas.dev'],
+    });
   });
 
-  it('SEO-AC-11 the Person has no email, telephone or contactPoint, and no string contains @', () => {
-    const person = JSON.parse(blocks[0]);
-    expect(keys(person).filter((k) => /email|telephone|contactPoint/i.test(k))).toEqual([]);
-    expect(strings(person).filter((s) => s.includes('@'))).toEqual([]);
+  it('NAME-AC-03 a ProfilePage block describes the owner as a Person', () => {
+    expect(page['@type']).toBe('ProfilePage');
+    expect(page.mainEntity).toEqual({
+      '@type': 'Person',
+      name: 'Tijo Thomas',
+      alternateName: 'tijothomas',
+      jobTitle: profile.jobTitle,
+      url: `${siteUrl}/`,
+      sameAs: [profile.links.linkedin, profile.links.github],
+      knowsAbout: [...profile.knowsAbout],
+    });
+  });
+
+  it('NAME-AC-05 no block holds a raw <', () => {
+    expect(blocks.filter((block) => block.includes('<'))).toEqual([]);
+  });
+
+  it('SEO-AC-11 the blocks have no email, telephone or contactPoint, and no string contains @', () => {
+    const data = [site, page];
+    expect(keys(data).filter((k) => /email|telephone|contactPoint/i.test(k))).toEqual([]);
+    expect(strings(data).filter((s) => s.includes('@'))).toEqual([]);
   });
 });

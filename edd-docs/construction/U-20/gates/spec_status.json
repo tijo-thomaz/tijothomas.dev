@@ -1,0 +1,15 @@
+{
+  "id": "spec_status",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/spec-status.mjs --check",
+  "evidence": "RED-AC-14 the requirement counts on the home page equal the output of the spec check",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:33:57.768Z",
+  "durationMs": 184,
+  "outputTail": [
+    "PASS RED-AC-14 the counts on the home page are 159 of 199, as in the specs"
+  ],
+  "log": "edd-docs/construction/U-20/gates/spec_status.log"
+}

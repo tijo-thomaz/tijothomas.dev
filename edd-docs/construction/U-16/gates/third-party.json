@@ -1,0 +1,50 @@
+{
+  "base": "next start (local build)",
+  "results": [
+    {
+      "page": "/projects",
+      "status": 200,
+      "scripts": [
+        "/_next/static/chunks/0j1we3cwg31qe.js",
+        "/_next/static/chunks/0m3mby5pxg4oz.js",
+        "/_next/static/chunks/39_j1bdzreq0m.js",
+        "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+        "/_next/static/chunks/3qfy96eoyh-ek.js",
+        "/_next/static/chunks/3bxb-5rcirlem.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0j1we3cwg31qe.js"
+      ],
+      "foreign": []
+    },
+    {
+      "page": "/work/sluice",
+      "status": 200,
+      "scripts": [
+        "/_next/static/chunks/0j1we3cwg31qe.js",
+        "/_next/static/chunks/0m3mby5pxg4oz.js",
+        "/_next/static/chunks/39_j1bdzreq0m.js",
+        "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+        "/_next/static/chunks/3qfy96eoyh-ek.js",
+        "/_next/static/chunks/3bxb-5rcirlem.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0j1we3cwg31qe.js"
+      ],
+      "foreign": []
+    },
+    {
+      "page": "/play/sluice",
+      "status": 200,
+      "scripts": [
+        "/_next/static/chunks/0j1we3cwg31qe.js",
+        "/_next/static/chunks/0m3mby5pxg4oz.js",
+        "/_next/static/chunks/39_j1bdzreq0m.js",
+        "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+        "/_next/static/chunks/3qfy96eoyh-ek.js",
+        "/_next/static/chunks/3bxb-5rcirlem.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0j1we3cwg31qe.js"
+      ],
+      "foreign": []
+    }
+  ]
+}

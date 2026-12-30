@@ -21,7 +21,7 @@ const legacy = paths.terminalGlobs.map(globRe);
 const isLegacy = (f) => legacy.some((re) => re.test(f));
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const ceiling = Number((pkg.scripts?.lint ?? '').match(/--max-warnings[ =](\d+)/)?.[1] ?? NaN);
+const ceiling = Number((pkg.scripts?.lint ?? '').match(/--max-warnings[ =](\d+)/)?.[1] ?? Number.NaN);
 const bin = path.join(root, 'node_modules', 'oxlint', 'bin', 'oxlint');
 
 const started = process.hrtime.bigint();

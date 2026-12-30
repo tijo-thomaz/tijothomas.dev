@@ -24,7 +24,7 @@ const allowFile = path.resolve(root, opt('--allow') ?? 'scripts/pii-allowlist.js
 const TAG = 'CONT-AC-14 served build output has no email, mailto:, tel:, wa.me or phone number';
 
 const PATTERNS = [
-  ['email', /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi],
+  ['email', /(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@(?:[A-Z0-9-]+\.)+[A-Z]{2,}/gi],
   ['mailto', /mailto:/gi],
   ['tel', /\btel:\s*[+\d(]/gi], // a tel: link always carries a number; React's `tel:!0` input-type map does not
   ['wa.me', /wa\.me/gi],

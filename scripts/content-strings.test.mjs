@@ -11,9 +11,11 @@ test('SEO-AC-09 expected strings cover every section of / and come from src/cont
   assert.ok(list.length >= 60, `only ${list.length} strings`);
   for (const s of [
     'Lead Software Engineer building reliable AI systems', // hero h1
-    'Selected work', 'PromptShield', 'Proof of concept', // work
+    'Selected work', 'Sluice', 'Guardrail gateway for AI agents', 'In progress. Full demo coming soon.',
+    'Try to trick an AI agent', 'Voice demo', 'Offline demo', 'Evidence-Driven Delivery', // slides
+    'formerly PromptShield', // work (P-01..P-04)
     'bet365 Group Ltd', 'Relocation: UK to India with family', // experience
-    'How I work with customers', 'Break and measure', // how I work
+    'How I work with customers', '4. Break and measure', // how I work
     'Lessons from breaking things', 'Why queues double-charge customers, and the fix', // writing
     "Let's talk", 'LinkedIn', 'GitHub', 'Terminal mode', // contact, footer
   ]) assert.ok(list.includes(s), `missing ${s}`);

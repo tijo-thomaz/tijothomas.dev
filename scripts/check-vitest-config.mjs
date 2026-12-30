@@ -44,13 +44,15 @@ function skipString(src, i) {
   while (j < src.length && src[j] !== src[i]) j += src[j] === '\\' ? 2 : 1;
   return j;
 }
+// The index after src[i], or after the whole string literal that opens there.
+const nextIndex = (src, i) => (QUOTES.has(src[i]) ? skipString(src, i) : i) + 1;
 // Bracket depth change for one character (0 for anything else).
 const depthStep = (c) => ('{['.includes(c) ? 1 : '}]'.includes(c) ? -1 : 0);
 // Index of the bracket that closes src[openIdx] (`{` or `[`), or -1.
 function matchClose(src, openIdx) {
   let depth = 0;
-  for (let i = openIdx; i < src.length; i += 1) {
-    if (QUOTES.has(src[i])) { i = skipString(src, i); continue; }
+  for (let i = openIdx; i < src.length; i = nextIndex(src, i)) {
+    if (QUOTES.has(src[i])) continue;
     depth += depthStep(src[i]);
     if (depth === 0) return i;
   }
@@ -68,8 +70,8 @@ function valueAt(body, key, i) {
 // Top-level `key: {…}` / `key: […]` inside an object body (skips nested objects/arrays).
 function topLevelValue(body, key) {
   let depth = 0;
-  for (let i = 0; i < body.length; i += 1) {
-    if (QUOTES.has(body[i])) { i = skipString(body, i); continue; }
+  for (let i = 0; i < body.length; i = nextIndex(body, i)) {
+    if (QUOTES.has(body[i])) continue;
     const v = depth === 0 ? valueAt(body, key, i) : undefined;
     if (v !== undefined) return v;
     depth += depthStep(body[i]);
@@ -97,7 +99,7 @@ if (!args.includes('--static')) {
   // eslint-disable-next-line no-control-regex
   const plain = (s) => s.replace(/\x1b\[[0-9;]*m/g, '');
   const tail = (r) => plain(`${r.stdout}${r.stderr}`).trim().split(/\r?\n/)
-    .filter((l) => /^\s*(FAIL|Test Files|Tests\s)|No test files|Failed to (resolve|load)/.test(l)).slice(0, 8).map((l) => l.trim().slice(0, 160));
+    .filter((l) => /(?:^\s*(?:FAIL|Test Files|Tests\s))|No test files|Failed to (?:resolve|load)/.test(l)).slice(0, 8).map((l) => l.trim().slice(0, 160));
   report(`a test importing through '@/' loads (${PROBE})`, probe.status === 0 ? [] : [`exit ${probe.status}`, ...tail(probe)]);
   if (!failed) {
     const problems = [];

@@ -1,6 +1,6 @@
 # Audit report: tijothomas.dev (EDD stage 1.0, brownfield)
 
-- **Branch / commit:** `redesign-home` @ `193a733` (base `241ad16`)
+- **Branch / commit:** `redesign-home` @ `a625fe8` (base `e573031`)
 - **Date:** 2026-11-23
 - **Auditor:** edd-codebase-auditor (read-only; nothing outside `edd-docs/audit/` was modified)
 - **Scope:** the whole repo, with depth on what the upcoming feature touches: the new server-rendered `/`, moving the terminal to `/terminal`, `content/*.ts`, SEO, analytics, and Lighthouse.

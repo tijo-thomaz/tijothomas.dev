@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-30T19:36:27.140Z",
+  "key": "tijothomas.dev",
+  "pass": false,
+  "total": 17,
+  "counts": {
+    "bugs": 3,
+    "vulnerabilities": 1,
+    "code smells": 13,
+    "hotspots to review": 0
+  },
+  "dismissed": [],
+  "dismissedWithoutReason": [],
+  "measures": {
+    "coverage": 47.8,
+    "duplicated_lines_density": 1.2,
+    "cognitive_complexity": 1296,
+    "ncloc": 12860
+  },
+  "byRule": {
+    "typescript:S6848": 9,
+    "css:S4654": 3,
+    "typescript:S7773": 2,
+    "typescript:S2245": 1,
+    "typescript:S9379": 1,
+    "typescript:S6850": 1
+  },
+  "findings": [
+    {
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "rule": "typescript:S2245",
+      "at": "src/terminal/features/chat-assistant/model/useChatAssistant.ts:108",
+      "message": "Make sure that using this pseudorandom number generator is safe here."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingDrawer.tsx:36",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingDrawer.tsx:44",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingTrigger.tsx:13",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingTrigger.tsx:30",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/world-viewer/ui/atoms/Card.tsx:36",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "typescript:S7773",
+      "at": "src/terminal/shared/lib/utils.ts:68",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/Analytics/organisms/AnalyticsModal.tsx:29",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/VersionSelector/VersionSelector.tsx:44",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/VersionSelector/molecules/VersionOption.tsx:16",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S9379",
+      "at": "src/terminal/components/Terminal.tsx:930",
+      "message": "Remove this \"autoFocus\" attribute, as it can reduce usability and accessibility for users."
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:182",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:188",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:194",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/components/ThemeControls.tsx:73",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "typescript:S7773",
+      "at": "src/terminal/components/ZoomControls.tsx:44",
+      "message": "Prefer `Number.parseInt` over `parseInt`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6850",
+      "at": "src/terminal/components/ui/card.tsx:35",
+      "message": "Headings must have content and the content must be accessible by a screen reader."
+    }
+  ],
+  "hotspots": []
+}

@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 // returns the shape Next generates ({ className, variable, style }).
 vi.mock('next/font/google', () => {
   const font = (name: string) => () => ({ className: `font-${name}`, variable: `--font-${name}`, style: { fontFamily: name } });
-  return { Space_Grotesk: font('space-grotesk'), Inter: font('inter'), JetBrains_Mono: font('jetbrains-mono') };
+  return { Familjen_Grotesk: font('familjen-grotesk'), JetBrains_Mono: font('jetbrains-mono') };
 });
 vi.mock('@vercel/analytics/react', () => ({ Analytics: () => null }));
 

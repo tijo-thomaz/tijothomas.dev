@@ -1,6 +1,6 @@
 # U-01 Walking skeleton + gates: code review (EDD stage 2.5)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Range:** `634ee40..91616af` (`git diff 35521e2..91616af -- . ':!edd-docs'`, 10 commits)
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Range:** `5e390f8..d746246` (`git diff 1e81ad6..d746246 -- . ':!edd-docs'`, 10 commits)
 - **ACs:** PLAT-AC-14, PLAT-AC-15, PLAT-AC-16, PLAT-AC-18, PLAT-AC-19, PLAT-AC-25
 - **Reviewer:** independent reviewer (did not write the code). Nothing was built in the repo. Fixtures and npm dry runs were done in the scratchpad.
 
@@ -39,7 +39,7 @@ Verified correct: the exit-code mapping (0 pass / 78 blocked / anything else, in
 | 11 | nit | `playwright.config.ts:23` | A user-supplied `E2E_PORT` is not checked against the reserved ports, so `E2E_PORT=3100` would aim `next start` at the owner's dev port. | Throw if `RESERVED_PORTS.has(Number(process.env.E2E_PORT))`. | open |
 | 12 | nit | `package.json`, `README.md:9` | `--legacy-peer-deps` is needed on npm 9 only (npm 11 resolves cleanly). The gate run used npm 9.8.1, while this shell has 11.21.3. Nothing pins the npm version, so lockfile flags (`dev`/`devOptional`) will churn. | Add `"engines": { "npm": ">=10" }` or a `packageManager` field, and a one-line README note. | open |
 | 13 | nit | `edd-docs/construction/U-01/gates/CG10_signatures.json`, `CG5_coverage.json` | The committed evidence holds absolute local paths that include the Windows user folder. | Relativise paths in `outputTail`, or accept it. | open |
-| 14 | nit | commits `9e640be`, `95f269e` | `9e640be` leaves `tsc` red (no `@testing-library/dom`), which breaks bisect. The fix is bundled into the e2e commit. This is documented in impl-notes, and messages are otherwise clean and conventional. | No action. Keep dependency fixes in their own commit in future. | accepted |
+| 14 | nit | commits `9ffef32`, `a5ab1c2` | `9ffef32` leaves `tsc` red (no `@testing-library/dom`), which breaks bisect. The fix is bundled into the e2e commit. This is documented in impl-notes, and messages are otherwise clean and conventional. | No action. Keep dependency fixes in their own commit in future. | accepted |
 
 ## Patterns
 The recorded patterns (walking skeleton, gates as code, single-source `paths.mjs`, fail-closed tool adapter, spec-to-test traceability) are justified and implemented as described. The fail-closed adapter holds. The weak spots are the fail-open `enforce` parse (finding 3) and the empty selection (finding 4). No over-engineering. The hand-rolled YAML subset is acceptable given that `validate()` is tightened.
@@ -47,21 +47,21 @@ The recorded patterns (walking skeleton, gates as code, single-source `paths.mjs
 **Verdict: changes requested.** 1 blocker (owner action or waiver), 1 major, 7 minor, 5 nit.
 
 ## Fixes (EDD 2.2 follow-up, 2026-11-24)
-Re-run evidence: `gates.md` (full run at `c9683ad`, npm 11.21.3, gitleaks 8.30.1, base `35521e2`).
+Re-run evidence: `gates.md` (full run at `c1ec828`, npm 11.21.3, gitleaks 8.30.1, base `1e81ad6`).
 
 | # | Fix | Commit(s) | Status |
 |---|-----|-----------|--------|
-| 1 | gitleaks history and tree both **PASS** (0 findings). The tree scan uses `.gitleaks.toml` (default rules, allowlist limited to git-ignored output folders). `npm audit signatures` → wrapper with one dated registry exception (`@oxlint/binding-win32-x64-msvc@1.95.0`, attestation endpoint returns `text/plain "OK"`, re-check U-11); `ast-v8-to-istanbul` bumped 0.3.5 → 0.3.12, which clears the same fault for that package. CG10_audit stays FAIL under waiver **W-01** (`audit.md`, until U-02). | `e89e54d`, `c3a93f1`, `4f0eac8` | fixed (audit waived) |
-| 2 | Per-unit base: `--base`, then `EDD_BASE`, then `edd-docs/construction/<unit>/base.txt` → `{base}` in CG5 and CG14. The run exits 2 when the base is missing or not a commit. U-01 base = `35521e2`. | `6bc357c`, `c9683ad` | fixed |
-| 3 | `enforce` must be exactly `true` or `false`, otherwise config load exits 2 (tests: `True`, `yes`, missing). | `6bc357c` | fixed |
-| 4 | `--only` that resolves to 0 gates exits 2. Tests added for exit 78 → `blocked` → run fails, and for require-tool with a missing tool → BLOCKED 78. | `6bc357c` | fixed |
-| 5 | `BASELINE_WARNINGS` 262 → 109 (the test title changed with it). | `6f3e299` | fixed |
-| 6 | lint-report fails when Oxlint lints 0 files (131 today). | `6f3e299` | fixed |
-| 7 | spec-check strips comments. It counts only `test`/`it`/`describe` titles in test files and string literals in gate scripts, and README states exactly that (4 new fixture tests). | `af5d377` | fixed |
-| 8 | `.gitleaks.toml` + `--config` on the tree gate. A node:test plants a fake AWS key: it is reported in a normal file and ignored only under `.next/`. | `e89e54d` | fixed |
-| 9 | Override and `paths.terminalGlobs` narrowed to `app/api/analytics/route.ts` and `app/api/chat/route.ts`. | `6f3e299` | fixed |
-| 10 | SBOM: `serialNumber`, dev/devOptional → `excluded`, optional → `optional`, scoped names split into `group`, 1.5 `tools` object form. | `81a84d3` | fixed |
-| 11 | `E2E_PORT` 3000 or 3100 throws in `playwright.config.ts`. | `81a84d3` | fixed |
-| 12 | `packageManager: npm@11.21.3`, `engines` (node ≥ 22, npm ≥ 11). The lockfile was regenerated without `--legacy-peer-deps` (fresh `npm ci` + `npm ls` clean on npm 11). | `c3a93f1` | fixed |
-| 13 | The runner replaces the repo root and home folder with `.` and `~` in gate output. The committed evidence was regenerated. | `6bc357c` | fixed |
+| 1 | gitleaks history and tree both **PASS** (0 findings). The tree scan uses `.gitleaks.toml` (default rules, allowlist limited to git-ignored output folders). `npm audit signatures` → wrapper with one dated registry exception (`@oxlint/binding-win32-x64-msvc@1.95.0`, attestation endpoint returns `text/plain "OK"`, re-check U-11); `ast-v8-to-istanbul` bumped 0.3.5 → 0.3.12, which clears the same fault for that package. CG10_audit stays FAIL under waiver **W-01** (`audit.md`, until U-02). | `c4af100`, `6ff8e31`, `2ed7d79` | fixed (audit waived) |
+| 2 | Per-unit base: `--base`, then `EDD_BASE`, then `edd-docs/construction/<unit>/base.txt` → `{base}` in CG5 and CG14. The run exits 2 when the base is missing or not a commit. U-01 base = `1e81ad6`. | `d397c0b`, `c1ec828` | fixed |
+| 3 | `enforce` must be exactly `true` or `false`, otherwise config load exits 2 (tests: `True`, `yes`, missing). | `d397c0b` | fixed |
+| 4 | `--only` that resolves to 0 gates exits 2. Tests added for exit 78 → `blocked` → run fails, and for require-tool with a missing tool → BLOCKED 78. | `d397c0b` | fixed |
+| 5 | `BASELINE_WARNINGS` 262 → 109 (the test title changed with it). | `f82a187` | fixed |
+| 6 | lint-report fails when Oxlint lints 0 files (131 today). | `f82a187` | fixed |
+| 7 | spec-check strips comments. It counts only `test`/`it`/`describe` titles in test files and string literals in gate scripts, and README states exactly that (4 new fixture tests). | `e2496db` | fixed |
+| 8 | `.gitleaks.toml` + `--config` on the tree gate. A node:test plants a fake AWS key: it is reported in a normal file and ignored only under `.next/`. | `c4af100` | fixed |
+| 9 | Override and `paths.terminalGlobs` narrowed to `app/api/analytics/route.ts` and `app/api/chat/route.ts`. | `f82a187` | fixed |
+| 10 | SBOM: `serialNumber`, dev/devOptional → `excluded`, optional → `optional`, scoped names split into `group`, 1.5 `tools` object form. | `da6545e` | fixed |
+| 11 | `E2E_PORT` 3000 or 3100 throws in `playwright.config.ts`. | `da6545e` | fixed |
+| 12 | `packageManager: npm@11.21.3`, `engines` (node ≥ 22, npm ≥ 11). The lockfile was regenerated without `--legacy-peer-deps` (fresh `npm ci` + `npm ls` clean on npm 11). | `6ff8e31` | fixed |
+| 13 | The runner replaces the repo root and home folder with `.` and `~` in gate output. The committed evidence was regenerated. | `d397c0b` | fixed |
 | 14 | No action (accepted). | n/a | accepted |

@@ -1,0 +1,15 @@
+{
+  "id": "literals",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/check-literals.mjs",
+  "evidence": "CONT-AC-12 no literal of more than 3 words in src/components (allow-list scripts/literals-allowlist.json)",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:29:13.963Z",
+  "durationMs": 459,
+  "outputTail": [
+    "PASS CONT-AC-12 no literal of more than 3 words in src/components, src/app/(site) (32 files)"
+  ],
+  "log": "edd-docs/construction/U-20/gates/literals.log"
+}

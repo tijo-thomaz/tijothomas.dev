@@ -1,6 +1,6 @@
 # U-01 Walking skeleton: gate record
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `c9683ad` · **Unit base:** `35521e2` (`base.txt`)
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `c1ec828` · **Unit base:** `1e81ad6` (`base.txt`)
 - **Run:** `npm run gates -- --unit U-01`, in a fresh detached scratchpad worktree at that commit (`npm ci` on npm 11.21.3, then `npm ls` exit 0 with 0 invalid, missing or extraneous packages), so the owner's `next dev` (:3100) `.next/` is not touched. gitleaks 8.30.1 is found by `require-tool.mjs` in the WinGet packages folder. Env: `NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x` (the empty-env build is U-02).
 - **Runner exit 1.** The only failing enforced gate is **CG10_audit**, which is covered by waiver **W-01** (`edd-docs/audit.md`: allowed to fail in U-01 and U-03, must pass at U-02 PG5). 15 of 16 enforced gates pass. The two report-only gates run end to end.
 - Evidence: `gates/<id>.json` for every gate (output tail with the repo root shown as `.` and the home folder as `~`), plus `lint.json`, `sbom.cdx.json`, `gitleaks-{history,tree}.json` (both `[]`), `coverage/coverage-diff.json`, `lighthouse/lighthouse.json` and `view-source.json`. The `.log` files and raw coverage maps are git-ignored.
@@ -11,7 +11,7 @@
 | CG2_lint | yes | **PASS** | 1.6 s | PLAT-AC-14: 132 files, 0 errors, 109 warnings ≤ ceiling 109, **0 outside legacy-terminal**, 473 ms |
 | CG3_types | yes | **PASS** | 4.3 s | `tsc --noEmit` 0 errors |
 | CG4_tests | yes | **PASS** | 28.4 s | PLAT-AC-05 7/7; vitest 78/78 ×3; `node --test scripts/*.test.mjs` **72/72** |
-| CG5_coverage | yes | **PASS** | 6.8 s | diff against `35521e2`: lines/branches n/a, because 0 changed instrumented source lines (tooling-only unit) |
+| CG5_coverage | yes | **PASS** | 6.8 s | diff against `1e81ad6`: lines/branches n/a, because 0 changed instrumented source lines (tooling-only unit) |
 | CG7_complexity | yes | **PASS** | 1.1 s | PLAT-AC-16: CG7 limits are Oxlint errors, 0 errors |
 | CG9_import_graph | yes | **PASS** | 0.2 s | PLAT-AC-11/12 5/5; 0 unreachable modules |
 | CG10_audit | yes | **FAIL (waived W-01)** | 5.7 s | 19 advisories (3 moderate, 12 high, 4 critical), all pre-existing; `next` 14 is critical. Fixed by U-02 (Next 16.4.6) |
@@ -19,7 +19,7 @@
 | CG10_gitleaks_history | yes | **PASS** | 2.6 s | PLAT-AC-25 / RR-8: full history, `no leaks found` |
 | CG10_gitleaks_tree | yes | **PASS** | 2.1 s | PLAT-AC-25: working tree with `--config .gitleaks.toml`, `no leaks found` |
 | CG10_sbom | yes | **PASS** | 0.2 s | PLAT-AC-25: `gates/sbom.cdx.json`, CycloneDX 1.5 with serialNumber; all direct deps present |
-| CG14_docs | yes | **PASS** | 0.3 s | README.md and CHANGELOG.md changed since `35521e2` |
+| CG14_docs | yes | **PASS** | 0.3 s | README.md and CHANGELOG.md changed since `1e81ad6` |
 | spec | yes | **PASS** | 0.8 s | PLAT-AC-19 4/4: 92 active + 1 retired, 11 cited (titles/check strings only), 81 pending |
 | deps | yes | **PASS** | 0.2 s | PLAT-AC-13: 0 unused dependencies |
 | gitignore | yes | **PASS** | 0.2 s | PLAT-AC-18: `specs/home.md` tracked, not ignored |
@@ -36,7 +36,7 @@
 ## Other evidence
 | Check | Result |
 |-------|--------|
-| `npm run test:e2e` (`PW_CHANNEL=chrome`, free port; first run, tree `5b06643`) | **PASS** 1/1: `U-01 smoke` (`/` 200, terminal textbox, `help` → PORTFOLIO COMMANDS, 0 page errors) |
+| `npm run test:e2e` (`PW_CHANNEL=chrome`, free port; first run, tree `72d75e7`) | **PASS** 1/1: `U-01 smoke` (`/` 200, terminal textbox, `help` → PORTFOLIO COMMANDS, 0 page errors) |
 | "Before" Lighthouse, local `/` build → `lighthouse-before.json` (+ median report) | median Perf 89, A11y 90, BP 96, SEO 100, CLS 0, LCP 2305 ms, TBT 368 ms |
 | FR-069 / US-23 production baseline `https://tijothomas.dev/` → `baseline-lighthouse/production.json` | median Perf 94, A11y 90, BP 100, SEO 100, CLS 0, LCP 1964 ms, TBT 250 ms |
 | Main checkout (no build) | vitest 78/78, `tsc` 0, `npm run lint` exit 0 (0 errors), `node --test scripts/*.test.mjs` 72/72 |

@@ -1,6 +1,6 @@
 # U-04 Terminal: strip contact PII, chat off, PII scan gate: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `ffa7f1c` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-04-terminal-pii-strip-chat-off.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `a3fef53` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-04-terminal-pii-strip-chat-off.md`
 - **ACs (7 active):** TERM-AC-07, 08, 09, 10, 11 · CONT-AC-14 · PLAT-AC-27. CONT-AC-09 is retired (duplicate of CONT-AC-14). All 7 are removed from `specs/pending.txt` (63 → 56).
 - **U-03 review minors carried here:**
   - check-renames requires declared deletions;

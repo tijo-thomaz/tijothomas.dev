@@ -1,7 +1,7 @@
 # Metrics and baseline gate results (raw evidence)
 
 - **Run date:** 2026-11-23
-- **Machine:** Windows 11, Node v24.14.0, npm 9.8.1. The repo is at `193a733` with `node_modules` already installed (no installs were performed).
+- **Machine:** Windows 11, Node v24.14.0, npm 9.8.1. The repo is at `a625fe8` with `node_modules` already installed (no installs were performed).
 - **Raw outputs** are in `edd-docs/audit/raw/`. ANSI codes were stripped, and the vitest log was condensed from 1.5 MB.
 
 ## 0. Installed versions [F]

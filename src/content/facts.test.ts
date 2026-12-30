@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { experience } from './experience';
 import { posts } from './posts';
 import { profile } from './profile';
+import { showcase } from './showcase';
 import { work } from './work';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,9 +22,24 @@ const REQUIREMENTS = read('edd-docs/questions/1.1-requirements.md');
 const COMPLIANCE = read('edd-docs/inception/compliance.md');
 // privacy.ts (U-10) states processing facts from the approved compliance assessment; its lines cite
 // CMP-xx requirements, which must exist in compliance.md.
-const DATA_FILES = ['profile.ts', 'experience.ts', 'work.ts', 'posts.ts', 'privacy.ts'];
+const DATA_FILES = ['profile.ts', 'experience.ts', 'work.ts', 'posts.ts', 'showcase.ts', 'privacy.ts', 'case-studies/sluice.ts'];
 
-const ROW_ID = /\b[FC]-\d{2}\b/g;
+const PROJECT_FACTS = [
+  read('edd-docs/questions/2.0-projects-facts.md'), // P-01 to P-12
+  read('edd-docs/questions/2.1-redesign-facts.md'), // P-13 to P-27
+].join('\n');
+
+const ROW_ID = /\b[FCP]-\d{2}\b/g;
+
+// Projects platform rows (P-xx): publishable once the answer column is not "Open".
+const projectAnswers = new Map<string, string>(
+  PROJECT_FACTS.split(/\r?\n/)
+    .filter((l) => /^\|\s*P-\d{2}\s*\|/.test(l))
+    .map((l) => {
+      const cells = l.split('|').map((c) => c.trim());
+      return [cells[1], cells[cells.length - 2]] as [string, string];
+    }),
+);
 
 // Owner answers from 1.1-facts.md: the last cell of each `| F-xx |` / `| C-xx |` table row.
 const answers = new Map<string, string>(
@@ -62,7 +78,9 @@ const WITHHELD: Record<string, string> = {
 
 const confirmed = (answer: string) => /^(confirm|correct|edit\b)/i.test(answer);
 const publishable = (id: string) =>
-  answers.has(id) && !(id in WITHHELD) && !/^remove\b/i.test(answers.get(id) ?? '') &&
+  id.startsWith('P-')
+    ? projectAnswers.has(id) && !/\bOpen\b/.test(projectAnswers.get(id) ?? 'Open')
+    : answers.has(id) && !(id in WITHHELD) && !/^remove\b/i.test(answers.get(id) ?? '') &&
   (resolved.has(id) || confirmed(answers.get(id) ?? ''));
 
 type SourceLine = { file: string; n: number; code: string; comment: string };
@@ -89,6 +107,11 @@ describe('facts sheet fixtures', () => {
     expect(RESOLVED).toMatch(/All 90 rows resolved/);
     expect(Object.keys(WITHHELD).filter((id) => !resolved.has(id))).toEqual([]);
   });
+
+  it('CONT-AC-10 the projects facts sheets have rows P-01..P-27, and an "Open" row is never publishable', () => {
+    expect(Array.from(projectAnswers.keys())).toEqual(Array.from({ length: 27 }, (_, i) => `P-${String(i + 1).padStart(2, '0')}`));
+    expect(publishable('P-99')).toBe(false);
+  });
 });
 
 describe('row references in src/content/*.ts', () => {
@@ -97,7 +120,7 @@ describe('row references in src/content/*.ts', () => {
     expect(data.length).toBeGreaterThan(80);
     // CMP-xx (compliance requirement) is a valid source only in privacy.ts (U-10 review #7).
     const ref = (file: string) =>
-      file === 'privacy.ts' ? /\b([FC]-\d{2}|RQ-\d{2}|CMP-\d{2}|[A-Z]+-AC-\d{2})\b/ : /\b([FC]-\d{2}|RQ-\d{2}|[A-Z]+-AC-\d{2})\b/;
+      file === 'privacy.ts' ? /\b([FC]-\d{2}|RQ-\d{2}|CMP-\d{2}|[A-Z]+-AC-\d{2})\b/ : /\b([FCP]-\d{2}|RQ-\d{2}|[A-Z]+-AC-\d{2})\b/;
     const missing = data.filter((l) => !ref(l.file).test(l.comment));
     expect(missing.map((l) => `${l.file}:${l.n} ${l.code.trim()}`)).toEqual([]);
   });
@@ -135,7 +158,7 @@ describe('row references in src/content/*.ts', () => {
   it('CONT-AC-10 a value backed only by a spec AC appears verbatim in that AC (U-06 review #4)', () => {
     const specs = fs.readdirSync(path.join(repo, 'specs')).filter((f) => f.endsWith('.md')).map((f) => read(`specs/${f}`)).join('\n');
     const acText = (ac: string) => specs.split('\n').find((l) => l.includes(`**${ac}**`)) ?? '';
-    const acOnly = sourceLines.filter((l) => /\b[A-Z]+-AC-\d{2}\b/.test(l.comment) && !/\b([FC]-\d{2}|RQ-\d{2}|CMP-\d{2})\b/.test(l.comment));
+    const acOnly = sourceLines.filter((l) => /\b[A-Z]+-AC-\d{2}\b/.test(l.comment) && !/\b([FCP]-\d{2}|RQ-\d{2}|CMP-\d{2})\b/.test(l.comment));
     expect(acOnly.length).toBeGreaterThan(0);
     const bad = acOnly.flatMap((l) => {
       const value = l.code.match(/['"`]([^'"`]+)['"`]/)?.[1] ?? '';
@@ -147,7 +170,7 @@ describe('row references in src/content/*.ts', () => {
 });
 
 describe('owner resolutions (1.1-facts-resolved.md)', () => {
-  const all = JSON.stringify({ profile, experience, work, posts });
+  const all = JSON.stringify({ profile, experience, work, posts, showcase });
 
   it('CONT-AC-10 F-05: the hero says relocating to the UK or EU', () => {
     expect(profile.relocation.summary).toBe('Relocating to the UK or EU');
@@ -170,9 +193,22 @@ describe('owner resolutions (1.1-facts-resolved.md)', () => {
     expect(profile.highlights.map((h) => h.value)).toContain('10 languages');
   });
 
-  it('CONT-AC-10 F-16/F-18: PromptShield is live with the badge "Proof of concept" and no metric row', () => {
-    const ps = work.find((w) => w.slug === 'promptshield');
-    expect(ps).toMatchObject({ status: 'live', badgeLabel: 'Proof of concept', metric: null });
+  it('CONT-AC-10 PROJ-AC-13 P-01..P-09: PromptShield is now Sluice, in progress with no target, metric null, case study and demo env', () => {
+    const sluice = work.find((w) => w.slug === 'sluice');
+    expect(sluice).toMatchObject({
+      name: 'Sluice',
+      formerName: 'PromptShield',
+      subtitle: 'Guardrail gateway for AI agents',
+      status: 'in-progress',
+      metric: null,
+      playOriginEnv: 'SLUICE_ORIGIN',
+      wasm: true,
+      caseStudy: true,
+    });
+    expect(sluice).not.toHaveProperty('target');
+    expect(sluice).not.toHaveProperty('badgeLabel');
+    expect(sluice).not.toHaveProperty('repoUrl'); // P-07: the repo is private
+    expect(work.find((w) => w.slug === 'promptshield')).toBeUndefined();
   });
 
   it('CONT-AC-10 F-20..F-29: fde-cloud-spine and fde-mcp-gateway are planned with target 2026-12', () => {
@@ -227,13 +263,17 @@ describe('owner resolutions (1.1-facts-resolved.md)', () => {
 });
 
 describe('owner edits at PG5 U-05 (2026-11-24)', () => {
-  it('CONT-AC-10 C-04: the city signposts are the timeline locations, newest first', () => {
-    expect(profile.city.signposts).toEqual(['Bengaluru', 'Manchester', 'Trivandrum', 'Mumbai']);
-    const cities = experience.flatMap((e) => (e.kind === 'job' ? [e.location.split(',')[0]] : []));
-    expect(cities.filter((c, i) => cities.indexOf(c) === i)).toEqual([...profile.city.signposts]);
-  });
-
   it('CONT-AC-10 F-55: Speridian is in Mumbai, India', () => {
     expect(experience.find((e) => e.id === 'speridian')).toMatchObject({ location: 'Mumbai, India' });
+  });
+
+  it('CONT-AC-10 P-13 to P-22: the project slides show the approved wording', () => {
+    const rows = read('edd-docs/questions/2.1-redesign-facts.md');
+    const { zero, edd, sluice } = showcase;
+    const shown = [
+      zero.tagline, zero.summary, zero.numbers, zero.stack, zero.repo.href, ...zero.recordings.map((r) => r.description),
+      edd.tagline, edd.summary, edd.numbers, sluice.title, sluice.intro,
+    ];
+    expect(shown.filter((text) => !rows.includes(text))).toEqual([]);
   });
 });

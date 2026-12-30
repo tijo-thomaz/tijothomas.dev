@@ -7,13 +7,12 @@ import { profile } from '@/content/profile';
 
 import { Footer } from './Footer';
 
-const renderFooter = () =>
-  render(<Footer name={profile.name} year={2031} terminalLabel={profile.labels.terminalMode} privacyLabel={profile.labels.privacy} />);
+const renderFooter = () => render(<Footer profile={profile} />);
 
 describe('Footer', () => {
   it('HOME-AC-18 shows "© <year> <name>" and a Terminal mode link to /terminal', () => {
     const { container } = renderFooter();
-    expect(container.querySelector('footer')?.textContent).toContain('© 2031 Tijo Thomas');
+    expect(container.querySelector('footer')?.textContent).toContain(`© ${new Date().getFullYear()} Tijo Thomas`);
     expect(screen.getByRole('link', { name: 'Terminal mode' }).getAttribute('href')).toBe('/terminal');
   });
 

@@ -1,0 +1,451 @@
+{
+  "date": "2026-12-30T19:25:46.870Z",
+  "key": "tijothomas.dev",
+  "pass": false,
+  "total": 59,
+  "counts": {
+    "bugs": 15,
+    "vulnerabilities": 11,
+    "code smells": 33,
+    "hotspots to review": 0
+  },
+  "dismissed": [],
+  "dismissedWithoutReason": [],
+  "measures": {
+    "coverage": 47.8,
+    "duplicated_lines_density": 1.2,
+    "cognitive_complexity": 1189,
+    "ncloc": 12415
+  },
+  "byRule": {
+    "javascript:S8786": 13,
+    "javascript:S2871": 11,
+    "javascript:S4036": 9,
+    "typescript:S6848": 9,
+    "javascript:S7773": 5,
+    "css:S4654": 3,
+    "javascript:S2310": 2,
+    "typescript:S7773": 2,
+    "javascript:S5852": 1,
+    "javascript:S5850": 1,
+    "typescript:S2245": 1,
+    "typescript:S9379": 1,
+    "typescript:S6850": 1
+  },
+  "findings": [
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "javascript:S7773",
+      "at": "scripts/lib/view-source-match.mjs:9",
+      "message": "Prefer `Number.parseInt` over `parseInt`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/lib/view-source-match.mjs:18",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-literals.mjs:62",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-unreachable.mjs:65",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-unreachable.mjs:70",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "rule": "javascript:S5852",
+      "at": "scripts/check-use-client.mjs:38",
+      "message": "Fix this regular expression that is vulnerable to exponential backtracking, as it can lead to denial of service."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-use-client.mjs:74",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-use-client.mjs:73",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/check-unreachable.mjs:22",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/pii-scan.mjs:27",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/build-no-env.mjs:36",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/check-imports.mjs:22",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-imports.mjs:76",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/check-renames.mjs:21",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "javascript:S7773",
+      "at": "scripts/css-diff.mjs:28",
+      "message": "Prefer `Number.parseInt` over `parseInt`."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/css-diff.mjs:70",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/css-diff.mjs:71",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/lib/test-utils.mjs:90",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/lib/test-utils.mjs:141",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/lib/test-utils.mjs:151",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/gates.mjs:68",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/require-tool.mjs:33",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/check-coverage.mjs:21",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/check-docs.mjs:13",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/gates.mjs:39",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/gates.mjs:47",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/gates.mjs:48",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "javascript:S7773",
+      "at": "scripts/lighthouse.mjs:45",
+      "message": "Prefer `Number.NaN` over `NaN`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "javascript:S7773",
+      "at": "scripts/lighthouse.mjs:46",
+      "message": "Prefer `Number.NaN` over `NaN`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "javascript:S7773",
+      "at": "scripts/lint-report.mjs:24",
+      "message": "Prefer `Number.NaN` over `NaN`."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "rule": "javascript:S4036",
+      "at": "scripts/check-gitignore.mjs:10",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/spec-check.mjs:82",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S2310",
+      "at": "scripts/check-vitest-config.mjs:53",
+      "message": "Remove this assignment of \"i\"."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S2310",
+      "at": "scripts/check-vitest-config.mjs:72",
+      "message": "Remove this assignment of \"i\"."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/lib/repo-graph.mjs:12",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/lib/repo-graph.mjs:82",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-deps.mjs:19",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/check-deps.mjs:70",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/check-unreachable.mjs:106",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "BUG",
+      "severity": "MAJOR",
+      "rule": "javascript:S5850",
+      "at": "scripts/check-vitest-config.mjs:100",
+      "message": "Group parts of the regex together to make the intended operator precedence explicit."
+    },
+    {
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "rule": "javascript:S2871",
+      "at": "scripts/lib/repo-graph.mjs:109",
+      "message": "Provide a compare function to avoid sorting elements alphabetically."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "javascript:S8786",
+      "at": "scripts/lib/repo-graph.mjs:119",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "rule": "typescript:S2245",
+      "at": "src/terminal/features/chat-assistant/model/useChatAssistant.ts:108",
+      "message": "Make sure that using this pseudorandom number generator is safe here."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingDrawer.tsx:36",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingDrawer.tsx:44",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingTrigger.tsx:13",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/chat-assistant/ui/FloatingTrigger.tsx:30",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/features/world-viewer/ui/atoms/Card.tsx:36",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "typescript:S7773",
+      "at": "src/terminal/shared/lib/utils.ts:68",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/Analytics/organisms/AnalyticsModal.tsx:29",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/VersionSelector/VersionSelector.tsx:44",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/widgets/VersionSelector/molecules/VersionOption.tsx:16",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S9379",
+      "at": "src/terminal/components/Terminal.tsx:930",
+      "message": "Remove this \"autoFocus\" attribute, as it can reduce usability and accessibility for users."
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:182",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:188",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "rule": "css:S4654",
+      "at": "src/terminal/globals.css:194",
+      "message": "Unknown property \"min-font-size\""
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6848",
+      "at": "src/terminal/components/ThemeControls.tsx:73",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "rule": "typescript:S7773",
+      "at": "src/terminal/components/ZoomControls.tsx:44",
+      "message": "Prefer `Number.parseInt` over `parseInt`."
+    },
+    {
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "rule": "typescript:S6850",
+      "at": "src/terminal/components/ui/card.tsx:35",
+      "message": "Headings must have content and the content must be accessible by a screen reader."
+    }
+  ],
+  "hotspots": []
+}

@@ -12,13 +12,14 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cliOptions, writeJson } from './lib/gate-utils.mjs';
 import { inRoots, isTest, toPosix } from './lib/repo-graph.mjs';
+import { toolPath } from './lib/tool-path.mjs';
 import { paths } from './paths.mjs';
 
 const opts = cliOptions();
 const root = path.resolve(opts.get('--root', process.cwd()));
 const outDir = path.resolve(root, opts.get('--out', 'coverage'));
 const MIN = { lines: 80, branches: 70 };
-const git = (...a) => spawnSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const git = (...a) => spawnSync(toolPath('git'), a, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 if (!opts.has('--no-run')) {
   const vitest = path.join(root, 'node_modules', 'vitest', 'vitest.mjs');

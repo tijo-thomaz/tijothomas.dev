@@ -12,13 +12,3 @@ test('TERM-AC-04 following /v2 lands on /terminal with status 200', async ({ pag
   expect(res?.status()).toBe(200);
   expect(new URL(page.url()).pathname).toBe('/terminal');
 });
-
-test('TERM-AC-04 TERM-AC-05 the VersionSelector v1 option navigates to /terminal', async ({ page }) => {
-  await page.goto('/terminal');
-  await page.getByRole('button', { name: /v1\.0\.0/ }).first().click();
-  // Already on /terminal, so wait for the navigation request itself, not just the URL.
-  const nav = page.waitForRequest((r) => r.isNavigationRequest() && new URL(r.url()).pathname === '/terminal');
-  await page.getByRole('heading', { name: 'Interactive Terminal' }).click();
-  await nav;
-  await expect(page).toHaveURL(/\/terminal$/);
-});

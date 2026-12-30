@@ -22,7 +22,7 @@ export const posts: readonly Post[] = [
   {
     slug: 'prompt-injection-filter', // F-60
     title: 'How good is a prompt-injection filter, really?', // F-60
-    subtitle: 'Measuring PromptShield against 100 test prompts', // F-60
+    subtitle: 'Measuring Sluice against 100 test prompts', // F-60, P-01
     status: 'coming-soon', // F-60, RQ-01 (a)
   },
 ];

@@ -4,35 +4,33 @@
   "private": true,
   "packageManager": "npm@11.21.3",
   "engines": {
-    "node": ">=22.18",
+    "node": "24.x",
     "npm": ">=11"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "oxlint --max-warnings 109",
+    "lint": "oxlint --max-warnings 0",
     "lint:fix": "oxlint --fix",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:scripts": "node --test scripts/*.test.mjs",
     "test:e2e": "playwright test",
-    "spec:check": "node scripts/spec-check.mjs",
+    "spec": "node scripts/spec.mjs",
+    "spec:check": "node scripts/spec-check.mjs && node scripts/spec.mjs check --lifecycle-only",
+    "cqbp": "node scripts/cqbp.mjs --key tijothomas.dev",
+    "seo:check": "node scripts/name-search.mjs --name \"Tijo Thomas\" --handle tijothomas",
     "gates": "node scripts/gates.mjs",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.50.2",
     "@vercel/analytics": "^1.5.0",
-    "class-variance-authority": "^0.7.0",
-    "clsx": "^2.0.0",
-    "lucide-react": "0.577.0",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "tailwind-merge": "^2.0.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -45,10 +43,9 @@
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "3.2.7",
     "autoprefixer": "^10.0.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^29.1.1",
     "oxlint": "1.95.0",
     "postcss": "^8.0.0",
-    "tailwind-scrollbar": "^3.0.5",
     "tailwindcss": "^3.3.0",
     "typescript": "^5.0.0",
     "vitest": "^3.2.4"

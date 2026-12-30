@@ -1,0 +1,25 @@
+{
+  "id": "spec",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "npm run spec:check",
+  "evidence": "PLAT-AC-19 every AC cited by a test or gate, no unknown IDs, pending.txt not stale",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:30:57.563Z",
+  "durationMs": 664,
+  "outputTail": [
+    "",
+    "> tijothomas.dev@1.0.0 spec:check",
+    "> node scripts/spec-check.mjs && node scripts/spec.mjs check --lifecycle-only",
+    "",
+    "PASS PLAT-AC-19 specs/*.md define at least one AC",
+    "PASS PLAT-AC-19 every AC is cited by a test or gate check, or listed in pending.txt",
+    "PASS PLAT-AC-19 every cited AC ID exists in specs/",
+    "PASS PLAT-AC-19 pending.txt lists only ACs that exist and are not cited yet",
+    "ACs: 199 active, 12 retired; cited: 159; pending: 40; citing files scanned: 131",
+    "PASS CG15 spec status and frozen text",
+    "PASS CG15 criterion IDs are unique"
+  ],
+  "log": "edd-docs/construction/U-20/gates/spec.log"
+}

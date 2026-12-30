@@ -1,1 +1,0 @@
-export { SimpleAnalyticsDisplay } from './SimpleAnalyticsDisplay';

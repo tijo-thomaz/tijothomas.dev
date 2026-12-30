@@ -18,7 +18,9 @@ const base = {
   [`${CONTENT}/profile.ts`]: "export const profile = { name: 'x' };\n",
   [`${LIB}/flags.ts`]: 'export const f = 1;\n',
   [`${TERM}/Client.tsx`]: "'use client';\nexport const C = 1;\n",
-  '.next/prerender-manifest.json': JSON.stringify({ routes: { '/': {}, '/privacy': {}, '/terminal': {} } }),
+  '.next/prerender-manifest.json': JSON.stringify({ routes: Object.fromEntries(
+    ['/', '/privacy', '/terminal', '/projects', '/work/sluice', '/play/sluice'].map((r) => [r, {}]),
+  ) }),
 };
 const check = (dir, args = []) => runScript('check-use-client.mjs', ['--root', dir, ...args]);
 const withFiles = (files, fn) => {
@@ -41,6 +43,44 @@ test('HOME-AC-03 check-use-client fails and names a component with a "use client
     assert.match(r.out, new RegExp(`${COMP}/Menu\\.tsx`));
   });
 });
+
+const island = { [`${COMP}/Menu.tsx`]: "'use client';\nexport const M = 1;\n" };
+const listOf = (...islands) => ({ 'scripts/client-islands.json': JSON.stringify({ islands }) });
+const useMenu = `import { M } from '@/${COMP.split('/').slice(1).join('/')}/Menu';\nexport default () => M;\n`;
+const entry = { path: `${COMP}/Menu.tsx`, reason: 'opens the menu' };
+
+test('HOME-AC-03 check-use-client accepts a listed island that only / uses', () => {
+  withFiles({ ...island, ...listOf(entry), [`${SITE}/page.tsx`]: useMenu }, (dir) => {
+    const r = check(dir);
+    assert.equal(r.status, 0, r.out);
+  });
+});
+
+test('PROJ-AC-14 check-use-client fails when a page other than / reaches an island', () => {
+  withFiles({ ...island, ...listOf(entry), [`${SITE}/projects/page.tsx`]: useMenu }, (dir) => {
+    const r = check(dir);
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /projects\/page\.tsx reaches .*Menu\.tsx/);
+  });
+});
+
+test('PROJ-AC-14 check-use-client also checks the 404 page', () => {
+  withFiles({ ...island, ...listOf(entry), [`${SITE.split('/').slice(0, -1).join('/')}/global-not-found.tsx`]: useMenu }, (dir) => {
+    const r = check(dir);
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /global-not-found\.tsx reaches/);
+  });
+});
+
+for (const [label, files] of [
+  ['has no reason', { ...island, ...listOf({ ...entry, reason: ' ' }) }],
+  ['does not exist', listOf(entry)],
+  ['is not a client module', { ...listOf(entry), [`${COMP}/Menu.tsx`]: 'export const M = 1;\n' }],
+]) {
+  test(`HOME-AC-03 check-use-client fails when a listed island ${label}`, () => {
+    withFiles(files, (dir) => assert.equal(check(dir).status, 1));
+  });
+}
 
 test('HOME-AC-03 check-use-client follows local imports out of the site layers', () => {
   withFiles({
@@ -105,6 +145,18 @@ test('HOME-AC-28 U-10 check-use-client fails when the build does not prerender /
     assert.match(r.out, /\/privacy is not prerendered/);
   });
 });
+
+for (const route of ['/projects', '/work/sluice', '/play/sluice']) {
+  test(`PROJ-AC-14 check-use-client fails when the build does not prerender ${route} as static`, () => {
+    const routes = Object.fromEntries(['/', '/privacy', '/terminal', '/projects', '/work/sluice', '/play/sluice']
+      .filter((r) => r !== route).map((r) => [r, {}]));
+    withFiles({ '.next/prerender-manifest.json': JSON.stringify({ routes }) }, (dir) => {
+      const r = check(dir);
+      assert.equal(r.status, 1, r.out);
+      assert.ok(r.out.includes(`${route} is not prerendered`), r.out);
+    });
+  });
+}
 
 test('HOME-AC-03 check-use-client fails when the build does not prerender / as static', () => {
   withFiles({ '.next/prerender-manifest.json': JSON.stringify({ routes: { '/terminal': {} } }) }, (dir) => {

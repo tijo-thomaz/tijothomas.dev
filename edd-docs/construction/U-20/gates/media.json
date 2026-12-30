@@ -1,0 +1,16 @@
+{
+  "id": "media",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/check-media.mjs",
+  "evidence": "RED-AC-24 every video in public/media is 1280x720 and at most 8 MB. The frames were checked by eye; scripts/media-review.json records it with the hash of each file",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:33:57.954Z",
+  "durationMs": 97,
+  "outputTail": [
+    "PASS RED-AC-24 zero-offline-demo.mp4: 1280x720, 2.13 MB, frames checked",
+    "PASS RED-AC-24 zero-voice-demo.mp4: 1280x720, 1.64 MB, frames checked"
+  ],
+  "log": "edd-docs/construction/U-20/gates/media.log"
+}

@@ -7,12 +7,13 @@ const PHONE = /\+\d[\d\s().-]{8,}\d/;
 
 test('TERM-AC-11 contact lists the LinkedIn and GitHub URLs and the page has no email, phone or wa.me link', async ({ page }) => {
   await page.goto('/terminal');
-  const input = page.getByRole('textbox', { name: /Terminal command input/ });
+  const input = page.getByRole('textbox', { name: /type a command/i });
   await expect(input).toBeVisible();
   await input.fill('contact');
   await input.press('Enter');
-  await expect(page.getByText(/linkedin\.com\/in\/tijo-j-thomaz93/).first()).toBeVisible();
-  await expect(page.getByText(/github\.com\/tijo-thomaz\b/).first()).toBeVisible();
+  const log = page.getByRole('log');
+  await expect(log.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/tijo-j-thomaz93/');
+  await expect(log.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/tijo-thomaz');
 
   const html = await page.content();
   expect(html.match(EMAIL)?.[0] ?? null).toBeNull();

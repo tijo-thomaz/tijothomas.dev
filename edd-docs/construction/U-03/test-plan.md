@@ -1,6 +1,6 @@
 # U-03 Restructure into `src/`: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `2535185` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-03-route-split-terminal-move.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `57cde2a` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-03-route-split-terminal-move.md`
 - **ACs (12):** PLAT-AC-06, 08, 09, 10 · TERM-AC-01, 02, 03, 04, 05 · HOME-AC-04, 05 · SEO-AC-03. **Re-verified on `src/`:** PLAT-AC-05, 11, 12, 13, 14, 16.
 - **Levels:** `node:test` in `scripts/` (repo checks plus gate-script behaviour on temp fixtures), Vitest colocated under `src/`, and Playwright `e2e/` against `next build && next start`.
 - **Run:**
@@ -107,7 +107,7 @@ Determinism: there are no sleeps (Playwright auto-waits, and `expect.poll` for l
 
 ## 4. Manual DoD evidence (not automatable without touching `.next`)
 1. **CSS-diff:**
-   - Create scratchpad worktrees at `2535185` and at HEAD.
+   - Create scratchpad worktrees at `57cde2a` and at HEAD.
    - Run `node <repo>/node_modules/tailwindcss/lib/cli.js -c tailwind.config.js -i <css> -o out.css` in each: base input `app/globals.css`; HEAD inputs `src/terminal/globals.css` and `src/app/(site)/globals.css`, concatenated.
    - Run `node scripts/css-diff.mjs --base … --head … --out edd-docs/construction/U-03/css-diff.txt`. It must show **0 missing**, and the ADDED list is checked in the smoke.
 2. **Smoke + pixel diff:**
@@ -121,7 +121,7 @@ Determinism: there are no sleeps (Playwright auto-waits, and `expect.poll` for l
 - **node:test:** `node --test scripts/*.test.mjs` → `tests 129, pass 76, fail 53`. All 72 pre-existing tests still pass. Of the 57 new tests, 4 already pass because they check things that are already true: no `.storybook`, root files are config only, the `src/**` sentinel is emitted, relative resolution works.
   - The 53 failures are all of the expected kind: `scripts/paths.mjs has no layers map yet`, `scripts/check-imports.mjs / check-renames.mjs / css-diff.mjs does not exist yet`, `still at the root: app, components, features, lib, shared, widgets`, `['./*'] vs ['./src/*']`, `tailwind still scans: app, components, features, shared, widgets`, `terminalGlobs [...8 old globs] vs ['src/terminal/**']`, `{ unresolved: 'lib/site' }`, `test.include lacks 'src/{…}'`.
 - **Vitest** (scratch config with include `src/**`, because the repo include cannot see `src/` yet; that is PLAT-AC-05): 4 files fail on `Failed to resolve import "./layout" | "./page" | "./version"`. The 78 existing tests pass. Probe: the TERM-AC-05 test run against today's `lib/version.ts` fails with `expected '/v1' to be '/terminal'`.
-- **Playwright** (scratch worktree at `72cd489` + new specs, placeholder env, Chrome): 11 fail, 2 pass. The 2 passes are the `/` smoke and the `/` 200 + lang + one-main check, which are true already.
+- **Playwright** (scratch worktree at `5465302` + new specs, placeholder env, Chrome): 11 fail, 2 pass. The 2 passes are the `/` smoke and the `/` 200 + lang + one-main check, which are true already.
   - `/terminal` → 404 (TERM-AC-01, 02, 03, the U-03 smoke, the font-mono check).
   - `/v2` → 404, not 308 (TERM-AC-04).
   - `/` html class `dark theme-cyber` (HOME-AC-05).

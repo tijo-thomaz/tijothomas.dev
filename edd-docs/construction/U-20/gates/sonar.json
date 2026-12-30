@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-30T20:28:52.751Z",
+  "key": "tijothomas.dev",
+  "pass": true,
+  "total": 0,
+  "counts": {
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "code smells": 0,
+    "hotspots to review": 0
+  },
+  "dismissed": [],
+  "dismissedWithoutReason": [],
+  "measures": {
+    "coverage": 95.9,
+    "duplicated_lines_density": 0,
+    "cognitive_complexity": 938,
+    "ncloc": 6532
+  },
+  "byRule": {},
+  "findings": [],
+  "hotspots": []
+}

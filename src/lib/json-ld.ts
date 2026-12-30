@@ -18,16 +18,37 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   });
 }
 
-/** SEO-AC-06/11: the owner as a schema.org Person. No email, telephone or contactPoint (ADR-P5). */
-export function personJsonLd(profile: Profile) {
+/** SEO-AC-11: the owner as a schema.org Person. No email, telephone or contactPoint (ADR-P5). */
+function person(profile: Profile) {
   return {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
+    alternateName: profile.alternateNames[0],
     jobTitle: profile.jobTitle,
     url: `${profile.siteUrl}/`,
     sameAs: [profile.links.linkedin, profile.links.github].filter(Boolean),
     knowsAbout: [...profile.knowsAbout],
+  };
+}
+
+/** NAME-AC-02: the site itself, so a search engine can show and match its name. Only on `/`. */
+export function webSiteJsonLd(profile: Profile) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: profile.name,
+    alternateName: [...profile.alternateNames],
+    url: `${profile.siteUrl}/`,
+  };
+}
+
+/** NAME-AC-03: `/` is the page about the owner. */
+export function profilePageJsonLd(profile: Profile) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${profile.siteUrl}/`,
+    mainEntity: person(profile),
   };
 }
 

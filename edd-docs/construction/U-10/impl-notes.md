@@ -1,12 +1,12 @@
 # U-10 Privacy notice: implementation notes (EDD 2.2)
 
 - **Commits:**
-  - `707675a` tests (red);
-  - `1612fe2` implementation;
-  - `922c2d2` the `src/terminal/page.tsx` edit declared in `rename-exceptions.json` (PLAT-AC-10);
-  - `7aeba24` review fixes.
+  - `f954ee1` tests (red);
+  - `9bc1b2d` implementation;
+  - `9b16562` the `src/terminal/page.tsx` edit declared in `rename-exceptions.json` (PLAT-AC-10);
+  - `0c5111f` review fixes.
 
-  Base `692faaf`. Done by the orchestrator in the main session. `edd-reviewer` ran in the background (`review.md`).
+  Base `b89f874`. Done by the orchestrator in the main session. `edd-reviewer` ran in the background (`review.md`).
 
 ## What was built
 - `src/content/privacy.ts` is the notice text, typed, with each line referencing F-xx or CMP-xx. It states what `compliance.md` §1 says:

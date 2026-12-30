@@ -53,7 +53,7 @@ for (const [name, text, pattern] of [
   ['mailto: link', 'href="mailto:x"', 'mailto'],
   ['tel: link', 'href="tel:+447000000000"', 'tel'],
   ['wa.me link', '"https://wa.me/1"', 'wa.me'],
-  ['UK phone number', '"Phone: +44 7000 000000"', 'phone'],
+  ['UK phone number', '"Phone: +44 7700 900123"', 'phone'],
 ]) {
   test(`CONT-AC-14 pii-scan fails on a ${name} in a served JS chunk`, () => {
     const dir = build({ '.next/static/chunks/app/page.js': `var x=${JSON.stringify(text)};` });

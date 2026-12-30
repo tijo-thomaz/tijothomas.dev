@@ -4,14 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { paths } from '../paths.mjs';
+import { beforeHash, byText, trimSlash } from './text.mjs';
 
 export const CODE_EXT = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'];
 export const IGNORED_DIRS = new Set(['node_modules', '.next', '.git', '.claude', 'coverage', 'edd-docs', 'docs', 'public', 'specs']);
 // Every directory that may hold app code (from scripts/paths.mjs; U-03 switches it to src/).
 export const SOURCE_DIRS = paths.srcRoots;
-const ENTRY_ROOTS = paths.entries.map((e) => `${e.replace(/\/+$/, '')}/`);
+const ENTRY_ROOTS = paths.entries.map((e) => `${trimSlash(e)}/`);
 // Next.js special files that the framework loads by convention.
-const NEXT_ENTRY = /^(page|layout|route|not-found|error|global-error|loading|template|default|opengraph-image|twitter-image|icon|apple-icon|sitemap|robots|manifest)\.(ts|tsx|js|jsx|mjs)$/;
+const NEXT_ENTRY = /^(page|layout|route|not-found|error|global-error|global-not-found|loading|template|default|opengraph-image|twitter-image|icon|apple-icon|sitemap|robots|manifest)\.(ts|tsx|js|jsx|mjs)$/;
 // True for a Next.js route convention file (page, layout, route, ...), by basename.
 export const isRouteFile = (f) => NEXT_ENTRY.test(path.basename(f));
 const ROOT_ENTRY = /^(middleware|proxy|instrumentation)\.(ts|js)$/;
@@ -79,7 +80,7 @@ export function resolveLocal(root, fromFile, spec) {
 }
 
 // True when a repo-relative POSIX path lies under one of the given root folders.
-export const inRoots = (f, roots) => roots.some((r) => f === r || f.startsWith(`${r.replace(/\/+$/, '')}/`));
+export const inRoots = (f, roots) => roots.some((r) => f === r || f.startsWith(`${trimSlash(r)}/`));
 
 export function entryPoints(root, files, excludeEntries = []) {
   return files.filter((f) => {
@@ -106,7 +107,7 @@ export function buildGraph(root, { excludeEntries = [] } = {}) {
       if (typeof r === 'string' && !reachable.has(r)) stack.push(r);
     }
   }
-  const unreachable = modules.filter((m) => !reachable.has(m) && !excludeEntries.includes(m)).sort();
+  const unreachable = modules.filter((m) => !reachable.has(m) && !excludeEntries.includes(m)).sort(byText);
   return { files, modules, entries, reachable, unreachable };
 }
 
@@ -116,5 +117,5 @@ export function readListedPaths(file) {
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   const start = lines.findIndex((l) => l.startsWith('UNREACHABLE'));
   const body = start >= 0 ? lines.slice(start + 1) : lines;
-  return body.map((l) => l.replace(/#.*$/, '').trim()).filter((l) => /^[\w.@()[\]-]+\/[\w./@()[\]-]+$/.test(l));
+  return body.map((l) => beforeHash(l)).filter((l) => /^[\w.@()[\]-]+\/[\w./@()[\]-]+$/.test(l));
 }

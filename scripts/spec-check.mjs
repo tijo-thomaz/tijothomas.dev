@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { stripComments } from './lib/repo-graph.mjs';
+import { beforeHash } from './lib/text.mjs';
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.includes('--root') ? args[args.indexOf('--root') + 1] : process.cwd());
@@ -79,7 +80,7 @@ function readCitations() {
 function readPending() {
   const file = path.join(root, PENDING);
   if (!fs.existsSync(file)) return [];
-  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/#.*$/, '').trim()).filter(Boolean);
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => beforeHash(l)).filter(Boolean);
 }
 
 const specs = readSpecs();

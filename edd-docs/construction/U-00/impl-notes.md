@@ -5,11 +5,11 @@
 ## Commits
 | # | Hash | Message |
 |---|------|---------|
-| 1 | `202a7b7` | chore(U-00): delete unreachable and /v2-only modules |
-| 2 | `bf319d4` | chore(U-00): remove storybook |
-| 3 | `e0d2e45` | test(U-00): vitest alias, include globs and single-run test script |
-| 4 | `cda8ec6` | test(U-00): rewrite Icon and Text tests against the real components |
-| 5 | `c828883` | chore(U-00): drop unused dependencies |
+| 1 | `0108861` | chore(U-00): delete unreachable and /v2-only modules |
+| 2 | `ef10683` | chore(U-00): remove storybook |
+| 3 | `1659ea3` | test(U-00): vitest alias, include globs and single-run test script |
+| 4 | `fb3f8ff` | test(U-00): rewrite Icon and Text tests against the real components |
+| 5 | `ba7cee6` | chore(U-00): drop unused dependencies |
 
 ## What changed
 - `unreachable.txt` was written with `node scripts/check-unreachable.mjs --exclude-entry app/v2/page.tsx --list` **before** any deletion: 82 modules (58 audited + 24 `/v2`-only). The keep-list is empty (R7: no string or `next/dynamic` loads remain).
@@ -98,19 +98,19 @@ exit 0            # no /v2 route
 
 | Finding | Severity | Fix | Commit |
 |---------|----------|-----|--------|
-| 1 Tailwind content globs | blocker | Added temporary `./features/**`, `./widgets/**`, `./shared/**/*.{ts,tsx}` to `tailwind.config.js` `content` (comment: remove in U-03) | `5a83433` |
-| 2 Smoke of `/` | major | Done in scratchpad worktrees (base `89369a6` and HEAD), screenshots kept locally (not committed); results, pixel diff and scripts in `smoke/` | `docs` commit (this file) |
-| 3/4 Vacuous checks | minor | `check-unreachable` fails on 0 entries/modules/listed paths (also with `--list`); stories test walks the whole repo; `check-vitest-config` parses `test.include` | `6e0c981` |
+| 1 Tailwind content globs | blocker | Added temporary `./features/**`, `./widgets/**`, `./shared/**/*.{ts,tsx}` to `tailwind.config.js` `content` (comment: remove in U-03) | `a9d3d42` |
+| 2 Smoke of `/` | major | Done in scratchpad worktrees (base `214dac5` and HEAD), screenshots kept locally (not committed); results, pixel diff and scripts in `smoke/` | `docs` commit (this file) |
+| 3/4 Vacuous checks | minor | `check-unreachable` fails on 0 entries/modules/listed paths (also with `--list`); stories test walks the whole repo; `check-vitest-config` parses `test.include` | `d052797` |
 | 6 VersionSelector `/v2` | minor | Logged below as a known regression; code not changed | `docs` commit |
-| 7 Vacuous Text cases | nit | The responsive case now asserts the tailwind-merge override; the data-attribute case was removed (Text 25 tests, suite 78) | `aaae37a` |
+| 7 Vacuous Text cases | nit | The responsive case now asserts the tailwind-merge override; the data-attribute case was removed (Text 25 tests, suite 78) | `69cfa1e` |
 | 5 `@vitest/browser`/`playwright` in lockfile | nit | Left as is. They are optional peers of `vitest`/`@vitest/coverage-v8`, not declared; the U-02 reinstall revisits them | none |
 
 ### Finding 1: CSS class diff (proof)
-Method: `tailwindcss -c tailwind.config.js -i app/globals.css` built in a scratchpad worktree at base `89369a6` and at HEAD. Class selectors were extracted from both outputs. A removed class counts as "used" when it appears as a whole token in a non-test `.ts`/`.tsx` file under `app, components, features, widgets, shared, lib` at HEAD (all 92 modules are reachable). Script: `smoke/cssdiff.mjs`, output: `smoke/cssdiff.txt`.
+Method: `tailwindcss -c tailwind.config.js -i app/globals.css` built in a scratchpad worktree at base `214dac5` and at HEAD. Class selectors were extracted from both outputs. A removed class counts as "used" when it appears as a whole token in a non-test `.ts`/`.tsx` file under `app, components, features, widgets, shared, lib` at HEAD (all 92 modules are reachable). Script: `smoke/cssdiff.mjs`, output: `smoke/cssdiff.txt`.
 
 ```
-before fix (202a7b7..e0d2e45 config): base 779 HEAD 245 | removed 534, removed-but-used-by-reachable 422 | added 0
-after fix  (aaae37a):                 base 779 HEAD 724 | removed 105, removed-but-used-by-reachable 0   | added 50
+before fix (0108861..1659ea3 config): base 779 HEAD 245 | removed 534, removed-but-used-by-reachable 422 | added 0
+after fix  (69cfa1e):                 base 779 HEAD 724 | removed 105, removed-but-used-by-reachable 0   | added 50
 MISSING-USED: (none)
 ```
 The reviewer counted 757/413 with a different selector parser. Both counts agree that the result is **0 after the fix**. The 105 removed classes are used only by the deleted modules.
@@ -120,7 +120,7 @@ The reviewer counted 757/413 with a different selector parser. Both counts agree
 Most come from `shared/ui/atoms/{Text,Icon}` cva variants and `shared/ui/molecules/Badge`. None changed a pixel in the smoke states below: the default flows on `/` do not render them, so a change could only show in states the smoke does not open (e.g. gradient text, disabled buttons).
 
 ### Finding 2: smoke of `/`
-- **Setup:** two detached worktrees under the session scratchpad (base `89369a6` and HEAD `aaae37a`), each with `npm ci`, `next build` and `next start` (base on :3000, HEAD on :3001), env `NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x`. The owner's dev server on :3100 was not touched. Only the two started PIDs were stopped afterwards.
+- **Setup:** two detached worktrees under the session scratchpad (base `214dac5` and HEAD `69cfa1e`), each with `npm ci`, `next build` and `next start` (base on :3000, HEAD on :3001), env `NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x`. The owner's dev server on :3100 was not touched. Only the two started PIDs were stopped afterwards.
 - **curl:** base `/` 200; HEAD `/` 200, `/v2` 404 (expected until U-03), `/api/chat` 200.
 - **Browser:** headless Chromium 1187 via Playwright 1.55 from the base worktree (`smoke/smoke.cjs`), `reducedMotion: 'reduce'`, viewports 1280×800 and 360×740. Steps: load, type `help` + Enter, open the theme menu and choose the 2nd theme, click the visible chat trigger. Results are in `smoke/smoke-results.json`:
 

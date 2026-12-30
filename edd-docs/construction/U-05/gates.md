@@ -1,7 +1,7 @@
 # U-05 Content layer and flag parser: gate record
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `636522e` · **Unit base:** `0d75cb8` (`base.txt`)
-- **Run:** `npm run gates -- --unit U-05` in a detached scratchpad worktree at `636522e` (`npm ci`, no Supabase env, no `.env*` file).
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `f4fd2a7` · **Unit base:** `a16fb8b` (`base.txt`)
+- **Run:** `npm run gates -- --unit U-05` in a detached scratchpad worktree at `f4fd2a7` (`npm ci`, no Supabase env, no `.env*` file).
 - **Runner exit 0. All 19 enforced gates pass on the first run.**
 
 | Gate | Enforce | Status | Result (trimmed) |
@@ -12,7 +12,7 @@
 | CG2_lint | yes | **PASS** | 0 errors; 94 warnings, all in legacy-terminal (ceiling 109) |
 | CG3_types | yes | **PASS** | `tsc --noEmit` 0. Includes the `@ts-expect-error` content guards |
 | CG4_tests | yes | **PASS** | vitest 260/260 ×3; node 189/189 |
-| CG5_coverage | yes | **PASS** | Diff vs `0d75cb8`: lines 268/270 (99.3 %), branches 2/2 |
+| CG5_coverage | yes | **PASS** | Diff vs `a16fb8b`: lines 268/270 (99.3 %), branches 2/2 |
 | CG7_complexity | yes | **PASS** | 0 error-level |
 | CG9_import_graph | yes | **PASS** | PLAT-AC-09: `src/content` has type-only imports. PLAT-AC-11/12: 0 unreachable; 4 keep-listed modules, each with a reason, until U-07 |
 | renames | yes | **PASS** | PLAT-AC-10 |

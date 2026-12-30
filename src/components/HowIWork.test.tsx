@@ -16,7 +16,7 @@ describe('HowIWork', () => {
     const items = within(list).getAllByRole('listitem');
     expect(items).toHaveLength(5);
     expect(items.map((li) => within(li).getByRole('heading', { level: 3 }).textContent)).toEqual(
-      profile.howIWork.map((s) => s.title),
+      profile.howIWork.map((s, i) => `${i + 1}. ${s.title}`),
     );
     items.forEach((li, i) => expect(li.textContent).toContain(profile.howIWork[i].text));
   });

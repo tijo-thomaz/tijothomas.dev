@@ -2,16 +2,19 @@
 // Compile-time guards use @ts-expect-error: `tsc --noEmit` (CG3) fails if a guard stops erroring.
 import { describe, expect, it } from 'vitest';
 
+import { sluiceCaseStudy } from './case-studies/sluice';
 import { experience } from './experience';
 import { posts } from './posts';
 import { profile } from './profile';
+import { showcase } from './showcase';
 import type { ExperienceEntry, Post, Profile, WorkItem } from './types';
 import { work } from './work';
 
 const WORK_STATUSES = ['live', 'in-progress', 'planned'] as const;
 const POST_STATUSES = ['published', 'coming-soon', 'planned'] as const;
 const YEAR_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
-const modules = { profile, experience, work, posts };
+// The case studies are content too: the CONT-AC-13 link and scheme rules cover them (U-15 review #5).
+const modules = { profile, experience, work, posts, showcase, sluiceCaseStudy };
 
 type Leaf = { path: string; key: string; value: unknown };
 const leaves = (node: unknown, path = '', key = ''): Leaf[] => {
@@ -49,9 +52,9 @@ describe('content shape', () => {
     expect(experience.slice(1).every((e) => e.end !== null)).toBe(true);
   });
 
-  it('CONT-AC-11 every experience entry is a job or a gap, and jobs have a company, title and monogram', () => {
+  it('CONT-AC-11 every experience entry is a job or a gap, and jobs have a company and a title', () => {
     const problems = experience.filter((e) =>
-      e.kind === 'job' ? !(e.company && e.title && e.monogram) : e.kind !== 'gap' || !e.label,
+      e.kind === 'job' ? !(e.company && e.title) : e.kind !== 'gap' || !e.label,
     );
     expect(problems.map((e) => e.id)).toEqual([]);
   });

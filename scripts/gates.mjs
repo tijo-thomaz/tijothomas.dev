@@ -19,6 +19,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cliOptions, EXIT_BLOCKED, writeJson } from './lib/gate-utils.mjs';
+import { toolPath } from './lib/tool-path.mjs';
 
 const opts = cliOptions();
 const root = path.resolve(opts.get('--root', process.cwd()));
@@ -36,7 +37,8 @@ function unquote(raw) {
   const v = raw.trim();
   if (v.startsWith('"') && v.endsWith('"')) return JSON.parse(v);
   if (v.startsWith("'") && v.endsWith("'")) return v.slice(1, -1).replace(/''/g, "'");
-  return v.replace(/\s+#.*$/, '');
+  const comment = v.search(/\s#/);
+  return comment < 0 ? v : v.slice(0, comment).trimEnd();
 }
 
 // One `key: value` pair per field, from a block chunk (one key per line) or a flow chunk ({ … }).
@@ -44,8 +46,8 @@ function parseEntry(chunk) {
   const flow = chunk.trim().startsWith('{');
   const body = flow ? chunk.trim().slice(1, chunk.trim().lastIndexOf('}')) : chunk;
   const re = flow
-    ? /(\w+)\s*:\s*("(?:\\.|[^"\\])*"|'[^']*'|[^,}]+)/g
-    : /^\s*(\w+)\s*:\s*(.*)$/gm;
+    ? /\b(\w+)\s*:\s*("(?:\\.|[^"\\])*"|'[^']*'|[^\s,}"'][^,}]*)/g
+    : /^[ \t]*(\w+)[ \t]*:(.*)$/gm;
   const entry = {};
   for (const m of body.matchAll(re)) entry[m[1]] = unquote(m[2]);
   return entry;
@@ -65,7 +67,7 @@ function readGates(text) {
 }
 
 const isCommit = (ref) => Boolean(ref)
-  && spawnSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: root }).status === 0;
+  && spawnSync(toolPath('git'), ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: root }).status === 0;
 const describe = (v) => (v === undefined ? 'nothing' : JSON.stringify(v));
 
 function validate(gates) {

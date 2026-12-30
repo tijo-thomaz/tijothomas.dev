@@ -1,6 +1,6 @@
 # U-02 Next 16.4.6 + React 19 upgrade: implementation notes (EDD stage 2.2)
 
-- **Commits:** `7881c26` (upgrade, lazy client, build-no-env), `c127470` (next-env.d.ts), `22b65a0` (docs), `d2bb768` (helper client-path tests). Base `b22401b`.
+- **Commits:** `c34bbd6` (upgrade, lazy client, build-no-env), `fbda380` (next-env.d.ts), `afdccdc` (docs), `071b9c5` (helper client-path tests). Base `d46b75b`.
 - **Who:** the stage 2.2 developer agent was stopped by the owner partway through, after it had made the dependency bump (uncommitted). The orchestrator finished the unit in the main session, so the owner could see live changes.
 
 ## What changed
@@ -25,7 +25,7 @@
    - Recommendation: accept, because it is the font the terminal always declared. The alternative is to drop `JetBrains Mono` from the stack to keep Consolas, which would be a new design decision.
 2. **`next-env.d.ts` flips between build and dev.** `next build` writes `./.next/types/…` and `next dev` writes `./.next/dev/types/…`. The build version is committed, so CG1 leaves the tree clean. Running `next dev` dirties the file; do not commit that change. `type-check` stays exactly `tsc --noEmit` (test contract), so CG3 relies on CG1 running first, which matches the gate order.
 3. **Residual moderate advisories** (7, dev-only, vitest chain). The only fix is vitest 5, which conflicts with the RQ-08 pin (3.2.x). Proposal: a separate dev-tool unit, or U-11 hardening, upgrades vitest; not done here.
-4. **Pixel and CSS diff base:** `b22401b` was built on Next 14 with placeholder Supabase env, because Next 14 cannot build without it (F-07, the bug this unit fixes).
+4. **Pixel and CSS diff base:** `d46b75b` was built on Next 14 with placeholder Supabase env, because Next 14 cannot build without it (F-07, the bug this unit fixes).
 
 ## Verification run by the orchestrator (main checkout, no build)
 - `npm audit --audit-level=high`: exit 0. `npx tsc --noEmit`: 0. `npx oxlint`: 0 errors.

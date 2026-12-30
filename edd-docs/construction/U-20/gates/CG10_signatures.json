@@ -1,0 +1,15 @@
+{
+  "id": "CG10_signatures",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/audit-signatures.mjs -- npm audit signatures",
+  "evidence": "PLAT-AC-25 registry signatures and attestations verify",
+  "base": "3ac75b2",
+  "startedAt": "2026-12-30T20:38:10.475Z",
+  "durationMs": 9162,
+  "outputTail": [
+    "PASS PLAT-AC-25 npm audit signatures exits 0"
+  ],
+  "log": "edd-docs/construction/U-20/gates/CG10_signatures.log"
+}

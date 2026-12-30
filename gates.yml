@@ -27,7 +27,7 @@ gates:
   - id: use_client
     cmd: node scripts/check-use-client.mjs
     enforce: true
-    evidence: HOME-AC-03 no "use client" module in the site layers or their imports; / is static in the build (runs after CG1_build)
+    evidence: HOME-AC-03 no "use client" module in the site layers except scripts/client-islands.json, none of them outside / (PROJ-AC-14); / is static in the build (runs after CG1_build)
     timeout: 120
   - id: CG10_sourcemaps
     cmd: node scripts/check-sourcemaps.mjs
@@ -42,7 +42,7 @@ gates:
   - id: CG2_lint
     cmd: npm run lint && node scripts/lint-report.mjs --out {evidence}
     enforce: true
-    evidence: PLAT-AC-14 Oxlint exit 0, wall time <= 5 s, 0 warnings outside legacy-terminal, ceiling held (lint.json)
+    evidence: PLAT-AC-14 Oxlint exit 0, wall time <= 5 s, 0 warnings (lint.json)
   - id: CG3_types
     cmd: npm run type-check
     enforce: true
@@ -113,3 +113,47 @@ gates:
     enforce: true
     evidence: SEO-AC-09 server HTML of / holds every string rendered from src/content (SHOW_PLANNED respected); enforced from U-07
     timeout: 120
+  - id: third_party
+    cmd: node scripts/check-third-party.mjs --out {evidence}
+    enforce: true
+    evidence: PROJ-AC-14 /projects, /work/sluice and /play/sluice answer 200 and their server HTML loads no script from another host (next start). Static and use-client halves in use_client; runtime script requests in e2e/projects.spec.ts; from U-16
+    timeout: 120
+  - id: lighthouse_projects
+    cmd: node scripts/lighthouse.mjs --path /projects --runs 3 --out {evidence}/lighthouse --name lighthouse-projects
+    enforce: true
+    evidence: PROJ-AC-15 mobile median of 3 on /projects (next start); same budgets as SEO-AC-10; from U-16
+    timeout: 900
+  - id: lighthouse_case_study
+    cmd: node scripts/lighthouse.mjs --path /work/sluice --runs 3 --out {evidence}/lighthouse --name lighthouse-work-sluice
+    enforce: true
+    evidence: PROJ-AC-15 mobile median of 3 on /work/sluice (next start); same budgets as SEO-AC-10; from U-16
+    timeout: 900
+  - id: lighthouse_terminal
+    cmd: node scripts/lighthouse.mjs --path /terminal --only accessibility --runs 3 --out {evidence}/lighthouse --name lighthouse-terminal
+    enforce: true
+    evidence: RED-AC-35 mobile median of 3 on /terminal (next start); accessibility >= 95
+    timeout: 900
+  - id: spec_status
+    cmd: node scripts/spec-status.mjs --check
+    enforce: true
+    evidence: RED-AC-14 the requirement counts on the home page equal the output of the spec check
+  - id: media
+    cmd: node scripts/check-media.mjs
+    enforce: true
+    evidence: RED-AC-24 every video in public/media is 1280x720 and at most 8 MB. The frames were checked by eye; scripts/media-review.json records it with the hash of each file
+    timeout: 60
+  - id: CG15_cqbp
+    cmd: npm run cqbp -- --out {evidence}/sonar.json
+    enforce: true
+    evidence: RED-AC-34 SonarQube on this computer reports 0 bugs, vulnerabilities, code smells and hotspots (needs the local server and SONAR_TOKEN; without them the gate is blocked)
+    timeout: 900
+  - id: CG16_seo
+    cmd: node scripts/seo-local.mjs
+    enforce: true
+    evidence: NAME-AC-08 npm run seo:check against next start prints 0 FAIL
+    timeout: 120
+  - id: e2e
+    cmd: npm run test:e2e -- --reporter=list
+    enforce: true
+    evidence: RED-AC-37 every browser test passes in Chromium, and the carousel, timeline and terminal tests in Firefox and WebKit
+    timeout: 900

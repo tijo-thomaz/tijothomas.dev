@@ -1,5 +1,5 @@
 // U-09 SEO-AC-02 (unit half) and C-18: the share image is 1200x630 PNG with the confirmed name and
-// headline in bold Space Grotesk from a committed font file. next/og is a build-time renderer, so here
+// headline in bold Familjen Grotesk from a committed font file. next/og is a build-time renderer, so here
 // ImageResponse is a double that records its input.
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReactElement } from 'react';
@@ -31,13 +31,13 @@ describe('opengraph-image', () => {
     expect(`${profile.name}${profile.headline}`).toMatch(/^[\x20-\x7E]+$/);
   });
 
-  it('SEO-AC-02 owner choice b: bold Space Grotesk is loaded from the committed WOFF file (no network)', async () => {
+  it('SEO-AC-02 owner choice b: bold Familjen Grotesk is loaded from the committed WOFF file (no network)', async () => {
     const res = (await OpengraphImage()) as unknown as Res;
     expect(res.init.width).toBe(1200);
     expect(res.init.height).toBe(630);
     expect(res.init.fonts).toHaveLength(1);
     const [font] = res.init.fonts;
-    expect(font).toMatchObject({ name: 'Space Grotesk', weight: 700 });
+    expect(font).toMatchObject({ name: 'Familjen Grotesk', weight: 700 });
     expect(font.data.subarray(0, 4).toString('ascii')).toBe('wOFF');
   });
 

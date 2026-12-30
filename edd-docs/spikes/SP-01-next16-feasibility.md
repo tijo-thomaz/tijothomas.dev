@@ -2,7 +2,7 @@
 
 - **Status:** Done (2026-11-23). Time box about 45 min, about 35 tool calls.
 - **Feeds:** U-02 (Next 16.4.6 + React 19 upgrade), audit F-02 and F-07, PLAT-AC-01, PLAT-AC-03, PLAT-AC-04, PLAT-AC-07
-- **Prototype:** a throwaway, uncommitted isolated git worktree detached at `redesign-home@89369a6`. Product code is identical to `241ad16`; only docs differ. **Nothing was merged or committed.** Spike edits in the worktree are throwaway and are never to be merged.
+- **Prototype:** a throwaway, uncommitted isolated git worktree detached at `redesign-home@214dac5`. Product code is identical to `e573031`; only docs differ. **Nothing was merged or committed.** Spike edits in the worktree are throwaway and are never to be merged.
 
 ## Question (falsifiable)
 Can `redesign-home` move from `next@14.2.30` / `react@18.3.1` to `next@16.4.6` + `react`/`react-dom@19` (with matching `@types/react*`) under these conditions?

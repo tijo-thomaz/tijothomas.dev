@@ -1,0 +1,15 @@
+{
+  "id": "CG10_sourcemaps",
+  "enforce": true,
+  "status": "pass",
+  "exitCode": 0,
+  "cmd": "node scripts/check-sourcemaps.mjs",
+  "evidence": "PLAT-AC-26 no *.map file under .next/static (runs after CG1_build)",
+  "base": "0f49abe",
+  "startedAt": "2026-11-26T10:04:13.233Z",
+  "durationMs": 93,
+  "outputTail": [
+    "PASS PLAT-AC-26 .next/static has 0 source map files (30 files)"
+  ],
+  "log": "edd-docs/construction/U-16/gates/CG10_sourcemaps.log"
+}

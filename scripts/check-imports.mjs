@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cliOptions } from './lib/gate-utils.mjs';
 import { isCode, isRouteFile, isStory, isTest, resolveLocal, stripComments, walk } from './lib/repo-graph.mjs';
+import { byText } from './lib/text.mjs';
 import { paths } from './paths.mjs';
 
 const root = path.resolve(cliOptions().get('--root', process.cwd()));
@@ -19,12 +20,19 @@ const under = (f, dir) => f === dir || f.startsWith(`${dir}/`);
 const layerOf = (f) => Object.values(L).filter((dir) => under(f, dir)).sort((a, b) => b.length - a.length)[0] ?? null;
 
 // { spec, typeOnly } for every import-like statement in a module.
-const EDGE_RE = /\b(import|export)\s+(type\s+)?[^'"`;]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)|\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+const EDGE_RE = /\b(from|import)\s*['"]([^'"]+)['"]|\b(?:import|require)\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+const CLAUSE_RE = /\b(?:import|export)\s+(type\s)?/;
 function edgesOf(src) {
-  return [...stripComments(src).matchAll(EDGE_RE)].map((m) => ({
-    spec: m[3] || m[4] || m[5] || m[6],
-    typeOnly: Boolean(m[2]),
-  }));
+  const code = stripComments(src);
+  const edges = [];
+  let end = 0;
+  for (const m of code.matchAll(EDGE_RE)) {
+    // The clause is the text since the last quote or semicolon: `import type { A }` before `from 'x'`.
+    const clause = code.slice(end, m.index).split(/['"`;]/).at(-1).match(CLAUSE_RE);
+    end = m.index + m[0].length;
+    if (m[1] !== 'from' || clause) edges.push({ spec: m[2] || m[3], typeOnly: Boolean(clause?.[1]) && m[1] === 'from' });
+  }
+  return edges;
 }
 
 const inSrc = (f) => paths.srcRoots.some((r) => under(f, r));
@@ -73,7 +81,7 @@ function cycles() {
     let w;
     do { w = stack.pop(); onStack.delete(w); scc.push(w); } while (w !== v);
     const selfLoop = localEdges(v).some((e) => e.to === v);
-    if (scc.length > 1 || selfLoop) found.push(scc.sort());
+    if (scc.length > 1 || selfLoop) found.push(scc.sort(byText));
   };
   for (const m of modules) if (!index.has(m)) visit(m);
   return found.map((scc) => `cycle: ${scc.join(' -> ')} -> ${scc[0]}`);

@@ -1,6 +1,6 @@
 # U-07 Home lists: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `8705b16` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-07-home-lists.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `6140423` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-07-home-lists.md`
 - **ACs (13):** HOME-AC-02, 06, 09, 13, 14, 15, 16 · CONT-AC-01, 02, 03, 04, 06 · SEO-AC-09. All are removed from `specs/pending.txt` (41 → 28).
 - **Written by:** the orchestrator in the main session. edd-reviewer runs in the background before PG5.
 

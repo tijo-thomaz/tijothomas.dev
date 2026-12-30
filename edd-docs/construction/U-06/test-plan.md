@@ -1,6 +1,6 @@
 # U-06 Home shell: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `813ab51` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-06-home-shell.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `186a3a0` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-06-home-shell.md`
 - **ACs (10):** HOME-AC-01, 03, 11, 12, 17, 18, 26 · CONT-AC-07, 08, 12. All 10 are removed from `specs/pending.txt` (51 → 41).
 - **Written by:** the orchestrator in the main session.
 - **Deviation:** the page test stays at `src/app/(site)/page.test.tsx` (next to the page) instead of `src/components/page.test.tsx`, because components must not import from `src/app/`.

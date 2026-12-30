@@ -1,11 +1,11 @@
 # U-07 Home lists: implementation notes (EDD 2.2)
 
 - **Commits:**
-  - `32eccb6`: tests (red).
-  - `48ac777`: implementation.
-  - `71fef6a`: review fixes.
-  - `9dc2603` and `2f2507d`: build-race fix and its test.
-- **Base:** `8705b16`. Done by the orchestrator in the main session; the edd-reviewer ran in the background.
+  - `2f0405a`: tests (red).
+  - `e79b2b9`: implementation.
+  - `d7d433b`: review fixes.
+  - `299a0d9` and `8bf30bf`: build-race fix and its test.
+- **Base:** `6140423`. Done by the orchestrator in the main session; the edd-reviewer ran in the background.
 
 ## What was built
 - **Server components:**
@@ -30,7 +30,7 @@
 - **Keep list:** emptied. The U-05 modules are reachable from `/`, and the staleness check would have failed them.
 
 ## Review (`review.md`): approve-with-minors (0 blocker, 0 major)
-- **Fixed in `71fef6a`:**
+- **Fixed in `d7d433b`:**
   - #1: view-source substring matching. Now whole text nodes, with a unit test showing a dropped `h3` is caught.
   - #2: formatted strings are now expected.
   - #3: the flag logic is imported, not copied, and a planned-leak check was added.

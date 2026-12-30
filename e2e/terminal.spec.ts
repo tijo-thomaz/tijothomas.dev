@@ -74,7 +74,7 @@ test('RED-AC-27 the 4 themes have the original colours and Dark is the default',
       const of = (selector: string) => getComputedStyle(document.querySelector(selector) as Element);
       return [of('body').backgroundColor, of('body').color, of('.command-name').color, of('.window').borderTopColor];
     });
-  // Background, text, accent and border from src/terminal/globals.css before the redesign (commit 3ac75b2).
+  // Background, text, accent and border from src/terminal/globals.css before the redesign (commit 07a0803).
   const expected = {
     Dark: ['rgb(15, 15, 15)', 'rgb(224, 224, 224)', 'rgb(74, 158, 255)', 'rgb(51, 51, 51)'],
     Terminal: ['rgb(0, 0, 0)', 'rgb(129, 248, 129)', 'rgb(171, 255, 171)', 'rgb(110, 253, 110)'],

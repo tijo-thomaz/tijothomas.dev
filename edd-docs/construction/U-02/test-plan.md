@@ -1,6 +1,6 @@
 # U-02 Next 16.4.6 + React 19 upgrade: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` (HEAD `6d81d3a`) · **Base:** `b22401b` (`base.txt`; the audit row "PG5 U-03 approved" says the same) · **Unit:** `edd-docs/inception/units/U-02-next16-upgrade.md` · **Spike:** `edd-docs/spikes/SP-01-next16-feasibility.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` (HEAD `d25c277`) · **Base:** `d46b75b` (`base.txt`; the audit row "PG5 U-03 approved" says the same) · **Unit:** `edd-docs/inception/units/U-02-next16-upgrade.md` · **Spike:** `edd-docs/spikes/SP-01-next16-feasibility.md`
 - **ACs (6):** PLAT-AC-01, 02, 03, 04, 07 · TERM-AC-06. All six are now removed from `specs/pending.txt` (69 → 63); `spec:check` PASS (cited 29, pending 63).
 - **Re-verified under React 19 (DoD robustness):** TERM-AC-01, 02, 04, 05, plus the U-03 smoke, pixel diff and CSS diff.
 - **Levels:** `node:test` in `scripts/` (manifest, lockfile, installed tree, config, gate wiring, build-no-env script on temp fixtures) · Vitest colocated under `src/` (lazy client, API route) · Playwright `e2e/` against `next build && next start`, plus one spec against `next dev` for React dev warnings.

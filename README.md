@@ -158,7 +158,7 @@ npm run dev            # next dev
 
 ```bash
 npm run gates -- --unit U-01                  # all gates; base from edd-docs/construction/U-01/base.txt
-npm run gates -- --unit U-01 --base 35521e2 --only CG2_lint,spec
+npm run gates -- --unit U-01 --base 1e81ad6 --only CG2_lint,spec
 ```
 
 - Each unit records its start commit in `edd-docs/construction/<unit>/base.txt` (or pass `--base`).

@@ -1,15 +1,15 @@
 # U-09 SEO (with the MWG pass, the #top fix and F-35): review (EDD stage 2.3)
 
-- **Date:** 2026-11-25 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `152b495..c231ae9` (7 commits, 35 files, +792/-54). Line numbers below are at `c231ae9`.
-- **Precondition NOT met:** `edd-docs/construction/U-09/gates.md` does not exist. The in-flight gate run in the worktree `%TEMP%\tijo-wt-u09` (at `c231ae9`) is **red**:
+- **Date:** 2026-11-25 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `2a3bc59..99ef0e9` (7 commits, 35 files, +792/-54). Line numbers below are at `99ef0e9`.
+- **Precondition NOT met:** `edd-docs/construction/U-09/gates.md` does not exist. The in-flight gate run in the worktree `%TEMP%\tijo-wt-u09` (at `99ef0e9`) is **red**:
   - **CG5_coverage FAIL:** diff branches are 66.7 % (22/33), below the 70 % floor.
   - **e2e: 2 failures in `seo.spec.ts`,** both from that worktree's `test-results/.last-run.json`.
   - **Everything else passes.** The other 22 gates PASS, including lighthouse: median perf 99, a11y 100, BP 96, SEO 100, CLS 0, LCP 917 ms, TBT 122 ms.
   - **How I used it:** I read that run's artefacts and its `.next` build output (read only; I built and ran nothing) as evidence for the findings below.
-- **Moving tree:** during the review, commit `4eb03c8` (F-35 content) and uncommitted edits appeared in the main checkout. Neither is reviewed here. The edits are to `page.tsx`, `sitemap.ts`, `seo.spec.ts`, the tests and a new `src/lib/sitemap-urls.ts`. They appear to address #1, #2 and part of #3; see the Status column.
+- **Moving tree:** during the review, commit `b105ba9` (F-35 content) and uncommitted edits appeared in the main checkout. Neither is reviewed here. The edits are to `page.tsx`, `sitemap.ts`, `seo.spec.ts`, the tests and a new `src/lib/sitemap-urls.ts`. They appear to address #1, #2 and part of #3; see the Status column.
 - **Verdict: CHANGES REQUESTED.** 1 blocker, 2 major, 6 minor, 5 nit.
 
-## What I ran myself (main checkout at `c231ae9`, before the uncommitted edits appeared)
+## What I ran myself (main checkout at `99ef0e9`, before the uncommitted edits appeared)
 | Check | Result |
 |---|---|
 | `npx vitest run` | 37 files, 351/351 pass |
@@ -68,7 +68,7 @@
   - **`flex-wrap: balance`.** It follows `flex-wrap: wrap`, so engines without it keep `wrap`.
   - **Car at 5 s.** HOME-AC-20 is amended and the e2e test is updated (owner decision D1).
 
-## AC status (at `c231ae9`)
+## AC status (at `99ef0e9`)
 | AC | Status | Evidence |
 |---|---|---|
 | SEO-AC-01 | **Fail (rendered)** | The unit test passes on the config. The rendered canonical has no slash (#2), and `og:image` resolves to a 404 (#1). |

@@ -1,9 +1,9 @@
 # U-06 Home shell: review (EDD stage 2.3)
 
-- **Date:** 2026-11-24 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `813ab51..a773f38` (`git diff -- . ':!edd-docs'`, 30 files)
+- **Date:** 2026-11-24 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `186a3a0..57dc819` (`git diff -- . ':!edd-docs'`, 30 files)
 - **Precondition NOT met:** `edd-docs/construction/U-06/gates.md` does not exist, so no `npm run gates` record covers this unit. The owner asked for the review anyway, so the code review is below. Under EDD rules the unit cannot be approved until a green gate record exists (#1).
 
-## What I ran myself (main checkout at `a773f38`; no `next build`, `next dev` or Playwright, because the owner's dev server is on :3000)
+## What I ran myself (main checkout at `57dc819`; no `next build`, `next dev` or Playwright, because the owner's dev server is on :3000)
 | Check | Result |
 |-------|--------|
 | `npx vitest run` | 26 files, 283/283 pass |

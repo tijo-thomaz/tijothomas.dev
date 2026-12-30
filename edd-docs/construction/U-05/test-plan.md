@@ -1,6 +1,6 @@
 # U-05 Content layer and flag parser: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `0d75cb8` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-05-content-layer.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `a16fb8b` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-05-content-layer.md`
 - **ACs (5):** CONT-AC-05, 10, 11, 13, 15. All 5 are removed from `specs/pending.txt` (56 → 51).
 - **Written by:** the orchestrator in the main session (the owner asked for live work, not agents).
 - **Fixtures:** `edd-docs/questions/1.1-facts.md`, `1.1-facts-resolved.md` and `1.1-requirements.md` are read by `facts.test.ts` only. Product code never imports `edd-docs/`.

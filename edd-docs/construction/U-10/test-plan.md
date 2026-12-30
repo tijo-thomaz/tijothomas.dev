@@ -1,6 +1,6 @@
 # U-10 Privacy notice: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-25 · **Base:** `692faaf` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-10-privacy.md`
+- **Date:** 2026-11-25 · **Base:** `b89f874` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-10-privacy.md`
 - **ACs (3):** HOME-AC-27, HOME-AC-28, TERM-AC-12. All 3 are removed from `specs/pending.txt` (8 → 5; the 5 left belong to U-11).
 
 | AC | Test file | What the tests check | Level |

@@ -1,13 +1,13 @@
 # U-13 (project registry) and U-14 (/play multi-zone rewrites): review (EDD stage 2.3)
 
 - **Date:** 2026-11-26
-- **Range:** `71fcd1d..c1f198b` (commits `668ec43`, `ef0d957`, `40deb3e`, `8e70c6a`, `c1f198b`), branch `projects-platform`
+- **Range:** `f9af7da..37e70a4` (commits `1184db2`, `39519f8`, `76e8742`, `13f6a0e`, `37e70a4`), branch `projects-platform`
 - **Reviewer:** independent edd-reviewer (read only; no build, no server, no Playwright)
 - **Verdict:** **approve-with-minors** (0 blocker, 0 major, 7 minor, 6 nit)
 
 **Precondition:** neither `edd-docs/construction/U-13/` nor `U-14/` exists, so there is no `gates.md` and no unit file or test plan. As in U-11, this review goes ahead without the gate record. I re-ran the suites that need no build myself (below). Run `npm run gates -- --unit U-14` and the full e2e before PG5: `e2e/play.spec.ts` and the `/play/sluice` CSP e2e have **not been run** by me.
 
-## What I ran (at `c1f198b`, Node 24.14.0)
+## What I ran (at `37e70a4`, Node 24.14.0)
 | Check | Result |
 |-------|--------|
 | `npm run test:scripts` | 252/252 pass |

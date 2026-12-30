@@ -1,7 +1,7 @@
 # Modern Web Guidance pass 2: UI review for the refresh
 
 - **Date:** 2026-12-30 · **Requested by:** owner ("use the modern web guidance to review the ui and create spec for the updating of this portfolio")
-- **Scope:** the public site on branch `projects-platform` (`b42da8e`). The terminal is out of scope, as in pass 1 (`mwg-pass.md`).
+- **Scope:** the public site on branch `projects-platform` (`c0d5823`). The terminal is out of scope, as in pass 1 (`mwg-pass.md`).
 - **Output:** `specs/ui-refresh.md` (Approved 2026-12-30, 26 ACs; UI-AC-27 to 32 were added later the same day, see `upkeep-review.md`). No source code was changed.
 - **Not live yet:** `/projects` and `/work/sluice` return 404 on tijothomas.dev. Findings about them apply to this branch only.
 

@@ -1,10 +1,10 @@
 # U-07 Home lists: review (EDD stage 2.3)
 
-- **Date:** 2026-11-24 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `8705b16..48ac777` (37 files, +1218/-31)
+- **Date:** 2026-11-24 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `6140423..e79b2b9` (37 files, +1218/-31)
 - **Precondition NOT met:** `edd-docs/construction/U-07/gates.md` does not exist. The orchestrator said the gates run separately, so this is a code and security review only. Under EDD rules the unit cannot pass PG5 until a green gate record exists. That record must include CG1 build, `use_client` with the build (`/` static), CG10_pii_scan, CG5, the now-enforced `view-source` gate, and `e2e/home-nojs.spec.ts` against prod.
 - **Verdict: approve-with-minors**, on condition that the gate record comes back green. There are 0 blockers and 0 majors, plus 7 minors and 7 nits.
 
-## What I ran myself (main checkout at `48ac777`, clean tree; no `next build`, `next dev` or Playwright)
+## What I ran myself (main checkout at `e79b2b9`, clean tree; no `next build`, `next dev` or Playwright)
 | Check | Result |
 |-------|--------|
 | `npx vitest run` | 32 files, 315/315 pass |

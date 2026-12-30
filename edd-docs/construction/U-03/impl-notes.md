@@ -1,16 +1,16 @@
 # U-03 Restructure into `src/`: implementation notes (EDD stage 2.2)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `2535185` · **Tests:** `a488e02` · Next stays 14.2.30 (upgrade is U-02).
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `57cde2a` · **Tests:** `630e0de` · Next stays 14.2.30 (upgrade is U-02).
 
 ## Commits
 | # | Hash | What |
 |---|------|------|
-| A | `0e8b4e9` | `git mv` only: 96 renames, all R100 (`commit-a-renames.txt`). `moveCommit` in `scripts/rename-exceptions.json` |
-| B | `0a3642f` | `@/*` → `./src/*` (tsconfig, vitest); 39 import lines `@/x/` → `@/terminal/x/` in 19 files; Tailwind `content` and vitest `include`/`coverage.include` only under `src/` (temporary U-00 globs removed); `scripts/paths.mjs` → `src/` + `layers`; Oxlint legacy override exactly `src/terminal/**`; `repo-graph` resolves `@/` through tsconfig; `.gitkeep` in `src/components`, `src/content` |
-| C | `92b3cfd` | `(terminal)` and `(site)` root layouts, `/terminal` page (noindex, follow; canonical), hello-world `/`, `src/lib/site.ts`, `/api` entry re-exports |
-| D | `50870fb` | `AVAILABLE_VERSIONS` v1 → `/terminal`; `next.config.js` `redirects()` `/v2` → `/terminal` (308) |
-| E | `1566c9c` | `check-imports.mjs` (CG9), `check-renames.mjs` + `rename-exceptions.json` (new enforced `renames` gate), `css-diff.mjs`; README folder rules, CHANGELOG |
-| — | `992b6ba` | Tests for CG5: every moved terminal module loads; `/api` entries re-export the terminal handlers; `/terminal` renders the terminal app. `.gitignore` for U-03 smoke PNGs |
+| A | `d585097` | `git mv` only: 96 renames, all R100 (`commit-a-renames.txt`). `moveCommit` in `scripts/rename-exceptions.json` |
+| B | `fe979d2` | `@/*` → `./src/*` (tsconfig, vitest); 39 import lines `@/x/` → `@/terminal/x/` in 19 files; Tailwind `content` and vitest `include`/`coverage.include` only under `src/` (temporary U-00 globs removed); `scripts/paths.mjs` → `src/` + `layers`; Oxlint legacy override exactly `src/terminal/**`; `repo-graph` resolves `@/` through tsconfig; `.gitkeep` in `src/components`, `src/content` |
+| C | `2b36da5` | `(terminal)` and `(site)` root layouts, `/terminal` page (noindex, follow; canonical), hello-world `/`, `src/lib/site.ts`, `/api` entry re-exports |
+| D | `56b5a0a` | `AVAILABLE_VERSIONS` v1 → `/terminal`; `next.config.js` `redirects()` `/v2` → `/terminal` (308) |
+| E | `054ea60` | `check-imports.mjs` (CG9), `check-renames.mjs` + `rename-exceptions.json` (new enforced `renames` gate), `css-diff.mjs`; README folder rules, CHANGELOG |
+| — | `599f2b8` | Tests for CG5: every moved terminal module loads; `/api` entries re-export the terminal handlers; `/terminal` renders the terminal app. `.gitignore` for U-03 smoke PNGs |
 
 ## Deviations from the unit file (for review)
 1. **API handlers live in `src/terminal/api/`, not `src/app/api/`.** Commit A moved `app/api/{analytics,chat}/route.ts` to `src/terminal/api/…`; commit C adds 3-line `src/app/api/*/route.ts` files that `export { GET, POST }` from there. Reason: PLAT-AC-14 and `folders.test.mjs` require the legacy override to be **exactly** `src/terminal/**`, while the two handlers carry 5 legacy warnings (complexity, function length, depth). Listing them in the override (the brief's suggestion) fails PLAT-AC-14; refactoring them would change behaviour and break the ≥ 90 % rename rule. The build shows both as `ƒ` routes and `routes.test.ts` proves the exports are the same functions. `/api/chat` is deleted in U-04 either way.
@@ -25,11 +25,11 @@
 - `VersionDropdown` still maps `/v1` → `/`; that branch is now dead because the route is `/terminal`. Left untouched (scope: no terminal edits beyond the AC).
 
 ## CSS diff (R17), `css-diff.txt`
-Tailwind CLI (`-c tailwind.config.js`) in scratchpad worktrees: base `2535185` input `app/globals.css`; HEAD `1566c9c` inputs `src/terminal/globals.css` + `src/app/(site)/globals.css`, concatenated. Result: base 693, HEAD 695, **removed 0, removed-but-used 0**; added `antialiased` (the site body) and `block`. `block` comes from the word "block" in a layout comment (Tailwind scans raw text). No terminal file uses a bare `block` class (only `md:block`, `lg:block`, `inline-block`), and in Tailwind's order `.block` precedes `.hidden` and the responsive variants, so `hidden md:block` is unaffected. The smoke shows no layout change.
+Tailwind CLI (`-c tailwind.config.js`) in scratchpad worktrees: base `57cde2a` input `app/globals.css`; HEAD `054ea60` inputs `src/terminal/globals.css` + `src/app/(site)/globals.css`, concatenated. Result: base 693, HEAD 695, **removed 0, removed-but-used 0**; added `antialiased` (the site body) and `block`. `block` comes from the word "block" in a layout comment (Tailwind scans raw text). No terminal file uses a bare `block` class (only `md:block`, `lg:block`, `inline-block`), and in Tailwind's order `.block` precedes `.hidden` and the responsive variants, so `hidden md:block` is unaffected. The smoke shows no layout change.
 Note: both CSS entry points include every utility used anywhere under `src/`, so `/` currently ships the terminal's utilities too. This is harmless for the placeholder; scope the site CSS when U-05/U-06 add real site code.
 
 ## Smoke + pixel diff (`smoke/`)
-- Servers: `next start` from scratchpad worktree builds, base `2535185` on :3211 (`/`), HEAD on :3212 (`/terminal`), placeholder Supabase env. Only those two processes were stopped afterwards; :3100 untouched.
+- Servers: `next start` from scratchpad worktree builds, base `57cde2a` on :3211 (`/`), HEAD on :3212 (`/terminal`), placeholder Supabase env. Only those two processes were stopped afterwards; :3100 untouched.
 - `smoke/smoke.cjs` (U-00 script with targets as arguments, installed Chrome): load, `help`, theme (2nd of 4 items, body bg `rgb(15,15,15)` → `rgb(255,255,255)` on both), chat trigger click. Both viewports: status 200, all steps ok, **0 page errors** on base and HEAD (`smoke-results.json`).
 - `smoke/pixdiff.txt` (RGB Δ > 30): mobile 360 all four steps **0 px**; desktop chat step 0 px; desktop load 621 px, help 809 px, theme 1687 px. Every differing pixel of load/help is at x ≤ 55 (the left-edge chat trigger running `animate-bounce`); theme adds 52 px at x ≈ 456, y ≈ 648 (the `animate-pulse` dot of the "New here?" pill). These are the same animation-frame differences U-00 recorded. **No visual regression.** Screenshots are local only (git-ignored).
 - **Zoom and sounds** (scripted in place of the manual check, same on base `/` and HEAD `/terminal`): zoom label 100 % → 130 % (2× Zoom In) → 115 % (Zoom Out), `localStorage['tijothomas-zoom']='115'`; sound button "Enable Sound" → "Disable Sound", `localStorage['tijothomas-sounds']='true'`; 0 page errors. Audio output itself was not listened to; the owner may want to confirm it by ear.

@@ -1,17 +1,17 @@
 # U-07 Home lists: gate record
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `2f2507d` · **Unit base:** `8705b16` (`base.txt`)
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `8bf30bf` · **Unit base:** `6140423` (`base.txt`)
 - **Run:** `npm run gates -- --unit U-07` and `PW_CHANNEL=chrome npx playwright test`, both in a detached worktree in the system temp folder (`npm ci`, no Supabase env, no `.env*`, `SHOW_PLANNED` unset).
 - **Runner exit 0. All 22 enforced gates pass.** `view-source` is enforced from this unit (SEO-AC-09).
 
 ## History
-1. **`48ac777`:** 22/22 PASS, e2e 25/25. Then the review fixes went in.
-2. **`71fef6a`:** **CG1 FAIL.** The Turbopack build stopped on `src/terminal/globals.css` with "The `border-border` class does not exist". The site stylesheet had moved to its own `@config`, while the terminal stylesheet used the implicit default config. In the shared build process, the implicit default could resolve to the site context, so the result depended on build order. It passed at `48ac777`.
-   - **Fix:** `9dc2603`, an explicit `@config "../../tailwind.config.js"` in the terminal stylesheet.
+1. **`e79b2b9`:** 22/22 PASS, e2e 25/25. Then the review fixes went in.
+2. **`d7d433b`:** **CG1 FAIL.** The Turbopack build stopped on `src/terminal/globals.css` with "The `border-border` class does not exist". The site stylesheet had moved to its own `@config`, while the terminal stylesheet used the implicit default config. In the shared build process, the implicit default could resolve to the site context, so the result depended on build order. It passed at `e79b2b9`.
+   - **Fix:** `299a0d9`, an explicit `@config "../../tailwind.config.js"` in the terminal stylesheet.
    - **Check:** 3 consecutive clean builds.
-   - **Regression test:** `2f2507d`, `scripts/site-tailwind.test.mjs`.
+   - **Regression test:** `8bf30bf`, `scripts/site-tailwind.test.mjs`.
    - **Self-heal count:** 1 (fixed in-unit).
-3. **`2f2507d`:** this run.
+3. **`8bf30bf`:** this run.
 
 | Gate | Enforce | Status | Result (trimmed) |
 |------|---------|--------|------------------|
@@ -22,7 +22,7 @@
 | literals | yes | **PASS** | CONT-AC-12: 15 files, 0 literals over 3 words |
 | CG2_lint, CG3_types, CG7_complexity | yes | **PASS** | 0 errors; 94 warnings, all in legacy-terminal |
 | CG4_tests | yes | **PASS** | vitest ×3 (317); node 229 |
-| CG5_coverage | yes | **PASS** | Diff vs `8705b16`: lines 221/221 (100 %), branches 50/50 (100 %) |
+| CG5_coverage | yes | **PASS** | Diff vs `6140423`: lines 221/221 (100 %), branches 50/50 (100 %) |
 | CG9_import_graph | yes | **PASS** | The keep list is empty; the U-05 modules are reachable from `/` |
 | renames | yes | **PASS** | `src/terminal/globals.css` exception updated (explicit `@config`) |
 | CG10_audit, signatures (EX-01), gitleaks ×2, sbom | yes | **PASS** | unchanged |

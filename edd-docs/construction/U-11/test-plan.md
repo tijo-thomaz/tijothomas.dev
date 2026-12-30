@@ -1,6 +1,6 @@
 # U-11 Security headers, site CSP, release checks: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-25 · **Branch:** `u11-security-headers` (from `redesign-home` at `6fedeed`; `base.txt`) · **Unit:** `edd-docs/inception/units/U-11-security-headers.md`
+- **Date:** 2026-11-25 · **Branch:** `u11-security-headers` (from `redesign-home` at `32a69b4`; `base.txt`) · **Unit:** `edd-docs/inception/units/U-11-security-headers.md`
 - **ACs (5):** PLAT-AC-20, 21, 22, 24 and 26. `specs/pending.txt` is now empty (5 → 0), and spec-check cites 92 of 92 active ACs. CONT-AC-09 is retired; it was the 93rd AC.
 - **Header values:** from `threat-model.md` §6.1 (baseline) and §6.2 (site CSP), following ADR-P1 (a static CSP with `'unsafe-inline'`, no nonce, so `/` stays static).
 

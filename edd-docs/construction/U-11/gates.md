@@ -1,9 +1,9 @@
 # U-11 Security headers, site CSP, release checks: gate record
 
-- **Date:** 2026-11-25 · **Branch:** `u11-security-headers` · **Unit base:** `6fedeed` (`base.txt`)
-- **Run 1 at `705be85`:** CG1_build FAILED. `'/opengraph-image:suffix*'` is not a valid path-to-regexp source (review blocker #1), so the run was stopped.
-- **Run 2 at `d4ce5cf`:** `npm run gates -- --unit U-11` in a fresh worktree (`npm ci`, no env). **23 of 24 enforced gates pass; Lighthouse fails on TBT only** (see below).
-- **e2e at `d4ce5cf`:** 64 passed and 5 failed (`e2e-prod-run1.txt`). Every failure was `/_vercel/insights/script.js net::ERR_ABORTED`, caught by the new failed-request check. Off Vercel that path is an HTML 404, and `nosniff` correctly stops the browser from running it as a script. `743b34c` exempts that one path, with the reason written in the test. After that fix, the CSP and header specs pass 16/16 on the same build.
+- **Date:** 2026-11-25 · **Branch:** `u11-security-headers` · **Unit base:** `32a69b4` (`base.txt`)
+- **Run 1 at `3622726`:** CG1_build FAILED. `'/opengraph-image:suffix*'` is not a valid path-to-regexp source (review blocker #1), so the run was stopped.
+- **Run 2 at `fc23566`:** `npm run gates -- --unit U-11` in a fresh worktree (`npm ci`, no env). **23 of 24 enforced gates pass; Lighthouse fails on TBT only** (see below).
+- **e2e at `fc23566`:** 64 passed and 5 failed (`e2e-prod-run1.txt`). Every failure was `/_vercel/insights/script.js net::ERR_ABORTED`, caught by the new failed-request check. Off Vercel that path is an HTML 404, and `nosniff` correctly stops the browser from running it as a script. `3a4947e` exempts that one path, with the reason written in the test. After that fix, the CSP and header specs pass 16/16 on the same build.
 
 | Gate | Status | Result (trimmed) |
 |------|--------|------------------|
@@ -22,7 +22,7 @@ The same worktree was built twice and measured back to back (`lighthouse-ab/`):
 
 | `next.config.js` | Performance | TBT (median of 3) |
 |---|---|---|
-| Previous, as released in `3b980a3` (no headers) | 98 | **156 ms (FAIL)** |
+| Previous, as released in `5cdaf72` (no headers) | 98 | **156 ms (FAIL)** |
 | U-11 (headers) | 98 | 174 ms (FAIL) |
 
 - The released config also fails TBT on this machine now, although it measured 116 ms at release time.

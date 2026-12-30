@@ -1,11 +1,11 @@
 # U-06 Home shell: gate record
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `8607725` (after the review fixes) · **Unit base:** `813ab51` (`base.txt`)
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Tree:** `36f95fb` (after the review fixes) · **Unit base:** `186a3a0` (`base.txt`)
 - **Run:** `npm run gates -- --unit U-06` and `PW_CHANNEL=chrome npx playwright test`, both in a detached worktree in the system temp folder (`npm ci`, no Supabase env, no `.env*` file).
 - **Runner exit 0. All 21 enforced gates pass**, including the new gates `use_client` and `literals`.
 - **History:**
-  - The first run at `be87034` failed only CG14_docs (README not updated). That was fixed in `a773f38`.
-  - This run follows the review fixes (`5c84fbe`, `8607725`) and closes U-06 review #1.
+  - The first run at `b524534` failed only CG14_docs (README not updated). That was fixed in `57dc819`.
+  - This run follows the review fixes (`6ada819`, `36f95fb`) and closes U-06 review #1.
 
 | Gate | Enforce | Status | Result (trimmed) |
 |------|---------|--------|------------------|
@@ -17,7 +17,7 @@
 | CG2_lint | yes | **PASS** | 0 errors; 94 warnings, all in legacy-terminal (ceiling 109); 728 ms |
 | CG3_types | yes | **PASS** | Includes the `@ts-expect-error` content guards |
 | CG4_tests | yes | **PASS** | vitest ×3 green (284 tests); node 219/219 |
-| CG5_coverage | yes | **PASS** | Diff vs `813ab51`: lines 137/138 (99.3 %), branches 17/17 |
+| CG5_coverage | yes | **PASS** | Diff vs `186a3a0`: lines 137/138 (99.3 %), branches 17/17 |
 | CG7_complexity, CG9_import_graph, renames | yes | **PASS** | Keep-list staleness check passes (4 U-05 entries still unreachable until U-07) |
 | CG10_audit, signatures (EX-01), gitleaks ×2, sbom | yes | **PASS** | unchanged |
 | CG14_docs, spec, deps, gitignore | yes | **PASS** | spec: 41 pending |

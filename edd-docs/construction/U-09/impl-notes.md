@@ -1,13 +1,13 @@
 # U-09 SEO: implementation notes (EDD 2.2)
 
 - **Commits:**
-  - `c9a2af3`: tests (red).
-  - `7023726`: implementation.
-  - `71cde5b` (og:image fix and coverage), `375909b` (review minors) and `28d9fad` (fixture): fixes.
-- **Base:** `152b495`. The range also holds:
-  - the modern-web-guidance pass (`1becf49`, `9f81337`, see `../mwg-pass.md`);
-  - the `#top` fix (`5b49883`, `5749eec`);
-  - the owner-supplied Opteamix bullets (`c231ae9`, `4eb03c8`).
+  - `bed0418`: tests (red).
+  - `04fb485`: implementation.
+  - `426a6e1` (og:image fix and coverage), `3d4613b` (review minors) and `1e0f95f` (fixture): fixes.
+- **Base:** `2a3bc59`. The range also holds:
+  - the modern-web-guidance pass (`c59c786`, `0de5c9b`, see `../mwg-pass.md`);
+  - the `#top` fix (`97e78df`, `7e4767f`);
+  - the owner-supplied Opteamix bullets (`99ef0e9`, `b105ba9`).
 
 ## What was built
 - **`/` metadata** (`page.tsx`), all from `profile.seo`:
@@ -36,7 +36,7 @@
   - `check-use-client` allows `next/og` and `next/navigation` (server use);
   - `scripts/seo-gates.test.mjs` pins the exact Lighthouse budgets and PLAT-AC-23.
 
-## Review (`review.md`, pinned to `c231ae9`): changes-requested → all resolved
+## Review (`review.md`, pinned to `99ef0e9`): changes-requested → all resolved
 - **Blocker #1 (og:image was a 404):** fixed. The explicit `images` were dropped, and the e2e test now follows the rendered tags to a 200 response with a 1200×630 PNG.
 - **Major #2 (root canonical without its trailing slash):** Next normalises it, and it is the same URL. The e2e test accepts both forms.
 - **Major #3 (CG5 branches at 66.7 %):** tests were added for the OG image, the sitemap rules and the unknown or planned slug 404s. Coverage is now 95.3 % of branches and 99.5 % of lines.
@@ -52,7 +52,7 @@
   - the OG colours are literals, because next/og cannot read CSS variables.
 
 ## Self-heal
-- **CG4 failed once:** the RCA-01 GitHub guard caught a fake `github.com/x` in a new sitemap fixture. Fixed in `28d9fad`.
+- **CG4 failed once:** the RCA-01 GitHub guard caught a fake `github.com/x` in a new sitemap fixture. Fixed in `1e0f95f`.
 - **Process note:** before that commit only the SEO script tests were run, not the full node suite. The full suites now pass locally (node 234, vitest 361).
 
 ## Owner decisions

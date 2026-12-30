@@ -1,13 +1,13 @@
 # U-16 third_party gate, Lighthouse on /projects and /work/sluice, static projects pages, Sluice owner checklist: review (EDD stage 2.3)
 
 - **Date:** 2026-11-26
-- **Range:** `ea35b92..0a6f539` (commits `5143e10` red tests, `0a6f539` feat), branch `projects-platform`. I also looked at `18ded9b` (`suppressHydrationWarning` on `<body>`), which no earlier review covered.
+- **Range:** `010bb5f..d32383a` (commits `abcf45e` red tests, `d32383a` feat), branch `projects-platform`. I also looked at `848dfe4` (`suppressHydrationWarning` on `<body>`), which no earlier review covered.
 - **Reviewer:** independent edd-reviewer. Read-only on the repo. No `next build` in the main checkout; the full gate run is happening in a separate worktree.
 - **Verdict:** **changes-requested** (0 blocker, 1 major, 5 minor, 4 nit)
 
-**Precondition:** `edd-docs/construction/U-16/` has no `gates.md`, so there is no gate record yet (the same as U-11, U-14 and U-15). The caller says the full gate run is in progress in a scratch worktree. This review does not replace it: run `npm run gates -- --unit U-16 --base ea35b92` and commit `gates.md` before PG5. The committed evidence has the two Lighthouse results only. There is no `third-party.json` yet.
+**Precondition:** `edd-docs/construction/U-16/` has no `gates.md`, so there is no gate record yet (the same as U-11, U-14 and U-15). The caller says the full gate run is in progress in a scratch worktree. This review does not replace it: run `npm run gates -- --unit U-16 --base 010bb5f` and commit `gates.md` before PG5. The committed evidence has the two Lighthouse results only. There is no `third-party.json` yet.
 
-## What I ran (main checkout at `0a6f539`)
+## What I ran (main checkout at `d32383a`)
 | Check | Result |
 |-------|--------|
 | `npm run test:scripts` | 260/260 pass |
@@ -30,7 +30,7 @@
 | 7 | nit | `scripts/lighthouse.mjs:358` | `--url` together with `--path` silently ignores `--path`. | Resolve `--path` against `--url` too, or exit 2 when both are given. |
 | 8 | nit | `scripts/lighthouse.mjs:2` | The header still says "Report-only in gates.yml until U-09 enforces it". Since U-09 it is enforced, now in three gates. | Update the comment. |
 | 9 | nit | `edd-docs/construction/U-16/gates/lighthouse/lighthouse-work-sluice.json` (run 1) | One of three runs scored Performance 94 with TBT 290 ms. The medians pass (99, 113 ms), and `/projects` run 3 had TBT 142 ms against a 150 ms budget. Best Practices sits at 96 because of the off-Vercel insights 404, one point above the bar. The gate is sensitive to machine load, the same as `/`. | No code change. If it flakes in the gate run, rerun on an idle machine before you change the budgets. Note the margin in `gates.md`. |
-| 10 | nit | `src/app/(site)/layout.tsx:31-34` (`18ded9b`) | This is correct and narrowly scoped: React applies `suppressHydrationWarning` one level deep, to `<body>`'s own attributes and text only, so the comment is accurate. The CHANGELOG has the entry (`CHANGELOG.md:116`). It has no AC and no test, so a later edit could move it to `<html>` or drop it without notice. That is harmless either way. | Optional: one assertion in `layout.test.tsx` that `<body>` carries the prop. Otherwise leave it. |
+| 10 | nit | `src/app/(site)/layout.tsx:31-34` (`848dfe4`) | This is correct and narrowly scoped: React applies `suppressHydrationWarning` one level deep, to `<body>`'s own attributes and text only, so the comment is accurate. The CHANGELOG has the entry (`CHANGELOG.md:116`). It has no AC and no test, so a later edit could move it to `<html>` or drop it without notice. That is harmless either way. | Optional: one assertion in `layout.test.tsx` that `<body>` carries the prop. Otherwise leave it. |
 
 ## Notes (no action needed)
 - **The owner checklist is accurate on Vercel in these places:** Settings → Deployment Protection; Standard Protection covers previews and generated deployment URLs but not the production domain (`<project>.vercel.app`); per-deployment URLs (`-git-…`, `-<hash>-…`) are protected and not stable; Settings → Domains lists the production domain; Hobby can import a private repo from a personal account; env changes need a new build. `rewrites()` and `headers()` are evaluated in `next.config.js` at build time, so the redeploy is required. A failed build is not promoted, so the previous production stays live, and `playOrigin` names `SLUICE_ORIGIN` in the error. `playOrigin` strips one trailing slash, so "no trailing slash" is extra caution, not a requirement. The `/play/sluice/` 308 is Next's default `trailingSlash: false` behaviour. Rollback by deleting the var and redeploying is correct. I found no invented facts, apart from the two prerequisites in #2.

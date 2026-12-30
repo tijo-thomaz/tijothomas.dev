@@ -1,11 +1,11 @@
 # U-08 CityMap, motion, accessibility: implementation notes (EDD 2.2)
 
 - **Commits:**
-  - `6cd16dc`: tests (red).
-  - `f4ab041`: implementation.
-  - `f8a4625`: gate fixes.
-  - `6dd449a`: review fixes.
-- **Base:** `ccfa635`. Done in the main session; the edd-reviewer ran in the background.
+  - `b6c7761`: tests (red).
+  - `9ef8521`: implementation.
+  - `efd0053`: gate fixes.
+  - `869ce0b`: review fixes.
+- **Base:** `4d04d87`. Done in the main session; the edd-reviewer ran in the background.
 
 ## What was built
 - **`cityGeometry.ts`** was generated once from `Main.dc.html:49` by a one-off script kept outside the repo. It holds 166 shapes in paint order. The reviewer re-checked it against the mockup: 0 geometry differences, and all 9 accent fills became `class="accent"`.

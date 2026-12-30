@@ -1,15 +1,15 @@
 # U-10 Privacy notice: review (EDD stage 2.3)
 
-- **Date:** 2026-11-25 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `692faaf..922c2d2` (3 commits, 24 files, +439/-55). Line numbers are at `922c2d2`.
-- **Also reviewed briefly:** the U-09 owner-choice-b OG font (`205a3fc`, just before the range): `src/app/(site)/fonts/` and `opengraph-image.tsx`.
-- **Precondition NOT met:** `edd-docs/construction/U-10/gates.md` does not exist yet. The gate run in the worktree `%TEMP%\tijo-wt-u10` (at `922c2d2`) has two red gates so far:
-  - **CG14_docs FAIL:** "README.md not updated since 692faaf".
+- **Date:** 2026-11-25 · **Reviewer:** independent principal-engineer review (not the author) · **Range:** `b89f874..9b16562` (3 commits, 24 files, +439/-55). Line numbers are at `9b16562`.
+- **Also reviewed briefly:** the U-09 owner-choice-b OG font (`2cc7c23`, just before the range): `src/app/(site)/fonts/` and `opengraph-image.tsx`.
+- **Precondition NOT met:** `edd-docs/construction/U-10/gates.md` does not exist yet. The gate run in the worktree `%TEMP%\tijo-wt-u10` (at `9b16562`) has two red gates so far:
+  - **CG14_docs FAIL:** "README.md not updated since b89f874".
   - **lighthouse FAIL:** median TBT is 184 ms, over the 150 ms limit. Everything else passes: perf 97, a11y 100, BP 96, SEO 100, CLS 0, LCP 927 ms. U-10 changes `/` only by one footer link and some CSS, so a real TBT regression is unlikely. **Note:** my own `npx vitest run` started at 01:00 IST, the same minute the Lighthouse run started (19:30 UTC). The load from my run may have caused this. Re-run Lighthouse on an idle machine.
   - **Everything else:** all other gate JSONs present read `pass`, including `use_client`, which confirms `/privacy` is static. No e2e result file was present when I read the folder.
   - **How I used it:** following the U-09 precedent, I reviewed anyway, reading the worktree's built `.next` output (read only; I built nothing). The verdict cannot become *approve* until `gates.md` is green.
 - **Verdict: CHANGES REQUESTED.** 0 blocker, 1 major (plus the two red gates above, owned by the gate run), 7 minor, 7 nit.
 
-## What I ran myself (main checkout at `922c2d2`)
+## What I ran myself (main checkout at `9b16562`)
 | Check | Result |
 |---|---|
 | `npx vitest run` | 41 files, 378/378 pass |

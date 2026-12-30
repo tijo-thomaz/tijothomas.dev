@@ -1,6 +1,6 @@
 # U-08 CityMap, motion, accessibility and responsive checks: test plan (EDD stage 2.1)
 
-- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `ccfa635` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-08-citymap-motion-a11y.md`
+- **Date:** 2026-11-24 · **Branch:** `redesign-home` · **Base:** `4d04d87` (`base.txt`) · **Unit:** `edd-docs/inception/units/U-08-citymap-motion-a11y.md`
 - **ACs (10):** HOME-AC-07, 08, 10, 19, 20, 21, 22, 23, 24, 25. All are removed from `specs/pending.txt` (28 → 18).
 - **New dev dependency:** `@axe-core/playwright` pinned to exactly `4.14.0`. The wrapper's 4.14.1 was published on the day of this unit, so the older release was chosen. Its dependency `axe-core` resolves to 4.14.1, released 2026-11-16 (8 days earlier). That version was kept and is not overridden. `npm audit` high count unchanged at 0. (Corrected after the U-08 review.)
 

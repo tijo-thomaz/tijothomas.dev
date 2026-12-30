@@ -1,5 +1,5 @@
 {
-  "moveCommit": "0e8b4e9eb5d4c9366b559ed856994ba9c58fa190",
+  "moveCommit": "d585097178e383d5181a7f62d7995729018baf64",
   "exceptions": [
     {
       "path": "src/terminal/page.tsx",

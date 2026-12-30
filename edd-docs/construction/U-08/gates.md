@@ -1,15 +1,15 @@
 # U-08 CityMap, motion, accessibility and responsive checks: gate record
 
-- **Date:** 2026-11-25 · **Branch:** `redesign-home` · **Tree:** `6dd449a` · **Unit base:** `ccfa635` (`base.txt`)
+- **Date:** 2026-11-25 · **Branch:** `redesign-home` · **Tree:** `869ce0b` · **Unit base:** `4d04d87` (`base.txt`)
 - **Run:** `npm run gates -- --unit U-08` and `PW_CHANNEL=chrome npx playwright test`, both in a detached worktree in the system temp folder (`npm ci`, no env).
 - **Runner exit 0. All 22 enforced gates pass, and the browser tests pass 39/39.**
 
 ## History
-1. **`f4ab041`:** two failures.
+1. **`9ef8521`:** two failures.
    - **CG10_pii_scan:** the CityMap `viewBox` "-418 -303 837 794" looked like a phone number. The exact value was allow-listed with a reason (HOME-AC-10 fixes it).
    - **One e2e test:** the `.city-label-bg` lookup matched 2 elements (the label bubble and its pointer).
-   - Both were fixed in `f8a4625`.
-2. **`6dd449a`** (after the review fixes): this run.
+   - Both were fixed in `efd0053`.
+2. **`869ce0b`** (after the review fixes): this run.
 
 | Gate | Enforce | Status | Result (trimmed) |
 |------|---------|--------|------------------|
@@ -18,7 +18,7 @@
 | CG10_groq, use_client, literals | yes | **PASS** | literals: a word is a token with 2+ letters or letters only; SVG path data is not copy, "bet365" copy is |
 | CG2_lint | yes | **PASS** | 0 errors; 94 warnings, all in legacy-terminal |
 | CG4_tests | yes | **PASS** | vitest ×3 (327); node (231) |
-| CG5_coverage | yes | **PASS** | Diff vs `ccfa635`: lines 243/243 (100 %), branches 32/33 (97 %) |
+| CG5_coverage | yes | **PASS** | Diff vs `4d04d87`: lines 243/243 (100 %), branches 32/33 (97 %) |
 | CG9, renames, CG10 audit/signatures/gitleaks/sbom, CG14, spec, deps, gitignore | yes | **PASS** | spec: 18 pending |
 | view-source | yes | **PASS** | 99/99 whole text nodes (now including the 4 sign boards); 0 planned leaks |
 | lighthouse | no | FAIL (report-only) | See the R4 read below |

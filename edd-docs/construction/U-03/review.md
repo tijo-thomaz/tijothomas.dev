@@ -1,9 +1,9 @@
 # U-03 Restructure into `src/`: review (EDD stage 2.5)
 
-- **Date:** 2026-11-24 · **Reviewer:** principal-engineer review (independent of the author) · **Range:** `2535185..ca6cb54` (`git diff -M -- . ':!edd-docs'`), 141 files, 7 commits `a488e02`..`ca6cb54`
+- **Date:** 2026-11-24 · **Reviewer:** principal-engineer review (independent of the author) · **Range:** `57cde2a..e419bb9` (`git diff -M -- . ':!edd-docs'`), 141 files, 7 commits `630e0de`..`e419bb9`
 - **Precondition:** `gates.md` shows 17/18 enforced gates PASS; CG10_audit FAIL is covered by waiver W-01 (U-01/U-03, must pass at U-02). The unit is reviewable.
 
-## What I ran myself (scratchpad worktree at `ca6cb54`, fresh `npm ci`, port 3241; removed afterwards; :3100 not touched)
+## What I ran myself (scratchpad worktree at `e419bb9`, fresh `npm ci`, port 3241; removed afterwards; :3100 not touched)
 | Check | Result |
 |-------|--------|
 | `node --test scripts/*.test.mjs` | 129/129 pass |
@@ -20,13 +20,13 @@
 | Built CSS | site sheet 52 KB: 12 `@font-face` (Inter + Space Grotesk only), no JetBrains `@font-face`/woff, no `.seo-content`, no `--theme-*`; but it contains the `.font-mono{font-family:JetBrains Mono,…}` rule and every terminal utility (see #2) |
 
 ## Focus questions
-1. **Terminal behaviour unchanged.** Confirmed. Commit A `0e8b4e9` is 96 R100 renames with 0 insertions/deletions. Commit B changes only `@/x` → `@/terminal/x` import lines (39 lines, all checked) plus configs. Post-B edits to `src/terminal/**` are only `version.ts:17` (`/v1` → `/terminal`, TERM-AC-05) and two new test files. `globals.css` moved next to `layout.tsx` (relative `./globals.css` still resolves); JetBrains Mono, ThemeProvider, `<Analytics/>`, metadata and icons are re-exported unchanged by `(terminal)/layout.tsx`. `public/favicon.svg` is untouched. The localStorage keys (`tijothomas-theme`, `-zoom`, `-sounds`) are unchanged. The fetch targets `/api/analytics` and `/api/chat` still resolve through the re-export entries. There are no dynamic imports or `require()` calls in the terminal code.
+1. **Terminal behaviour unchanged.** Confirmed. Commit A `d585097` is 96 R100 renames with 0 insertions/deletions. Commit B changes only `@/x` → `@/terminal/x` import lines (39 lines, all checked) plus configs. Post-B edits to `src/terminal/**` are only `version.ts:17` (`/v1` → `/terminal`, TERM-AC-05) and two new test files. `globals.css` moved next to `layout.tsx` (relative `./globals.css` still resolves); JetBrains Mono, ThemeProvider, `<Analytics/>`, metadata and icons are re-exported unchanged by `(terminal)/layout.tsx`. `public/favicon.svg` is untouched. The localStorage keys (`tijothomas-theme`, `-zoom`, `-sounds`) are unchanged. The fetch targets `/api/analytics` and `/api/chat` still resolve through the re-export entries. There are no dynamic imports or `require()` calls in the terminal code.
 2. **(site) layout clean.** No ThemeProvider, no hidden SEO block, no PII, no `maximumScale`/`userScalable`, no terminal CSS import, and the HOME-AC-04 graph reaches nothing under `src/terminal`. The one leak is through the shared Tailwind config, not through imports (#2).
 3. **Deviations.** (a) The API handlers in `src/terminal/api` behind 3-line re-exports are acceptable. The unit file records this pattern with a trade-off, `routes.test.ts` proves the exported functions are identical, and the build lists both as `ƒ` routes. It conflicts only with the PRD §3a tree comment (`src/app/api/*` = route handlers), so it needs a one-line PRD/ADR note (#7). (b) The `check-unreachable` PLAT-AC-12 scope change is acceptable but weakens coverage (#5). (c) Passing `check-renames` for moved-then-deleted files is acceptable only if made explicit (#4).
 4. **New gates are not vacuous.** `check-imports` fails on 0 modules and on 0 (site) route files, and has fixtures for each rule. `check-renames` fails on an unknown commit, 0 renames, a non-R entry and a below-threshold score. `css-diff` exits 2 on a missing file or a 0-class CSS file, and both paths are tested. One small hole remains in each of check-imports (#6) and check-renames (#4).
 5. **/v2, /terminal, version selector.** All correct (see table). The `VersionDropdown.tsx:16` `/v1` → `/` branch is now dead (#8).
 6. **Root hygiene.** `tsconfig.tsbuildinfo` is ignored by `.gitignore:23` (`*.tsbuildinfo`) and is a local `tsc --incremental` artefact: no finding. `paths.mjs` was **not** moved to `src/`: it stays at `scripts/paths.mjs`, and only its values now point into `src/`. That is correct, because PRD §3a says gate scripts live in `scripts/` and are never app code. The root has no `app/`, `components/`, `lib/`, `features/`, `widgets/` or `shared/` (PLAT-AC-08 test).
-7. **Commit A purity and hygiene.** Commit A is pure. Commit A alone does not build (its imports point at the old paths), which the move-then-fix design accepts; bisecting should skip `0e8b4e9`. Commit B also carries two gate-script logic changes (`repo-graph` `aliasPrefix`, the `check-unreachable` scope). They are small and described in the commit message, so I raise no finding.
+7. **Commit A purity and hygiene.** Commit A is pure. Commit A alone does not build (its imports point at the old paths), which the move-then-fix design accepts; bisecting should skip `d585097`. Commit B also carries two gate-script logic changes (`repo-graph` `aliasPrefix`, the `check-unreachable` scope). They are small and described in the commit message, so I raise no finding.
 
 ## Findings
 | # | Severity | File:line | Finding | Recommendation | Status |
